@@ -1881,6 +1881,28 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .nw-card[data-buy=ginger] img{object-position:50% 80%}
 /* Pages produit : figurines détourées dans le carrousel */
 .pp-card.fg img{object-fit:contain;padding:26px;background:#FBF3EC}
+
+/* ─── Ouverture : bougies sur présentoir, sans calcul de position ─── */
+.hm-wick:not(.hm-range){background:linear-gradient(180deg,#FFF6F0 0%,#FDEBEA 58%,#FBF1EC 84%,#FEF7F4 100%)}
+.ho{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(var(--hd-h) + clamp(16px,3.4svh,44px)) 0 clamp(18px,3svh,34px);overflow:hidden}
+.ho-copy{text-align:center;padding:0 20px}
+.ho-copy h1{font-size:clamp(2.1rem,min(11.4vw,9svh),5.2rem);line-height:1;margin:0 0 .28em}
+.ho-copy .lead{color:var(--ink-2);margin:0 auto 1.15rem;max-width:40ch;text-wrap:balance}
+.ho-sc{position:relative;flex:none;margin:auto auto 0;padding-top:clamp(14px,2.4svh,30px);box-sizing:content-box;width:max(280px,min(100vw - 12px,470px,(100svh - 342px) * 1.02))}
+.ho-st{display:block;width:100%;height:auto;overflow:visible}.ho-st.hob{display:none}
+.ho-i{position:absolute;left:var(--ax);bottom:var(--ay);width:var(--aw);transform:translateX(-50%);animation:hoIn 1.1s var(--ease) var(--d) both;-webkit-tap-highlight-color:transparent}
+.ho-i img{width:100%;height:auto;transition:transform .5s var(--ease)}
+.ho-i:hover img,.ho-i:focus-visible img{transform:translateY(-3%)}
+@keyframes hoIn{from{opacity:0;transform:translate(-50%,-26px)}}
+.ho-n{display:flex;flex-wrap:wrap;justify-content:center;gap:2px clamp(12px,3.6vw,34px);padding:14px 12px 0;margin-bottom:auto}
+.ho-n a{font-family:var(--serif);font-size:clamp(1.02rem,1.4vw,1.3rem);color:var(--ink-2);padding:6px 0;white-space:nowrap}
+.ho-n a:hover{color:var(--lav)}
+@media (max-width:420px){.ho .hw-cta{flex-wrap:nowrap;gap:8px}.ho .hw-cta .btn{padding-inline:15px;font-size:.9rem;white-space:nowrap}}
+@media (max-width:350px){.ho .hw-cta .btn{padding-inline:11px;font-size:.84rem}}
+@media (min-width:701px){.ho-sc{width:max(560px,min(94vw,1480px,(100svh - 402px) * 2.5))}.ho-st.hoa{display:none}.ho-st.hob{display:block}.ho-i{left:var(--bx);bottom:var(--by);width:var(--bw)}}
+@media (min-width:701px) and (orientation:portrait){.ho{min-height:0;padding-bottom:40px}.ho-sc{margin-top:50px}}
+@media (max-width:900px){.hd-act{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.ho-i{animation:none}}
 </style>
 </head>
 <body>
@@ -4506,113 +4528,27 @@ function homeIntro() {
   };
   if (RM.matches) sec.classList.add('still'); else { addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', tick); }
 }
-// 1 bis. Ouverture : une longue mèche en zigzag descend la page ; la flamme la brûle au défilement jusqu’à la bougie, qui s’allume
+// 1 bis. Ouverture : le titre, puis les cinq bougies posées sur un présentoir. Tout est placé en CSS (en % de la scène) : rien à recalculer.
 function homeWick() {
   const sec = $('#hm-wick'); if (!sec) return;
-  const WX = .498, TIP = .003, RATIO = 615 / 949; // bout de la mèche de la bougie Lavande (fractions de l’image)
-  sec.innerHTML = `<div class="hz">
-      <svg class="hz-svg" aria-hidden="true"><defs>
-        <radialGradient id="hzL" gradientUnits="userSpaceOnUse" r="420"><stop offset="0" stop-color="#F6E7CC"/><stop offset=".18" stop-color="#D9C6A6"/><stop offset=".55" stop-color="#7A6A58"/><stop offset="1" stop-color="#3B322A"/></radialGradient>
-        <mask id="hzM" maskUnits="userSpaceOnUse" x="-50" y="-50" width="99999" height="99999"><path class="hz-mk"/></mask>
-        <filter id="hzB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>
-        <path class="hz-ash"/><g mask="url(#hzM)"><path class="hz-under"/><path class="hz-fuse"/><path class="hz-twist"/></g><path class="hz-coal" filter="url(#hzB)"/><path class="hz-coal2"/></svg>
-      <div class="hz-t hz-t1"><p class="hw-eye">Yumiya Candle</p><h2>${tr('Tout commence', 'Alles beginnt', 'It all starts')} <em>${tr('par une mèche.', 'mit einem Docht.', 'with a wick.')}</em></h2></div>
-      <div class="hz-cue" aria-hidden="true"><span>${tr('Faites défiler', 'Scrollen', 'Scroll')}</span><i></i></div>
-      ${[[78, tr('Faite', 'Von Hand', 'Made'), tr('à la main.', 'gemacht.', 'by hand.'), tr('Coulée et décorée une à une, à La Neuveville.', 'Eine nach der anderen gegossen und dekoriert, in La Neuveville.', 'Poured and decorated one by one, in La Neuveville.')],
-         [132, '100 %', tr('cire de soja.', 'Sojawachs.', 'soy wax.'), tr('Végétale, sans paraffine.', 'Pflanzlich, ohne Paraffin.', 'Plant-based, no paraffin.')],
-         [186, tr('Mèche', 'Docht', 'Cotton'), tr('en coton.', 'aus Baumwolle.', 'wick.'), tr('Une flamme douce et régulière.', 'Eine sanfte, gleichmässige Flamme.', 'A soft, steady flame.')]]
-        .map(([y, a, b, c], i) => `<div class="hz-info" data-i="${i}" style="top:${y}vh"><span class="hz-k">0${i + 1}</span><h2>${a} <em>${b}</em></h2><p>${c}</p></div>`).join('')}
-      <div class="hz-end">
-        <div class="hz-copy"><div class="eyebrow">${tr('Nouveau', 'Neu', 'New')}</div>
-          <h1 class="display" id="hw-h1">${tr('La lumière, <em>faite main.</em>', 'Licht, <em>von Hand gemacht.</em>', 'Light, <em>made by hand.</em>')}</h1>
-          <p class="lead">${tr('Cinq créations, coulées à la main à La Neuveville.', 'Fünf Kreationen, von Hand gegossen in La Neuveville.', 'Five creations, hand-poured in La Neuveville.')}</p>
-          <div class="hw-cta"><a class="btn light" href="#/boutique">${tr('Découvrir la boutique', 'Shop entdecken', 'Visit the shop')}</a><a class="btn ghost" href="#creer">${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</a></div></div>
-        <div class="hz-more" aria-hidden="true"><span>${tr('Découvrez toute la gamme', 'Entdecken Sie die ganze Kollektion', 'Discover the whole collection')}</span><i></i></div>
-      </div>
-        <div class="hz-cand"><img src="img/cut-lav.webp" alt="${tr('Bougie gourmande Lavande', 'Gourmet-Kerze Lavendel', 'Lavender gourmand candle')}"/><div class="flame-at hz-cf"></div></div>
-      <div class="hz-row">${['aut', 'tulip', 'ginger', 'bear'].map(k => `<a class="hz-col" data-k="${k}" href="#p/${k}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : PRODUCTS[k].cut}" alt="${esc(pick(PRODUCTS[k].name))}"/></a>`).join('')}${['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => `<a class="hz-lab" data-k="${k}" href="#p/${k}"><b>${esc(pick(PRODUCTS[k].name))}</b></a>`).join('')}</div>
-      <div class="hz-glow" aria-hidden="true"></div>
-      <div class="flame-at hz-ff" aria-hidden="true"></div><i class="hz-ember" aria-hidden="true"></i>
-    </div>`;
-  const box = sec.firstElementChild, svg = box.querySelector('svg'), q$ = c => svg.querySelector('.' + c), ash = q$('hz-ash'), under = q$('hz-under'), fuse = q$('hz-fuse'), twist = q$('hz-twist'), mk = q$('hz-mk'), coal = q$('hz-coal'), coal2 = q$('hz-coal2'), lg = svg.querySelector('#hzL');
-  const cand = box.querySelector('.hz-cand'), cimg = cand.querySelector('img'), ffh = box.querySelector('.hz-ff'), cfh = box.querySelector('.hz-cf'), em = box.querySelector('.hz-ember'), gl = box.querySelector('.hz-glow'), cue = box.querySelector('.hz-cue');
-  const ff = makeFlame(ffh, { reach: 160 }), cf = makeFlame(cfh, { reach: 220 }), infos = [...box.querySelectorAll('.hz-info')];
-  let W = 0, Hs = 0, vh = 0, total = 0, pts = [], y0 = 0, y1 = 0, done = false, blown = false;
-  const lay = () => {
-    vh = innerHeight; W = box.clientWidth; Hs = box.offsetHeight; const phone = W < 700;
-    // la bougie, en bas de la dernière page
-    const endEl = box.querySelector('.hz-end'), cpEl = box.querySelector('.hz-copy'), bot = vh * (phone ? .13 : .105);
-    const botI = bot + (phone ? 30 : 36), ITEMS = [['lav', 615 / 949, 1], ['aut', 597 / 954, 1], ['tulip', 494 / 679, .8], ['ginger', 408 / 575, .74], ['bear', 438 / 659, .82]];
-    const rows = phone ? [ITEMS.slice(0, 3), ITEMS.slice(3)] : [ITEMS], rg = phone ? 38 : 0, gap0 = phone ? W * .06 : Math.min(W * .032, 60), sum = row => row.reduce((a, it) => a + it[1] * it[2], 0), sumR = Math.max(...rows.map(sum));
-    const room = Hs - botI - (endEl.offsetTop + cpEl.offsetTop + cpEl.offsetHeight) - (phone ? 36 : 44);
-    const hc = Math.max(phone ? 70 : 110, Math.min(vh * (phone ? .4 : .5), (W * (phone ? .95 : .9) - gap0 * (rows[0].length - 1)) / sumR, (room - rg * (rows.length - 1)) / rows.length)), wc = hc * RATIO, top = Hs - botI - (rows.length - 1) * (hc + rg) - hc;
-    let xx = 0, lavX = 0;
-    rows.forEach((row, j) => { const botR = botI + (rows.length - 1 - j) * (hc + rg); const gap = phone ? Math.max(W * .06, Math.min(W * .16, (W * .86 - sum(row) * hc) / (row.length - 1))) : gap0; xx = (W - (sum(row) * hc + gap * (row.length - 1))) / 2; row.forEach(([k, r, sc]) => {
-      const w = hc * r * sc, h = hc * sc, el = k === 'lav' ? cand : box.querySelector(`.hz-col[data-k="${k}"]`), lb = box.querySelector(`.hz-lab[data-k="${k}"]`);
-      if (k === 'lav') lavX = xx;
-      Object.assign(el.style, { width: w + 'px', height: h + 'px', left: xx + 'px', top: (Hs - botR - h) + 'px' });
-      Object.assign(lb.style, { left: (xx + w / 2) + 'px', top: (Hs - botR + 10) + 'px', width: (w + gap) + 'px' });
-      xx += w + gap;
-    }); });
-    const tx = lavX + WX * wc, ty = top + TIP * hc;
-    // le chemin : un vrai fil de coton qui pend, avec de grandes courbes paresseuses et de petites irrégularités
-    const start = vh * .34, stop = ty - vh * .14, amp = phone ? .19 : .15;
-    const anc = [[.5, 0], [.5 + amp * .9, .2], [.5 - amp * .35, .43], [.5 + amp * .55, .66], [.5 - amp * .15, .86], [tx / W, 1]].map(([x, f]) => [W * x, start + (stop - start) * f]);
-    const cr = (p0, p1, p2, p3, t) => { const t2 = t * t, t3 = t2 * t; return .5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3); };
-    const raw = [];
-    for (let k = 0; k < anc.length - 1; k++) { const a0 = anc[Math.max(0, k - 1)], a1 = anc[k], a2 = anc[k + 1], a3 = anc[Math.min(anc.length - 1, k + 2)]; for (let t = 0; t < 1; t += .02) raw.push([cr(a0[0], a1[0], a2[0], a3[0], t), cr(a0[1], a1[1], a2[1], a3[1], t)]); }
-    raw.push(anc[anc.length - 1]);
-    let d = '', run = 0;
-    raw.forEach((q, k) => {
-      const nb = raw[Math.min(raw.length - 1, k + 1)], pv = raw[Math.max(0, k - 1)], dx = nb[0] - pv[0], dy = nb[1] - pv[1], ln = Math.hypot(dx, dy) || 1;
-      if (k) run += Math.hypot(q[0] - raw[k - 1][0], q[1] - raw[k - 1][1]);
-      const fade = Math.min(1, (raw.length - 1 - k) / 12) * (phone ? .55 : 1), wob = (Math.sin(run * .017 + 1.3) * 2.2 + Math.sin(run * .053 + .4) * .7) * fade;
-      d += (k ? ' L ' : 'M ') + (q[0] - dy / ln * wob).toFixed(1) + ' ' + (q[1] + dx / ln * wob).toFixed(1);
-    });
-    d += ` L ${tx} ${ty}`;
-    svg.setAttribute('viewBox', `0 0 ${W} ${Hs}`); svg.setAttribute('width', W); svg.setAttribute('height', Hs);
-    [ash, under, fuse, twist, mk, coal, coal2].forEach(p => p.setAttribute('d', d));
-    total = fuse.getTotalLength(); pts = [];
-    for (let l = 0; l <= total; l += 3) { const q = fuse.getPointAtLength(l); pts.push([l, q.x, q.y]); }
-    pts.push([total, tx, ty]); y0 = start; y1 = ty;
-    // chaque information se place du côté libre de la mèche, à sa hauteur
-    infos.forEach(el => { const yy = el.offsetTop + el.offsetHeight / 2, q = at(yy), left = q[1] > W / 2; el.classList.toggle('l', left); el.classList.toggle('r', !left); });
-    mk.style.strokeDasharray = `${total} ${total}`;
-    cfh.style.left = (WX * 100) + '%'; cfh.style.top = (TIP * 100) + '%';
-  };
-  const at = y => { let lo = 0, hi = pts.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (pts[m][2] < y) lo = m + 1; else hi = m; } return pts[lo]; };
-  const tick = () => {
-    if (VIEW !== 'home') return; if (!total) lay();
-    const r = box.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return;
-    const p = clamp(-r.top / Math.max(1, Hs - vh), 0, 1);
-    // la flamme suit la mèche : elle reste dans l’écran pendant qu’on descend
-    const fy = hlerp(y0, y1, p), [L, x, y] = at(fy);
-    mk.style.strokeDashoffset = (-L).toFixed(1);
-    // derrière la flamme : quelques centimètres de mèche carbonisée, puis plus rien ; au point de combustion, une braise
-    const aL = Math.min(L, vh * .09);
-    ash.style.strokeDasharray = `0 ${(L - aL).toFixed(1)} ${aL.toFixed(1)} ${total * 2}`;
-    const cL = Math.min(L, 9);
-    coal.style.strokeDasharray = coal2.style.strokeDasharray = `0 ${(L - cL).toFixed(1)} ${(cL + 3).toFixed(1)} ${total * 2}`;
-    coal.style.opacity = coal2.style.opacity = L > 4 && L < total - 2 ? 1 : 0;
-    // la mèche n’est éclairée que près de la flamme : plus loin, elle se perd dans la pénombre
-    lg.setAttribute('cx', x.toFixed(0)); lg.setAttribute('cy', (y - 20).toFixed(0)); lg.setAttribute('r', (vh * (W < 700 ? .55 : .62)).toFixed(0));
-    const arrived = L >= total - 2;
-    ffh.style.left = x.toFixed(1) + 'px'; ffh.style.top = y.toFixed(1) + 'px'; em.style.left = x.toFixed(1) + 'px'; em.style.top = y.toFixed(1) + 'px';
-    if (arrived && !done) { done = true; ff.out(); em.style.opacity = 0; if (!blown) cf.light(); box.classList.add('lit'); }
-    else if (!arrived && done) { done = false; blown = false; cf.out(); ff.light(); em.style.opacity = 1; box.classList.remove('lit'); }
-    gl.style.setProperty('--gx', x.toFixed(0) + 'px'); gl.style.setProperty('--gy', y.toFixed(0) + 'px');
-    cue.style.opacity = (1 - clamp(-r.top / (vh * .3), 0, 1)).toFixed(3);
-    // une information s’allume quand la flamme arrive à sa hauteur
-    infos.forEach(el => el.classList.toggle('lit', y >= el.offsetTop - vh * .12));
-  };
-  // la mèche qui brûle a été retirée : on montre directement la bougie allumée, avec le titre
-  if (true) { sec.classList.add('still'); requestAnimationFrame(() => { lay(); done = true; cf.light(); box.classList.add('lit'); }); return; }
-  setTimeout(() => { if (!done) ff.light(); }, 700);
-  // la lumière vacille comme une vraie flamme : lent, irrégulier, jamais en boucle visible
-  const flick = t => { if (VIEW === 'home' && box.getBoundingClientRect().top < vh) { const n = Math.sin(t / 370) * .45 + Math.sin(t / 113 + 1.7) * .3 + Math.sin(t / 61 + .3) * .25; gl.style.opacity = (.86 + n * .1).toFixed(3); em.style.opacity = done ? 0 : (.75 + n * .25).toFixed(3); } requestAnimationFrame(flick); };
-  requestAnimationFrame(flick);
-  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', () => { total = 0; requestAnimationFrame(tick); });
-  requestAnimationFrame(() => { lay(); tick(); });
+  // clé, photo, puis [centre x, base y, largeur] en % de la scène : téléphone (400 × 392), grand écran (1200 × 480)
+  const IT = [['lav', 'img/cut-lav.webp', [29.5, 61, 34.8], [32.5, 74.5, 16.2]], ['aut', 'img/cut-aut.webp', [70.5, 61, 33.7], [67.5, 74.5, 15.7]],
+    ['tulip', 'img/tulip-hq-violet.webp', [50, 92, 22.6], [50, 75.6, 14.8]], ['ginger', 'img/ginger-brown.webp', [19, 91, 22.4], [11, 93, 14.4]], ['bear', 'img/bear-pink.webp', [81, 91, 23], [89, 93, 14]]];
+  const pl = (id, cx, cy, rx, ry, h) => `<path d="M${cx - rx} ${cy}v${h}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${-h}z" fill="url(#${id}s)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id}t)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx - .6}" ry="${ry - .6}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>`;
+  const stand = (id, w, h, up, lo, col) => `<svg class="ho-st ${id}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>
+      <linearGradient id="${id}s"><stop offset="0" stop-color="#F0D5D2"/><stop offset=".16" stop-color="#F9E6E1"/><stop offset=".45" stop-color="#FFF6F1"/><stop offset=".8" stop-color="#F6E0DC"/><stop offset="1" stop-color="#EACBCA"/></linearGradient>
+      <linearGradient id="${id}t" x2="0" y2="1"><stop offset="0" stop-color="#FBE9E4"/><stop offset="1" stop-color="#FFFBF8"/></linearGradient>
+      <filter id="${id}b" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="${w / 90}"/></filter></defs>
+    <ellipse cx="${w / 2}" cy="${lo[1] + lo[4] + lo[3] * .8}" rx="${lo[2] * .97}" ry="${lo[3] * .7}" fill="#B97F86" opacity=".28" filter="url(#${id}b)"/>
+    ${pl(id, ...lo)}<ellipse cx="${w / 2}" cy="${up[1] + up[4] + 4}" rx="${up[2] * 1.01}" ry="${up[3] * 1.12}" fill="#B97F86" opacity=".3" filter="url(#${id}b)"/>${pl(id, ...up)}
+    ${IT.map(i => { const [x, y, q] = i[col]; return `<ellipse cx="${x * w / 100}" cy="${y * h / 100 - 2}" rx="${q * w / 200 * .92}" ry="${q * w / 200 * .13}" fill="#7A3F48" opacity=".34" filter="url(#${id}b)"/>`; }).join('')}</svg>`;
+  sec.innerHTML = `<div class="ho">
+    <div class="ho-copy"><h1 class="display" id="hw-h1">${tr('La lumière, <em>faite main.</em>', 'Licht, <em>von Hand gemacht.</em>', 'Light, <em>made by hand.</em>')}</h1>
+      <p class="lead">${tr('Cinq créations, coulées à la main à La Neuveville.', 'Fünf Kreationen, von Hand gegossen in La Neuveville.', 'Five creations, hand-poured in La Neuveville.')}</p>
+      <div class="hw-cta"><a class="btn light" href="#/boutique">${tr('Découvrir la boutique', 'Shop entdecken', 'Visit the shop')}</a><a class="btn ghost" href="#creer">${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</a></div></div>
+    <div class="ho-sc">${stand('hoa', 400, 392, [200, 235, 178, 20, 100], [200, 349, 197, 25, 16], 2)}${stand('hob', 1200, 480, [600, 352, 405, 26, 62], [600, 430, 592, 32, 14], 3)}
+      ${IT.map(([k, src, a, b], i) => `<a class="ho-i" href="#p/${k}" data-page="${k}" style="--ax:${a[0]}%;--ay:${100 - a[1]}%;--aw:${a[2]}%;--bx:${b[0]}%;--by:${100 - b[1]}%;--bw:${b[2]}%;--d:${(.15 + i * .11).toFixed(2)}s"><img src="${src}" alt="${esc(pick(PRODUCTS[k].name))}"/></a>`).join('')}</div>
+    <nav class="ho-n" aria-label="${tr('Nos bougies', 'Unsere Kerzen', 'Our candles')}">${['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => `<a href="#p/${k}" data-page="${k}">${esc(pick(PRODUCTS[k].name))}</a>`).join('')}</nav></div>`;
 }
 // 1 ter. De la cire à la bougie : la bougie fond, les senteurs plongent dans la cire liquide et la colorent,
 //   puis la cire est coulée et devient la bougie suivante. Un seul nuanceur WebGL2, sans bibliothèque.
