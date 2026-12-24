@@ -1956,7 +1956,7 @@ body[data-view=panier] .closing{display:none}
 #film-fl{position:absolute;z-index:2;visibility:hidden;pointer-events:none;mix-blend-mode:screen}.fin{overflow:hidden}.fin.on{pointer-events:auto}
 .fin-l{position:absolute;left:50%;top:38%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,#FFF3E8 0,rgba(255,240,226,.97) 14%,rgba(255,232,208,.86) 28%,rgba(255,218,180,.64) 42%,rgba(255,200,148,.38) 57%,rgba(255,180,116,.17) 72%,rgba(255,165,95,.05) 87%,rgba(255,160,90,0) 100%);transform:scale(0)}
 .fin-b{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#FFF6EE,#FBE9E6 60%,#F3E8F8)}.fin-g{position:relative}
-#go-on{position:fixed;z-index:44;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,bottom .4s var(--ease)}#go-on.on{opacity:1;visibility:visible}
+#go-on{position:fixed;z-index:44;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,bottom .4s var(--ease)}#go-on.on{opacity:1;visibility:visible}body[data-view=journal] #go-on{bottom:14px;height:40px}#go-on.fini{background:var(--lav);color:#fff;box-shadow:0 10px 26px -10px rgba(90,50,140,.6)}#go-on.fini svg{color:#fff;stroke:#fff}.birth-bar{transition:opacity .4s}.birth-stick.end .birth-bar{opacity:0}
 .ho-go.flow{position:relative;left:auto;bottom:auto;transform:none;margin:clamp(20px,3svh,34px) auto 0}#go-on{bottom:52px}
 @media (max-width:900px){body[data-view=atelier] #go-on{bottom:9px;height:36px;font-size:.84rem}.birth-head{top:calc(var(--hd-h) + 66px)}.birth-head .eyebrow{display:none}}
 .fin-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(14px,3svh,30px) clamp(12px,2.4vw,34px);padding:calc(var(--hd-h) + 130px) 16px 150px;max-width:1180px}
@@ -1969,7 +1969,7 @@ body[data-view=panier] .closing{display:none}
 .birth-stick.end .birth-bar{background:rgba(58,28,36,.14)}.birth-stick.end .birth-bar i{background:var(--lav)}.birth-stick.end .chap li,.birth-stick.end .chap li.on{color:var(--ink)}
 @media (min-width:901px){.fin-g{padding:120px var(--gut) 40px max(34vw,420px);gap:26px clamp(16px,2vw,34px)}.fin-g button{width:clamp(120px,12vw,170px)}}
 @media (max-width:900px){.fin{padding:calc(var(--hd-h) + 102px) 0 128px;box-sizing:border-box}.fin-g{gap:clamp(8px,2.6svh,30px) 12px;padding:0 12px}.fin-g img{height:clamp(60px,16svh,170px)}.fin-g b{margin-top:6px;font-size:1.1rem}}
-@media (max-width:900px) and (max-height:700px){.fin{padding-bottom:84px}.fin-g img{height:13.5svh}.fin-g b{font-size:1rem}.fin-g span{font-size:.78rem;line-height:1.25}.birth-stick.end .cap b{font-size:1.4rem}.birth-stick.end .cap .n{display:none}.birth-stick.end .caps{bottom:36px}}
+@media (max-width:900px) and (max-height:700px){.fin{padding-bottom:84px}.fin-g img{height:13.5svh}.fin-g b{font-size:1rem}.fin-g span{font-size:.78rem;line-height:1.25}.birth-stick.end .cap b{font-size:1.4rem}.birth-stick.end .cap .n{display:none}.birth-stick.end .caps{bottom:58px}}
 @media (min-width:600px) and (max-width:950px){.fin-g{flex-wrap:nowrap}.fin-g button{width:16vw}}
 @media (max-width:950px) and (max-height:480px) and (orientation:landscape){.fin-g img{height:24svh}}
 .tiles.pics{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles.pics span{min-width:0;overflow-wrap:break-word}html[lang=de] .tiles.pics span{hyphens:auto}.tiles.pics .tile{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:88px}
@@ -4315,10 +4315,10 @@ function zoomGallery() {
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1); let raf = 0;
   function draw() {
     raf = 0; const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = clamp(-r.top / (r.height - innerHeight), 0, 1), e = p * p * (3 - 2 * p), fade = 1 - seg(p, .35, .8);
+    const p = clamp(-r.top / (r.height - innerHeight), 0, 1), e = p * p * (3 - 2 * p), fade = 1 - seg(p, .35, .7);
     L.forEach((l, i) => { l.style.transform = `scale(${(1 + (S[i] - 1) * e).toFixed(4)})`; l.style.opacity = fade.toFixed(3); });
     cue.style.opacity = (1 - seg(p, .02, .12)).toFixed(3);
-    const t = seg(p, .8, .93); tx.style.opacity = t.toFixed(3); tx.style.transform = `scale(${(.9 + .1 * t).toFixed(4)})`; tx.classList.toggle('on', t > .5);
+    const t = seg(p, .64, .8); tx.style.opacity = t.toFixed(3); tx.style.transform = `scale(${(.9 + .1 * t).toFixed(4)})`; tx.classList.toggle('on', t > .5);
   }
   const on = () => { if (!raf) raf = requestAnimationFrame(draw); };
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); draw();
@@ -5079,13 +5079,22 @@ function heroOut() {
   addEventListener('scroll', () => requestAnimationFrame(() => { if (VIEW !== 'home') return; const p = clamp(scrollY / (innerHeight * .7), 0, 1); tx.style.opacity = (1 - p).toFixed(3); tx.style.transform = `translateY(${(-p * 60).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`; }), { passive: true });
 }
 
-/* « Faites défiler » : au début du film de l’atelier */
+/* « Faites défiler » au début du film de l’atelier, « Continuez à défiler » à la fin : la page continue en dessous */
 (function () {
-  const b = $('#go-on'); b.innerHTML = SCROLL();
-  const upd = () => { const run = VIEW === 'atelier' ? $('#atelier') : null; let on = false;
-    if (run && !Sheet.isOpen) { const p = -run.getBoundingClientRect().top / Math.max(1, run.offsetHeight - innerHeight); on = p < .09; } b.classList.toggle('on', on); };
-  b.onclick = () => scrollBy({ top: innerHeight * .8, behavior: RM.matches ? 'auto' : 'smooth' });
-  addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); setTimeout(upd, 400);
+  const b = $('#go-on'); b.innerHTML = SCROLL(); let mode = '';
+  const TXT = { debut: () => tr('Faites défiler', 'Nach unten scrollen', 'Scroll down'), fini: () => tr('Continuez à défiler', 'Weiter nach unten scrollen', 'Keep scrolling'), insta: () => tr('Défilez pour voir notre Instagram', 'Weiter zu unserem Instagram', 'Scroll to see our Instagram') };
+  const part = e => { const r = e.getBoundingClientRect(); return -r.top / Math.max(1, r.height - innerHeight); };
+  const upd = () => { let m = '';
+    if (!Sheet.isOpen) {
+      if (VIEW === 'atelier') { const p = part($('#atelier')); m = p < .09 ? 'debut' : p > .885 && p < 1.05 ? 'fini' : ''; }
+      // Journal : la galerie de photos s’ouvre sur notre Instagram, on prévient qu’il faut continuer
+      else if (VIEW === 'journal' && !RM.matches) { const g = $('#zg'); if (g.getBoundingClientRect().top < innerHeight * .45 && part(g) < .68) m = 'insta'; }
+    }
+    if (m && m !== mode) { mode = m; b.classList.toggle('fini', m !== 'debut'); b.querySelector('span').textContent = TXT[m](); }
+    b.classList.toggle('on', !!m); };
+  b.onclick = () => { const nav = $('.lnav') ? $('.lnav').offsetHeight : 0, g = $('#zg');
+    scrollBy({ top: mode === 'fini' ? $('#eclat').getBoundingClientRect().top - nav + innerHeight * .55 : mode === 'insta' ? g.getBoundingClientRect().top + (g.offsetHeight - innerHeight) * .92 : innerHeight * .8, behavior: RM.matches ? 'auto' : 'smooth' }); };
+  addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); addEventListener('hashchange', () => setTimeout(upd, 350)); setTimeout(upd, 400);
 })();
 /* La maison : les photos se relaient doucement, un doigt suffit pour choisir */
 function maisonPhotos() {
