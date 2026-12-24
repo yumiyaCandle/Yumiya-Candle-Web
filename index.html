@@ -1208,7 +1208,7 @@ a.st-card:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 40px -1
 .hg-h{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.02;margin:0}
 .hg-h em{color:var(--wine)}
 .hg-track{display:flex;gap:clamp(14px,2vw,24px);padding:0 max(var(--gut),calc((100vw - var(--max))/2));width:max-content;will-change:transform}
-.hg-card{position:relative;margin:0;flex:0 0 auto;width:clamp(240px,30vw,420px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;transform:scale(calc(1 - var(--d,0) * .08));transition:transform .2s linear;box-shadow:0 30px 60px -30px rgba(30,21,18,.35)}
+.hg-card{position:relative;margin:0;flex:0 0 auto;width:clamp(240px,30vw,420px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,21,18,.35)}
 .hg-card img{width:100%;height:100%;object-fit:cover}
 .hg-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff;background:linear-gradient(to top,rgba(20,13,11,.7),transparent)}
 .hg-card b{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1}
@@ -1931,7 +1931,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
 body[data-view=panier] .closing{display:none}
 @media (max-width:900px){.pn-g{grid-template-columns:1fr;gap:26px}.pn-s{position:static}}
 /* Finitions onglet par onglet */
-.ln-pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lav);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.ln-pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lav);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;transition:transform .15s linear}
 .hg-dots{display:flex;gap:7px;height:8px}.hg-dots i{width:8px;height:8px;border-radius:4px;background:rgba(58,28,36,.18);transition:width .45s var(--ease),background .3s}.hg-dots i.on{width:28px;background:var(--lav)}
 @media (max-width:700px){.hg-dots{justify-content:center}.hg-run{height:290vh}.manifesto{padding:56px 0 96px}.ss-run{height:240vh}.zg{height:210vh}}
 .hm-gal.still .hg-dots{display:none}
@@ -3328,6 +3328,31 @@ function manifesto() {
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
 }
 
+/* ═══════════════ SUIVI DU DÉFILEMENT ═══════════════
+   Quand la barre de Safari s’ouvre ou se ferme, l’iPhone ne donne la position de la page qu’une dizaine de fois par seconde.
+   Suivre cette position telle quelle fait sauter les scènes : un petit ressort comble les trous, à chaque image. */
+function ressort() {
+  let f = null, y = 0, v = 0, last = 0;
+  return {
+    get v() { return y; }, stop() { f = null; },
+    // rend vrai tant qu’il y a encore du chemin
+    vers(p) {
+      const now = performance.now(), dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+      if (f === null || RM.matches) { f = y = p; v = 0; return false; }
+      f += (p - f) * (1 - Math.exp(-dt / .07));
+      if (FINE.matches) y = f; else { const w = 15, n = Math.ceil(dt / .005), h = dt / n; for (let i = 0; i < n; i++) { v += (w * w * (f - y) - 2 * w * v) * h; y += v * h; } }
+      if (Math.abs(p - y) < .0002 && Math.abs(v) < .002) { f = y = p; v = 0; return false; } return true;
+    }
+  };
+}
+// lire() donne l’avancée de la scène (ou null si elle est hors de l’écran), dessiner(p) la met en place
+function suivre(lire, dessiner) {
+  const r = ressort(); let raf = 0;
+  const pas = () => { raf = 0; const p = lire(); if (p == null) { r.stop(); return; } const encore = r.vers(p); dessiner(r.v); if (encore) kick(); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(pas); };
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick(); return kick;
+}
+
 /* ═══════════════ GOUTTE DE VERRE ═══════════════
    La pastille d’une rangée d’onglets : un clic la fait couler vers l’onglet ; on peut aussi l’attraper (doigt ou souris),
    la glisser de gauche à droite et la lâcher : elle se pose sur l’onglet le plus proche. Le texte est grossi à travers elle. */
@@ -3497,16 +3522,17 @@ function birth() {
     const lf = clamp((t - .803) / .067, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.22 + lf * lf * 7).toFixed(3)})`; finL.style.opacity = (lf < .5 ? 2 * lf * lf * 2 : 1).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); if (fl) fl.set(t > .87 ? 0 : clamp((t - .75) / .035, 0, 1)); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
     st.style.setProperty('--glow', clamp(Math.min((t - .64) / .06, (.9 - t) / .06), 0, 1).toFixed(3));
   }
-  const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, sec.offsetHeight - innerHeight), 0, 1); };
+  const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, sec.offsetHeight - st.offsetHeight), 0, 1); };
   // le film suit le doigt à travers un ressort : fluide, interruptible, sans saccade
-  let target = 0, vel = 0, raf = 0, last = 0;
+  let target = 0, vel = 0, raf = 0, last = 0, doux = null;
   function step(now) {
     const dt = Math.min(.05, (now - (last || now)) / 1000 || .016); last = now;
-    const w = 2 * Math.PI / .32; vel += (w * w * (target - shown) - 2 * w * vel) * dt; let x = shown + vel * dt;
-    if (Math.abs(target - x) < .0004 && Math.abs(vel) < .002) { x = target; vel = 0; raf = 0; last = 0; paint(x); return; }
+    if (doux === null || FINE.matches) doux = target; else doux += (target - doux) * (1 - Math.exp(-dt / .07));
+    const w = 2 * Math.PI / (FINE.matches ? .32 : .42); vel += (w * w * (doux - shown) - 2 * w * vel) * dt; let x = shown + vel * dt;
+    if (Math.abs(target - x) < .0004 && Math.abs(vel) < .002) { x = target; vel = 0; raf = 0; last = 0; doux = null; paint(x); return; }
     paint(x); raf = requestAnimationFrame(step);
   }
-  const onScroll = () => { target = prog(); if (RM.matches) { paint(target); return; } if (!raf) raf = requestAnimationFrame(step); };
+  const onScroll = () => { target = prog(); if (RM.matches) { paint(target); return; } if (!raf) { doux = shown; raf = requestAnimationFrame(step); } };
   addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', size);
   new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '150% 0px' }).observe(sec);
   size(); paint(prog());
@@ -4392,16 +4418,14 @@ function zoomGallery() {
   const sec = $('#zg'); if (!sec || RM.matches) { if (sec) sec.querySelector('.zg-tx').classList.add('on'); return; }
   st_cue(sec.querySelector('.zg-st'));
   const L = [...sec.querySelectorAll('.zg-l')], tx = sec.querySelector('.zg-tx'), S = [4, 5, 6, 5, 6, 8, 9], cue = sec.querySelector('.sc-cue');
-  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1); let raf = 0;
-  function draw() {
-    raf = 0; const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = clamp(-r.top / (r.height - innerHeight), 0, 1), e = p * p * (3 - 2 * p), fade = 1 - seg(p, .35, .7);
+  const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1); const vue = sec.querySelector('.zg-st');
+  function draw(p) {
+    const e = p * p * (3 - 2 * p), fade = 1 - seg(p, .35, .7);
     L.forEach((l, i) => { l.style.transform = `scale(${(1 + (S[i] - 1) * e).toFixed(4)})`; l.style.opacity = fade.toFixed(3); l.style.visibility = fade < .01 ? 'hidden' : 'visible'; });
     cue.style.opacity = (1 - seg(p, .02, .12)).toFixed(3);
     const t = seg(p, .64, .8); tx.style.opacity = t.toFixed(3); tx.style.transform = `scale(${(.9 + .1 * t).toFixed(4)})`; tx.classList.toggle('on', t > .5);
   }
-  const on = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); draw();
+  suivre(() => { const r = sec.getBoundingClientRect(); return !r.height || r.bottom < 0 || r.top > innerHeight ? null : clamp(-r.top / Math.max(1, r.height - vue.offsetHeight), 0, 1); }, draw);
 }
 /* ═══════════════ ACCUEIL : l’annonce des deux nouvelles bougies ═══════════════ */
 const LAUNCH = {
@@ -4706,17 +4730,13 @@ function storeShow() {
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1), ease = t => 1 - Math.pow(1 - t, 3), lerp = (a, b, t) => a + (b - a) * t;
   const tick = () => {
     raf = 0; if (VIEW !== 'boutique') return;
-    const r = run.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { pc = null; return; }
+    const r = run.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { RS.stop(); return; }
     if (st.clientWidth !== W || st.clientHeight !== H) place();
     const p = RM.matches ? 1 : clamp(-r.top / Math.max(1, run.offsetHeight - H), -.75, 1), lo = W < 700 ? -.72 : -.4;
-    // les bougies glissent vers leur place au lieu de sauter d’une position à l’autre
-    const now = performance.now(), dt = Math.min(50, now - last || 16); last = now;
-    if (pc == null || RM.matches) pc = p; else pc += (p - pc) * (1 - Math.exp(-dt / 70));
-    if (Math.abs(p - pc) > .0006) kick(); else pc = p;
-    draw(pc, lo);
+    if (RS.vers(p)) kick(); draw(RS.v, lo);
   };
   // places finales : une rangée (ordinateur) ou 3 + 2 (téléphone), calculées une fois et à chaque changement de taille
-  let W = 0, H = 0, pc = null, raf = 0, last = 0;
+  let W = 0, H = 0, raf = 0; const RS = ressort();
   const place = () => {
     W = st.clientWidth; H = st.clientHeight; if (!W) return; const phone = W < 700, hB = h.offsetTop + h.offsetHeight + 26;
     its.forEach((it, i) => {
@@ -4843,10 +4863,8 @@ function xdr() {
     </div>`;
   const st = sec.querySelector('.xdr-stick'), fr = sec.querySelector('.xdr-frame'), im = fr.querySelector('.xdr-img'), bg = fr.querySelector('.xdr-bg'), dim = fr.querySelector('.xdr-dim'), gl = sec.querySelector('.xdr-glow'), ln = [...sec.querySelectorAll('.xdr-h span')], eye = sec.querySelector('.xdr-eye');
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1), ease = t => 1 - Math.pow(1 - t, 3);
-  const tick = () => {
-    if (VIEW !== 'atelier') return;
-    const run = st.parentElement, r = run.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1);
-    if (r.bottom < 0 || r.top > innerHeight) return;
+  const lire = () => { if (VIEW !== 'atelier') return null; const { r, p } = runProgress(st.parentElement, st); return r.bottom < 0 || r.top > innerHeight ? null : p; };
+  const tick = p => {
     const a = ease(seg(p, 0, .45)), b = ease(seg(p, .12, .6));
     const ix = (1 - a) * 12, iy = (1 - a) * 16;
     fr.style.clipPath = `inset(${ix}% ${iy}% round ${(1 - a) * 32}px)`;
@@ -4856,7 +4874,7 @@ function xdr() {
     eye.style.opacity = seg(p, .4, .52).toFixed(3);
     ln.forEach((s, i) => { const t = ease(seg(p, .45 + i * .14, .62 + i * .14)); s.style.opacity = t.toFixed(3); s.style.transform = `translateY(${((1 - t) * 30).toFixed(1)}px)`; s.style.setProperty('--lit', (t * 100).toFixed(1) + '%'); });
   };
-  if (RM.matches) { sec.classList.add('still'); } else { addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', tick); }
+  if (RM.matches) { sec.classList.add('still'); } else suivre(lire, tick);
   // compteurs
   const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const to = +e.target.dataset.to; if (RM.matches) return; const t0 = performance.now(); (function f(now) { const q = Math.min(1, (now - t0) / 1500), k = 1 - Math.pow(1 - q, 4); e.target.textContent = Math.round(to * k); if (q < 1) requestAnimationFrame(f); })(t0); }), { threshold: .6 });
   sec.querySelectorAll('[data-to]').forEach(s => io.observe(s));
@@ -5043,20 +5061,20 @@ void main(){
     gl.uniform4fv(U.uS, sS); gl.uniform4fv(U.uZ, sZ); gl.uniform4fv(U.uD, sD); if (!live) { f('uM', 0); f('uLm', 9); } gl.drawArrays(gl.TRIANGLES, 0, 3);
     return live;
   }
-  let pc = null, raf = 0, boot = 0;
+  let pc = null, raf = 0, boot = 0; const RS = ressort();
   const loop = ms => {
     raf = 0; if (VIEW !== 'home' || dead) return;
     const r = run.getBoundingClientRect(); if (!r.height) return;
     if (!boot && r.top < innerHeight * 2.5 && r.bottom > -innerHeight) { boot = 1; init().then(() => { pc = null; kick(); }).catch(e => { console.warn(e); dead = true; back(); }); }
     if (r.bottom < -100 || r.top > innerHeight + 100) { pc = null; last = 0; return; }
-    const p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1); if (pc == null) pc = p; else pc += (p - pc) * .13;
+    const p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1); if (pc == null) RS.stop(); RS.vers(p); pc = RS.v;
     const on = draw(pc, window.__waxT != null ? window.__waxT : ms / 1000);
     // appareil lent : on baisse un peu la finesse pour rester fluide
     if (S && on && last) { slow = slow * .92 + (ms - last) * .08; if (slow > 27 && q > .5 && window.__waxT == null) { q = Math.max(.5, q * .8); slow = 16; } } last = on ? ms : 0; if (!on) q = Math.max(q, 1);
     if (on || Math.abs(p - pc) > .00015) kick();
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
-  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { pc = null; kick(); });
+  addEventListener('scroll', kick, { passive: true }); let largeur = innerWidth; addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; pc = null; } kick(); });
   cv.addEventListener('webglcontextlost', () => { if (dead) return; dead = true; back(); });
   navs.forEach((x, n) => x.addEventListener('click', () => scrollTo({ top: run.getBoundingClientRect().top + scrollY + (at(n) + REST * .5) / LEN * (run.offsetHeight - st.offsetHeight), behavior: 'smooth' })));
   kick();
@@ -5136,17 +5154,16 @@ function homeRange() {
 function homeTiles() {
   if (RM.matches) return;
   const tiles = $$('.ptiles .ptile');
-  const tick = () => {
-    if (VIEW !== 'home') return; const vh = innerHeight;
-    tiles.forEach(t => {
-      const r = t.getBoundingClientRect(); if (r.bottom < -50 || r.top > vh + 50) return;
-      const e = hease(clamp((vh - r.top) / (vh * .55), 0, 1));
-      t.style.transform = `scale(${hlerp(.9, 1, e).toFixed(4)})`; t.style.borderRadius = hlerp(36, PHONE.matches ? 0 : 18, e).toFixed(1) + 'px';
-      const im = t.querySelector('.pt-img'); if (im) im.style.transform = `translateY(${Math.max(0, ((r.top + r.height / 2) - vh / 2) * -.08).toFixed(1)}px)`;
-      const tx = t.querySelector('.pt-tx'); if (tx) { tx.style.opacity = hseg(e, .3, 1).toFixed(3); tx.style.transform = `translateY(${hlerp(26, 0, e).toFixed(1)}px)`; }
+  tiles.forEach(t => {
+    const im = t.querySelector('.pt-img'), tx = t.querySelector('.pt-tx'); let h = 0;
+    // une seule valeur suivie : la place de la tuile dans l’écran (0 en bas, 1 en haut)
+    suivre(() => { if (VIEW !== 'home') return null; const r = t.parentElement.getBoundingClientRect(), vh = innerHeight; h = t.offsetHeight; const top = r.top + t.offsetTop - t.parentElement.offsetTop; return top + h < -80 || top > vh + 80 ? null : (vh - top) / vh; }, p => {
+      const vh = innerHeight, top = vh * (1 - p), e = hease(clamp(p / .55, 0, 1));
+      t.style.transform = `scale(${hlerp(.9, 1, e).toFixed(4)})`; const br = hlerp(36, PHONE.matches ? 0 : 18, e).toFixed(1) + 'px'; if (t._b !== br) t.style.borderRadius = t._b = br;
+      if (im) im.style.transform = `translateY(${Math.max(0, (top + h / 2 - vh / 2) * -.08).toFixed(1)}px)`;
+      if (tx) { tx.style.opacity = hseg(e, .3, 1).toFixed(3); tx.style.transform = `translateY(${hlerp(26, 0, e).toFixed(1)}px)`; }
     });
-  };
-  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', tick); tick();
+  });
 }
 // 3. Une galerie qui glisse de côté pendant qu’on descend
 function homeGallery() {
@@ -5158,19 +5175,22 @@ function homeGallery() {
       <div class="wrap hg-dots" aria-hidden="true">${items.map(() => '<i></i>').join('')}</div>
     </div></div>`;
   const run = sec.firstElementChild, st = run.firstElementChild, tk = sec.querySelector('.hg-track'), bar = [...sec.querySelectorAll('.hg-dots i')], cards = [...tk.children];
-  const tick = () => {
-    if (VIEW !== 'home') return; const { r, p } = runProgress(run, st); if (r.bottom < 0 || r.top > innerHeight) return;
-    const max = Math.max(0, tk.scrollWidth - st.clientWidth), e = hseg(p, .08, .92);
-    tk.style.transform = `translate3d(${(-max * e).toFixed(1)}px,0,0)`; const at = Math.round(e * (cards.length - 1)); bar.forEach((b, i) => b.classList.toggle('on', i === at));
-    const cx = st.clientWidth / 2;
-    cards.forEach(c => { const cr = c.getBoundingClientRect(), d = clamp(Math.abs(cr.left + cr.width / 2 - cx) / st.clientWidth, 0, 1); c.style.setProperty('--d', d.toFixed(3)); });
-  };
-  if (RM.matches) sec.classList.add('still'); else { addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', tick); }
+  // places des cartes mesurées une fois, puis seulement si la largeur change
+  let W = 0, H = 0, max = 0, mid = [];
+  const size = () => { W = st.clientWidth; H = st.clientHeight; max = Math.max(0, tk.scrollWidth - W); mid = cards.map(c => c.offsetLeft + c.offsetWidth / 2 - tk.offsetLeft); };
+  if (RM.matches) { sec.classList.add('still'); return; }
+  let at0 = -1;
+  suivre(() => { if (VIEW !== 'home') return null; const { r, p } = runProgress(run, st); if (r.bottom < 0 || r.top > innerHeight) return null; if (st.clientWidth !== W || st.clientHeight !== H) size(); return p; }, p => {
+    const e = hseg(p, .08, .92), x = -max * e;
+    tk.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+    const at = Math.round(e * (cards.length - 1)); if (at !== at0) { at0 = at; bar.forEach((b, i) => b.classList.toggle('on', i === at)); }
+    cards.forEach((c, i) => { c.style.transform = `scale(${(1 - clamp(Math.abs(mid[i] + x - W / 2) / W, 0, 1) * .08).toFixed(4)})`; });
+  });
 }
 // 4. Le héros se retire en douceur : texte qui monte et s’estompe
 function heroOut() {
   if (RM.matches) return; const tx = $('.hero-txt');
-  addEventListener('scroll', () => requestAnimationFrame(() => { if (VIEW !== 'home') return; const p = clamp(scrollY / (innerHeight * .7), 0, 1); tx.style.opacity = (1 - p).toFixed(3); tx.style.transform = `translateY(${(-p * 60).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`; }), { passive: true });
+  suivre(() => VIEW !== 'home' || scrollY > innerHeight * 1.2 ? null : clamp(scrollY / (innerHeight * .7), 0, 1), p => { tx.style.opacity = (1 - p).toFixed(3); tx.style.transform = `translateY(${(-p * 60).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`; });
 }
 
 /* « Faites défiler » au début du film de l’atelier, « Continuez à défiler » à la fin : la page continue en dessous */
