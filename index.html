@@ -546,7 +546,7 @@ body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;op
 
 /* ═══════════════ FINITIONS APPLE ═══════════════ */
 /* page qui recule derrière une feuille (téléphone) */
-html.sheet-open,html.sheet-open body{background:#0A0706}
+html.sheet-open,html.sheet-open body{background:#E9DCE6}
 #page{transform-origin:50% 0}
 /* bords de feuille : fondu au lieu d’un trait */
 .sh-head{position:relative;z-index:2}
@@ -1899,6 +1899,27 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 @keyframes mbS{from{clip-path:inset(0 round 99px);background:var(--lav)}to{clip-path:inset(calc(50% - 3px) 0 round 99px)}}
 @keyframes mbF{from{clip-path:inset(calc(50% - 3px) 100% calc(50% - 3px) 0 round 99px)}to{clip-path:inset(calc(50% - 3px) 0 calc(50% - 3px) 0 round 99px)}}
 @keyframes mbO{from{clip-path:inset(calc(50% - 3px) 0 round 99px)}to{clip-path:inset(0 round 99px)}}
+h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
+.pp-title{padding-bottom:.16em;margin-bottom:-.04em}
+.news input{background:#fff;box-shadow:inset 0 0 0 1px rgba(58,28,36,.16)}.news input:focus{box-shadow:inset 0 0 0 2px var(--lav)}
+.news .btn{height:48px}
+.toast img{width:40px;height:40px;object-fit:contain;border-radius:50%;background:#FBEDEA;padding:4px;margin:-4px -6px -4px 0;flex:none}.toast img[hidden]{display:none}.toast.pic{padding-left:.7rem}
+.toast{max-width:calc(100vw - 20px)}#toast-t{min-width:0;overflow:hidden;text-overflow:ellipsis}.toast button{flex:none}
+@media (max-width:420px){.toast{gap:.7rem;font-size:.87rem}.toast img{margin-right:0}.toast button{padding:.5rem .75rem}}
+#bagbar *{white-space:nowrap}
+.scrim{background:rgba(58,34,52,.42)}
+.toast.on img{animation:tPic .55s cubic-bezier(.3,1.5,.5,1) .12s both}
+@keyframes tPic{from{transform:scale(.3);opacity:0}}
+.ci-pr,.ci .stepper span{display:inline-block}
+.ci-eta{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--lav) 9%,#fff);font-size:.84rem;line-height:1.35;color:var(--ink-2)}
+.ci-eta svg{width:20px;height:20px;flex:none;color:var(--lav)}.ci-eta b{font-weight:600;color:var(--ink)}
+.mnav span{transition:transform .35s var(--ease)}
+.mnav a:active span,.mnav button:active span{transform:translateX(5px)}
+.mnav a[aria-current]{color:var(--lav)}.mnav a[aria-current] span{font-size:0;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--lav)}
+.mnav>*{animation:mnIn .5s var(--ease) both}
+.mnav>:nth-child(2){animation-delay:.03s}.mnav>:nth-child(3){animation-delay:.06s}.mnav>:nth-child(4){animation-delay:.09s}.mnav>:nth-child(5){animation-delay:.12s}.mnav>:nth-child(6){animation-delay:.15s}.mnav>:nth-child(7){animation-delay:.18s}.mnav>:nth-child(n+8){animation-delay:.21s}
+@keyframes mnIn{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){.mnav>*,.toast.on img{animation:none}}
 @media (prefers-reduced-motion:reduce){.hq,.heart[aria-pressed=true] .hq{transition:none}.heart.pop .hq-w,.btn.mb::before,.btn.mb::after,.btn.mb.ok::after{animation:none}}
 /* ─── Ouverture : titre clair, photo, repère de défilement ─── */
 .hm-wick:not(.hm-range){background:linear-gradient(90deg,#FEF2E8,#F1E2D9)}
@@ -3487,7 +3508,7 @@ function cfgAdd() {
   const ex = cart.find(i => i.name === it.name);
   if (ex) ex.qty = Math.min(99, ex.qty + 1); else cart.push(Object.assign(it, { qty: 1 }));
   saveCart(); flyToBag(prodOf(it.key)); badge(true); haptic();
-  toast(tr('Ajouté au panier', 'In den Warenkorb gelegt', 'Added to bag') + ' · ' + (t === 'gourmande' ? pick(CUSTOM_P.name) : lbl('type', t)), tr('Voir', 'Ansehen', 'View'), openCart);
+  toast(tr('Ajouté au panier', 'Hinzugefügt', 'Added to bag') + ' · ' + (t === 'gourmande' ? pick(CUSTOM_P.name) : lbl('type', t)), tr('Voir', 'Ansehen', 'View'), openCart, prodOf(it.key).cut);
   if (Sheet.isOpen && Sheet.kind === 'cart') renderCart();
 }
 function cfgSend() {
@@ -3780,7 +3801,7 @@ function addToCart(k, qty = 1, color = null) {
   const ex = cart.find(i => i.name === name);
   if (ex) ex.qty = Math.min(99, ex.qty + qty); else cart.push({ key: k, name, label, price: p.price, qty });
   saveCart(); flyToBag(p); badge(true); haptic();
-  toast(tr('Ajouté au panier', 'In den Warenkorb gelegt') + ' · ' + pick(p.name), tr('Voir', 'Ansehen'), openCart);
+  toast(tr('Ajouté au panier', 'Hinzugefügt') + ' · ' + pick(p.name), tr('Voir', 'Ansehen'), openCart, color != null && FIG_IMG[k] ? FIG_IMG[k][color] : k === 'tulip' && color != null ? TULIP_IMG[p.colors[color].n[0]] || p.cut : p.cut);
   if (Sheet.isOpen && Sheet.kind === 'cart') renderCart();
 }
 /* La bougie s’envole de l’endroit touché jusqu’au sac : on voit où elle est partie */
@@ -3810,16 +3831,18 @@ function roll(el, txt) {
 }
 function itemsHtml() {
   if (!cart.length) return `<div class="empty"><img src="img/logo.webp" alt=""/><div class="h3">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</div><p class="small">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><a class="btn" href="#collection" data-close>${tr('Découvrir la boutique', 'Zum Shop')}</a></div>`;
-  return cart.map((it, i) => { const p = prodOf(it.key); return `<div class="ci-wrap"><div class="ci-del" aria-hidden="true">${tr('Retirer', 'Entfernen')}</div><div class="ci" data-i="${i}"><div class="ci-img" style="--tint:${p.tint}">${(() => { const cn = (it.name.split(' — ')[1] || '').trim(), tc = it.key === 'tulip' ? TULIP_IMG[cn] : FIG_IMG[it.key] && FIG_IMG[it.key][p.colors.findIndex(c => c.n[0] === cn)]; return tc ? `<img src="${tc}" alt=""/>` : `<img src="${p.cut}" alt="" style="${p.wide ? 'width:90%;height:auto' : ''}"/>`; })()}</div><div>
-    <div class="ci-top"><div><div class="ci-name">${pick(p.name)}</div><div class="ci-var">${esc(it.label || pick(p.line))}</div></div><div>${chf(it.price * it.qty)}</div></div>
+  return cart.map((it, i) => { const p = prodOf(it.key); return `<div class="ci-wrap"><div class="ci-del" aria-hidden="true">${tr('Retirer', 'Entfernen')}</div><div class="ci" data-i="${i}" data-nm="${esc(it.name)}"><div class="ci-img" style="--tint:${p.tint}">${(() => { const cn = (it.name.split(' — ')[1] || '').trim(), tc = it.key === 'tulip' ? TULIP_IMG[cn] : FIG_IMG[it.key] && FIG_IMG[it.key][p.colors.findIndex(c => c.n[0] === cn)]; return tc ? `<img src="${tc}" alt=""/>` : `<img src="${p.cut}" alt="" style="${p.wide ? 'width:90%;height:auto' : ''}"/>`; })()}</div><div>
+    <div class="ci-top"><div><div class="ci-name">${pick(p.name)}</div><div class="ci-var">${esc(it.label || pick(p.line))}</div></div><div><span class="ci-pr">${chf(it.price * it.qty)}</span></div></div>
     <div class="ci-bot"><div class="stepper"><button type="button" data-q="${i}" data-d="-1" aria-label="${tr('Moins', 'Weniger')}">−</button><span>${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="${tr('Plus', 'Mehr')}">+</button></div><button type="button" class="ci-rm" data-rm="${i}">${tr('Retirer', 'Entfernen')}</button></div></div></div></div>`; }).join('');
 }
 const sumHtml = () => { const s = cartSub(); return `<div class="sum"><div><span>${tr('Sous-total', 'Zwischensumme')}</span><span>${chf(s)}</span></div><div><span>${tr('Livraison (Suisse)', 'Versand (Schweiz)')}</span><span>${chf(SITE.shipping)}</span></div><div class="tot"><span>Total</span><span>${chf(s + SITE.shipping)}</span></div></div>`; };
 function renderCart() {
-  Sheet.body.innerHTML = `<div class="pane on">${itemsHtml()}</div>`;
+  const was = new Map(Sheet.kind === 'cart' ? $$('#sh-body .ci').map(c => [c.dataset.nm, [c.querySelector('.stepper span').textContent, c.querySelector('.ci-pr').textContent]]) : []);
+  Sheet.body.innerHTML = `<div class="pane on"${was.size ? ' style="animation:none"' : ''}>${itemsHtml()}</div>`;
+  $$('#sh-body .ci').forEach(c => { const o = was.get(c.dataset.nm); if (o) [c.querySelector('.stepper span'), c.querySelector('.ci-pr')].forEach((el, j) => { const t = el.textContent; if (o[j] !== t) { el.textContent = o[j]; roll(el, t); } }); });
   Sheet.foot.hidden = !cart.length;
   const prev = $('#sh-foot .tot span:last-child'), prevT = prev && prev.textContent;
-  Sheet.foot.innerHTML = cart.length ? sumHtml() + `<button type="button" class="btn block" style="margin-top:14px" id="go-co">${tr('Commander', 'Zur Kasse')}</button>` : '';
+  Sheet.foot.innerHTML = cart.length ? `<p class="ci-eta">${ICON.truck}<span>${tr('Livrée', 'Lieferung', 'Delivered')} <b>${eta()}</b></span></p>` + sumHtml() + `<button type="button" class="btn block" style="margin-top:14px" id="go-co">${tr('Commander', 'Zur Kasse')}</button>` : '';
   const g = $('#go-co'); if (g) g.onclick = checkoutAddress;
   const nt = $('#sh-foot .tot span:last-child'); if (nt && prevT && prevT !== nt.textContent) { const t = nt.textContent; nt.textContent = prevT; roll(nt, t); }
 }
@@ -4241,7 +4264,7 @@ function bentoFlame() {
 /* ═══════════════ MENU & TEXTES LÉGAUX ═══════════════ */
 function openMenu() {
   Sheet.open({ kind: 'menu', title: 'Menu',
-    body: `<nav class="mnav">${[['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')], ['#/atelier', tr('L’atelier', 'Das Atelier')], ['#/creer', tr('Créer', 'Gestalten', 'Create')], ['#sur-mesure', tr('Sur mesure', 'Nach Mass')], ['#/journal', 'Journal'], ['#/maison', tr('La maison', 'Das Haus')], ['#questions', tr('Questions', 'Fragen')]].map(([h, t]) => `<a href="${h}" data-close>${t}<span>→</span></a>`).join('')}<button type="button" data-quiz>${tr('Trouver ma bougie', 'Meine Kerze finden')}<span>→</span></button><button type="button" data-favs>${tr('Mes favoris', 'Meine Favoriten')} (${favs.length})<span>→</span></button><button type="button" data-contact>${tr('Nous écrire', 'Schreiben Sie uns')}<span>→</span></button></nav>
+    body: `<nav class="mnav">${[['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')], ['#/atelier', tr('L’atelier', 'Das Atelier')], ['#/creer', tr('Créer', 'Gestalten', 'Create')], ['#sur-mesure', tr('Sur mesure', 'Nach Mass')], ['#/journal', 'Journal'], ['#/maison', tr('La maison', 'Das Haus')], ['#questions', tr('Questions', 'Fragen')]].map(([h, t]) => { const on = h === '#/' + (VIEW === 'home' ? '' : VIEW === 'acheter' ? 'boutique' : VIEW); return `<a href="${h}" data-close${on ? ' aria-current="page"' : ''}>${t}<span>→</span></a>`; }).join('')}<button type="button" data-quiz>${tr('Trouver ma bougie', 'Meine Kerze finden')}<span>→</span></button><button type="button" data-favs>${tr('Mes favoris', 'Meine Favoriten')} (${favs.length})<span>→</span></button><button type="button" data-contact>${tr('Nous écrire', 'Schreiben Sie uns')}<span>→</span></button></nav>
       <div class="lang" style="display:inline-flex;margin-top:1.4rem" role="group" aria-label="Langue / Sprache / Language"><button type="button" data-lang="fr" aria-pressed="${LANG === 'fr'}"><span>Français</span></button><button type="button" data-lang="de" aria-pressed="${LANG === 'de'}"><span>Deutsch</span></button><button type="button" data-lang="en" aria-pressed="${LANG === 'en'}"><span>English</span></button></div>`,
     after() { $$('#sh-body [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); } });
 }
@@ -4267,8 +4290,9 @@ function openLegal(k) { const d = LEGAL[k]; Sheet.open({ kind: 'legal', title: p
 
 /* ═══════════════ MESSAGE BREF ═══════════════ */
 let toastT;
-function toast(msg, action, fn) {
+function toast(msg, action, fn, img) {
   const t = $('#toast'), b = $('#toast-b'); $('#toast-t').textContent = msg;
+  let im = t.querySelector('img'); if (!im) { im = new Image(); im.alt = ''; t.prepend(im); } im.hidden = !img; if (img) im.src = (window.__img || (x => x))(img); t.classList.toggle('pic', !!img);
   t.classList.toggle('act', !!action); b.textContent = action || ''; b.onclick = () => { t.classList.remove('on'); fn && fn(); };
   t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200);
 }
