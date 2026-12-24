@@ -793,6 +793,11 @@ body.has-bar .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .chap{transition:opacity .5s var(--ease)}
 .cfg-photo{position:absolute;left:50%;top:50%;height:min(80%,520px);width:auto;transform:translate(-50%,-48%) translate(var(--tx,0px),var(--ty,0px)) perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));z-index:1;pointer-events:none;will-change:transform;filter:drop-shadow(0 24px 30px rgba(60,30,20,.22));animation:cmpIn .5s var(--ease)}
 .cfg-photo[hidden]{display:none!important}
+.cfg-stage:not(.photo) .cfg-photo{opacity:0;animation:none}
+.cfg-stage .c3d-host{transition:opacity .6s var(--ease)}.cfg-stage.photo .c3d-host{opacity:0}
+.cfg-stage #cfg-3d{-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
+.cfg-stage #cfg-3d{z-index:1}.cfg-stage .cfg-aura{z-index:0!important}.cfg-stage .cfg-hint{z-index:2}.cfg-stage.modele .cfg-hint{bottom:62px}
+.cfg-stage.modele.amb .cfg-tools,.cfg-stage.modele.amb .cfg-hint{display:none!important}
 .cfg-stage.photo .c3d-host{visibility:hidden}
 .cfg-stage.photo .cfg-tools,.cfg-stage.photo .cfg-fail{display:none}
 .cfg-photo{transition:scale .4s var(--ease)}
@@ -822,13 +827,13 @@ body.has-bar .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 .cfg-floor{position:absolute;left:50%;bottom:9%;width:46%;height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,25,.28),transparent);display:none;z-index:0}
 .cfg-stage.photo .cfg-floor{display:block}
 .cfg-amb{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;z-index:2;transition:opacity .7s var(--ease),scale 1.2s var(--ease);scale:1.04;pointer-events:none}
-.cfg-stage.photo.amb .cfg-amb{opacity:1;scale:1}
+.cfg-stage.modele.amb .cfg-amb{opacity:1;scale:1}
 .cfg-amb-bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(28px) brightness(.72) saturate(1.2);opacity:0;z-index:2;transition:opacity .7s var(--ease);pointer-events:none}
-.cfg-stage.photo.amb .cfg-amb-bg{opacity:1}
-.cfg-stage:not(.photo) .cfg-amb-bg{display:none}
+.cfg-stage.modele.amb .cfg-amb-bg{opacity:1}
+.cfg-stage:not(.modele) .cfg-amb-bg{display:none}
 .cfg-vseg{display:none;top:auto;bottom:14px;left:50%;transform:translateX(-50%);z-index:3}
-.cfg-stage.photo .cfg-vseg{display:flex}
-.cfg-stage:not(.photo) .cfg-amb{display:none}
+.cfg-stage.modele .cfg-vseg{display:flex}
+.cfg-stage:not(.modele) .cfg-amb{display:none}
 
 /* finitions de revue */
 html.sheet-open .toast,body.locked .toast{top:calc(14px + env(safe-area-inset-top));bottom:auto;transform:translate3d(-50%,-160%,0) scale(.94)}
@@ -1973,7 +1978,7 @@ body[data-view=panier] .closing{display:none}
 .tiles.pills i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(60,30,20,.14);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}.tiles.pills [aria-checked=true] i{transform:scale(1.25)}
 .tile[aria-pressed=true],.tile[aria-checked=true]{box-shadow:inset 0 0 0 2px var(--lav)}
 .cfg-aura{position:absolute;inset:4% 2%;pointer-events:none;opacity:.75;transition:background-color .7s var(--ease);-webkit-mask:radial-gradient(50% 46% at 50% 52%,rgba(0,0,0,.6),transparent);mask:radial-gradient(50% 46% at 50% 52%,rgba(0,0,0,.6),transparent)}
-.cfg-stage:not(.photo) .cfg-aura,.cfg-stage.amb .cfg-aura{display:none}
+.cfg-stage:not(.modele) .cfg-aura,.cfg-stage.amb .cfg-aura{display:none}
 .jcard .jr small{margin-left:8px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--lav) 11%,#fff);color:var(--lav);font-size:.76rem;font-weight:600;white-space:nowrap}
 .art-pg{position:sticky;top:0;z-index:3;display:block;height:3px;margin-bottom:-3px;border-radius:2px;background:var(--lav);transform:scaleX(0);transform-origin:0 50%}
 .q{transition:background .4s,border-color .4s,padding .45s var(--ease),border-radius .4s}.q.open{background:#fff;border-color:transparent;border-radius:22px;padding:0 18px}.q.open button i{background:var(--lav)}
@@ -2346,7 +2351,7 @@ function flammeVive(cv) {
 }
 
 window.Candle3D = (function () {
-  let THREE, OrbitControls, FORMES = null, ready = null;
+  let THREE, OrbitControls, FORMES = null, FOND = null, ready = null;
   // Three.js : hébergé avec le site (carte d’import) puis esm.sh en secours si le premier CDN ne répond pas
   const SRC = [
     { core:'three', add:p => 'three/addons/' + p },
@@ -2354,7 +2359,7 @@ window.Candle3D = (function () {
   ];
   let ADD = SRC[0].add;
   const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('délai dépassé')), ms))]);
-  function from(s) { return Promise.all([import(s.core), import(s.add('controls/OrbitControls.js')), import('./lib/formes.js').then(m => m.default).catch(() => null)]).then(([t, o, f]) => { THREE = t; OrbitControls = o.OrbitControls; FORMES = f; ADD = s.add; neutral(); }); }
+  function from(s) { return Promise.all([import(s.core), import(s.add('controls/OrbitControls.js')), import('./lib/formes.js').then(m => m.default).catch(() => null)]).then(([t, o, f]) => { THREE = t; OrbitControls = o.OrbitControls; FORMES = f; ADD = s.add; neutral(); return new Promise(ok => { const i = new Image(), t = setTimeout(ok, 4000); i.onload = () => { clearTimeout(t); FOND = new THREE.Texture(i); FOND.colorSpace = THREE.SRGBColorSpace; FOND.generateMipmaps = false; FOND.minFilter = THREE.LinearFilter; FOND.needsUpdate = true; ok(); }; i.onerror = () => { clearTimeout(t); ok(); }; i.src = 'img/verre-fond.webp'; }); }); }
   // rendu des couleurs fidèle (« PBR Neutral ») : les teintes choisies restent celles de la palette, les blancs gardent leur relief
   function neutral() {
     const c = THREE.ShaderChunk, a = 'vec3 CustomToneMapping( vec3 color ) { return color; }';
@@ -2378,8 +2383,8 @@ window.Candle3D = (function () {
   }
   const PRESETS = {
     marsh: { type:'gourmande', shape:'evase', layers:['#F4EFE7','#D6303D'], ratio:[.5,.5], fill:.56, topping:'spirale', pipeH:1.8, pipeR:.86, pipeTurns:4.6, pipeW:.27, decos:['coeurs'], decoQty:'peu', decoColors:{ coeurs:'#D8283A' }, decoLean:.22, decoSize:1.1, decoRad:1.38, decoA0:1.57 },
-    lav:   { type:'gourmande', layers:['#F8EFE2','#B57AC6'], ratio:[.80,.20], fill:.775, topping:'fouettee', tiers:2, decoAt:[['tablette',-.44,-.16,-.15,.78],['coeurs',-.27,.36,-.12,.8],['coeurs',.40,.32,.12,.8],['coeurs',.34,-.12,.1,.72]], decos:['coeurs'], decoQty:'normal', decoColors:{ coeurs:'#A562C8', tablette:'#A562C8' }, decoLean:.85, decoRad:1.3, decoSink:.07, decoA0:.9 },
-    aut:   { type:'gourmande', layers:['#F8EFE2','#F08A10'], ratio:[.446,.554], fill:.79, topping:'boules', decoAt:[['tablette',-.45,.08,-.18,1],['papillons',.44,-.20,.16,.86],['coeurs',.20,.47,-.04,.86]], decos:['tablette','papillons','coeurs'], decoQty:'peu', decoColors:{ tablette:'#F08410', papillons:'#F08410', coeurs:'#F08410' }, decoLean:.6, decoSize:1.02, decoRad:1.0, decoA0:1.45 },
+    lav:   { type:'gourmande', layers:['#F8EFE2','#B57AC6'], ratio:[.755,.245], fill:.755, topping:'fouettee', tiers:2, decoAt:[['tablette',-.50,-.16,.35,.62,.10],['coeurs',-.30,.50,-.12,.78,.06],['coeurs',.34,.50,.22,.78,.06],['coeurs',.50,-.02,.25,.70,.08]], decos:['coeurs'], decoQty:'normal', decoColors:{ coeurs:'#A562C8', tablette:'#A562C8' }, decoLean:.85, decoRad:1.3, decoSink:.07, decoA0:.9 },
+    aut:   { type:'gourmande', layers:['#F8EFE2','#FA8C0C'], ratio:[.446,.554], fill:.79, topping:'boules', decoAt:[['tablette',-.45,.06,-.12,.98],['papillons',.42,-.16,.30,.68],['coeurs',.20,.47,-.04,.86]], decos:['tablette','papillons','coeurs'], decoQty:'peu', decoColors:{ tablette:'#FF8A0A', papillons:'#FF8A0A', coeurs:'#FF8A0A' }, decoLean:.6, decoSize:1.02, decoRad:1.0, decoA0:1.45 },
     tulip: { type:'tulipe', colors:['#E77D90'] },
   };
   const TULIP_COLORS = { 'Rose':['#F23A7C','#FA8FC6'], 'Orange clair':['#F76A50','#FDA68E'], 'Rouge & Bleu clair':['#C8323A','#86BFE0'], 'Violet':['#9450E8','#C698F8'] };
@@ -2401,19 +2406,20 @@ window.Candle3D = (function () {
     const glow = m => { if (!U) return m; m.onBeforeCompile = sh => {
       sh.uniforms.uGlow = U.glow; sh.uniforms.uWick = U.wick;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos; uniform float uGlow; uniform vec3 uWick;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, .48, .16) * uGlow * exp(-distance(vWPos, uWick) * .85);');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos; uniform float uGlow; uniform vec3 uWick;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * .10;\ntotalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, .48, .16) * uGlow * exp(-distance(vWPos, uWick) * .85);');
     }; m.customProgramCacheKey = () => 'yumiya-glow'; return m; };
     // le fond de la page reste visible à travers le verre : là où il n’y a pas de cire, seuls les reflets et les bords sont dessinés
-    const verre = (m, tr) => { m.onBeforeCompile = sh => {
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; attribute float haut; attribute float fond;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat g0 = .44 * fond; vGy = position.y < g0 ? position.y / fond : .44 + position.y - g0; vHt = haut - g0 + .44;');
-      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; float vTa = 0.;');
+    const verre = (m, tr) => { const fd = tr && FOND; m.onBeforeCompile = sh => { if (fd) sh.uniforms.uFond = { value:FOND };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; varying float vGr; attribute float haut; attribute float fond;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat g0 = .44 * fond; vGy = position.y < g0 ? position.y / fond : .44 + position.y - g0; vHt = haut - g0 + .44; vGr = step(.9, fond);');
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; varying float vGr; float vTa = 0.;' + (fd ? 'uniform sampler2D uFond;' : ''));
       if (tr) f = f.replace('#include <transmission_fragment>', THREE.ShaderChunk.transmission_fragment.replace('material.thickness = thickness;', 'material.thickness = thickness * (1. + 9. * smoothstep(.46, .30, vGy));') + '\n#ifdef USE_TRANSMISSION\nvTa = clamp((transmitted.a - .5) * 2., 0., 1.);\n#endif');
-      sh.fragmentShader = f.replace('#include <opaque_fragment>', `float ndv = abs(dot(normal, normalize(vViewPosition))), fr = pow(1. - ndv, 3.), Fz = .034 + .966 * pow(1. - ndv, 5.), bas = smoothstep(.50, .40, vGy);
+      sh.fragmentShader = f.replace('#include <opaque_fragment>', `float ndv = abs(dot(normal, normalize(vViewPosition))), fr = pow(1. - ndv, mix(3., 4.2, vGr)), Fz = .034 + .966 * pow(1. - ndv, 5.), bas = smoothstep(.50, .40, vGy);
         float sw = sin(vGy * 46. + sin(vNormal.x * 5.) * 2.2 + vNormal.x * 6.) * .5 + sin(vGy * 21. - vNormal.x * 9.) * .5; float br = smoothstep(-.1, .85, sw), dk = smoothstep(.05, -.9, sw);
-        vec3 sp = max(totalSpecular - .80 * Fz, 0.) * 2.6; float lv = smoothstep(vHt - .05, vHt - .015, vGy); float ed = clamp(fr * .80 + lv * .38, 0., .9), be = bas * (.14 + .50 * dk + .46 * br);
-        float ab = clamp(max(sp.r, max(sp.g, sp.b)) * .9 + ed + be, 0., 1.); vec3 cb = (sp + vec3(.46, .46, .49) * ed + mix(vec3(.30, .29, .30), vec3(1., 1., 1.), br) * be) / max(ab, .001);
-        gl_FragColor = vec4(mix(cb, mix(totalDiffuse, vec3(.27, .24, .22), fr * .75) + sp * .7, vTa), mix(ab, max(ab, 1.), vTa) ${tr ? '' : '* .4'});`);
-    }; m.customProgramCacheKey = () => 'yumiya-verre' + tr; return m; };
+        vec3 sp = max(totalSpecular - .80 * Fz, 0.) * 2.6; float lv = smoothstep(vHt - .05, vHt - .015, vGy); float ed = clamp(fr * .80 + lv * mix(.38, .55, vGr), 0., .9), be = bas * (.14 + .50 * dk + .46 * br);
+        float ab = clamp(max(sp.r, max(sp.g, sp.b)) * .9 + ed + be, 0., 1.); vec3 cb = (sp + mix(vec3(.46, .46, .49), vec3(.36, .33, .32), vGr) * ed + mix(vec3(.30, .29, .30), vec3(1., 1., 1.), br) * be) / max(ab, .001);
+        gl_FragColor = vec4(mix(cb, mix(totalDiffuse, vec3(.27, .24, .22), fr * .75) + sp * .7, vTa), mix(ab, max(ab, 1.), vTa) ${tr ? '' : '* .4 * (1. - vGr * bas)'});
+        ${fd ? `{ vec3 vn = normalize(vNormal), up = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz); float u = vn.x / max(.2, sqrt(max(0., 1. - pow(dot(vn, up), 2.)))), v = vGy / .44; vec3 ph = texture2D(uFond, vec2(clamp(u, -.99, .99) * .5 + .5, clamp(v, .05, .99))).rgb; float k = vGr * smoothstep(1.015, .985, v); gl_FragColor = mix(gl_FragColor, vec4(min(ph * 1.14, vec3(1.)), 1.), k); }` : ''}`);
+    }; m.customProgramCacheKey = () => 'yumiya-verre' + tr + !!fd; return m; };
     return {
       // vrai verre : il dévie ce qu’on voit au travers et reflète le studio
       glass: tint => verre(new THREE.MeshPhysicalMaterial({ color:tint || '#ffffff', metalness:0, roughness:0, transmission:1, transparent:true, ior:1.45, thickness:.07, attenuationColor:new THREE.Color(tint || '#eef6f2'), attenuationDistance:6, envMapIntensity:1.1, depthWrite:false, side:THREE.FrontSide }), true),
@@ -2425,10 +2431,10 @@ window.Candle3D = (function () {
       // fond épais du verre : plus dense que les parois
       glassBase: new THREE.MeshPhysicalMaterial({ color:'#eef3f1', roughness:.06, transparent:true, opacity:.3, envMapIntensity:2.4, clearcoat:1, clearcoatRoughness:.03, depthWrite:false }),
       wood: new THREE.MeshStandardMaterial({ color:'#D9BE97', roughness:.85, bumpMap:nt, bumpScale:2 }),
-      cotton: new THREE.MeshStandardMaterial({ color:'#E6CFAE', roughness:.8, bumpMap:nt, bumpScale:1.5 }),
+      cotton: new THREE.MeshStandardMaterial({ color:'#EBDAC3', roughness:.8, bumpMap:nt, bumpScale:1.5 }),
       glossy: c => new THREE.MeshPhysicalMaterial({ color:c, roughness:.32, clearcoat:.6, clearcoatRoughness:.3, envMapIntensity:.75 }),
       // cire des décorations : mate-satinée, couleur légèrement voilée comme la vraie cire
-      decoWax: c => { const col = new THREE.Color(c), hsl = {}; col.getHSL(hsl); col.setHSL(hsl.h, hsl.s * .95, Math.min(.9, hsl.l * .94)); return glow(new THREE.MeshPhysicalMaterial({ color:col, roughness:.44, bumpMap:nt, bumpScale:.2, sheen:.35, sheenRoughness:.5, sheenColor:col.clone().lerp(new THREE.Color('#ffffff'), .45), clearcoat:.22, clearcoatRoughness:.4, envMapIntensity:.75, side:THREE.DoubleSide })); },
+      decoWax: c => { const col = new THREE.Color(c), hsl = {}; col.getHSL(hsl); col.setHSL(hsl.h, Math.min(1, hsl.s * 1.05), Math.min(.9, hsl.l * .96)); return glow(new THREE.MeshPhysicalMaterial({ color:col, roughness:.44, bumpMap:nt, bumpScale:.2, sheen:.2, sheenRoughness:.5, sheenColor:col.clone(), clearcoat:.12, clearcoatRoughness:.4, envMapIntensity:.7, side:THREE.DoubleSide })); },
       pearl: c => new THREE.MeshPhysicalMaterial({ color:c, roughness:.18, metalness:.1, clearcoat:1, iridescence:.6, iridescenceIOR:1.3, envMapIntensity:1.1 })
     };
   }
@@ -2509,14 +2515,14 @@ window.Candle3D = (function () {
   function labelTex(spec, logoImg) {
     const text = spec.label || '', paper = spec.labelPaper || 'blanc', style = spec.labelStyle || 'logo', font = spec.labelFont || 'serif';
     const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-    const bg = { blanc:'#EBCFBB', kraft:'#C9A578', noir:'#211B19', rose:'#F4D3D6' }[paper] || '#EBCFBB', ink = paper === 'noir' ? '#F3E6DA' : paper === 'kraft' ? '#3B2516' : '#2b2b2b';
+    const bg = { blanc:'#EBD3BD', kraft:'#C9A578', noir:'#211B19', rose:'#F4D3D6' }[paper] || '#EBD3BD', ink = paper === 'noir' ? '#F3E6DA' : paper === 'kraft' ? '#3B2516' : '#2b2b2b';
     x.fillStyle = bg; x.beginPath(); x.arc(256, 256, 250, 0, Math.PI * 2); x.fill();
     if (paper === 'kraft') { for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(80,50,20,${Math.random() * .08})`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } }
     if (style !== 'logo') { x.strokeStyle = ink; x.lineWidth = 6; x.beginPath(); x.arc(256, 256, 236, 0, Math.PI * 2); x.stroke(); }
     if (style === 'logo' && logoImg && logoImg.complete && logoImg.naturalWidth) {
       x.save(); x.beginPath(); x.arc(256, 256, 231, 0, Math.PI * 2); x.clip(); const s = text ? 360 : 736;
       if (paper === 'noir') { x.filter = 'invert(1)'; x.globalCompositeOperation = 'screen'; } else x.globalCompositeOperation = 'multiply';
-      for (let k = 0; k < 2; k++) x.drawImage(logoImg, 256 - s / 2, text ? 40 : 256 - s / 2, s, s);
+      for (let k = 0; k < 1; k++) x.drawImage(logoImg, 256 - s / 2, text ? 40 : 256 - s / 2, s, s);
       x.restore();
     }
     const fam = font === 'script' ? '"Great Vibes", "Brush Script MT", cursive' : font === 'caps' ? 'Jost, Helvetica, sans-serif' : '"Cormorant Garamond", Georgia, serif';
@@ -2576,14 +2582,14 @@ window.Candle3D = (function () {
 
     const layers = spec.layers && spec.layers.length ? spec.layers : ['#F4EFE7'];
     const ratio = spec.ratio && spec.ratio.length === layers.length ? spec.ratio : layers.map(() => 1 / layers.length);
-    const wm = M.wax('#ffffff'); wm.vertexColors = true; const wx = new THREE.Mesh(waxGeo(R, H, shape, base, fill, layers, ratio), wm); wx.receiveShadow = true; grp.add(wx); parts.layers.push({ m:wx, h:fill, y0:-fill / 2 });
+    const wm = M.wax('#ffffff'); wm.vertexColors = true; wm.sheen = 0; wm.clearcoat = .1; wm.envMapIntensity = .7; wm.roughness = .5; const wx = new THREE.Mesh(waxGeo(R, H, shape, base, fill, layers, ratio), wm); wx.receiveShadow = true; grp.add(wx); parts.layers.push({ m:wx, h:fill, y0:-fill / 2 });
     const top = fill, rTop = innerR(R, H, shape, top), cm = M.cream(spec.creamColor);
     let topping = spec.topping || 'rosettes'; if (topping === 'pochee') topping = 'spirale';
     let crownTop = top + .05;
     if (topping !== 'none') {
       const r = rnd(7), crown = new THREE.Group();
       const fk = { spirale:'spirale', fouettee:'fouettee', boules:'aut' }[topping], fg = fk && forme(fk);
-      if (fg) { const k = rTop / .93, m = new THREE.Mesh(fg, cm); m.scale.setScalar(k); m.position.y = top - .02; m.castShadow = m.receiveShadow = true; crown.add(m); crownTop = top + { spirale:.86, fouettee:.74, boules:.44 }[topping] * k; }
+      if (fg) { const k = rTop / .93, m = new THREE.Mesh(fg, cm); m.scale.setScalar(k); m.position.y = top - .02; m.castShadow = m.receiveShadow = true; crown.add(m); crownTop = top + { spirale:.86, fouettee:.80, boules:.36 }[topping] * k; }
       else { if (cm.vertexColors) cm.vertexColors = false;
       const disk = new THREE.Mesh(new THREE.CylinderGeometry(rTop * .985, rTop, .1, 96), cm); disk.position.y = top + .04; crown.add(disk);
       const sc = rTop / .925;
@@ -2631,17 +2637,17 @@ window.Candle3D = (function () {
       else if (t === 'papillons') { const b = new THREE.Group(), wg = wingGeo(.52); const l = new THREE.Mesh(wg, gl), rg = new THREE.Mesh(wg, gl); rg.scale.x = -1; l.rotation.y = .35; rg.rotation.y = -.35; const body = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .26, 4, 8), M.decoWax(new THREE.Color(c).offsetHSL(0, 0, -.12))); b.add(l, rg, body); place(b, a, rad, .12, .55); }
       else if (t === 'perles') { const r2 = rnd(Math.round(a * 100) + 5), pm = M.pearl(c); for (let k = 0; k < 9; k++) { const aa = a + (r2() - .5) * .7, rr = rad + (r2() - .5) * .25, x = Math.cos(aa) * rr, z = Math.sin(aa) * rr; const sp = new THREE.Mesh(new THREE.SphereGeometry(.035 + r2() * .02, 14, 10), pm); sp.position.set(x, surfY(x, z) + .015, z); grp.add(sp); parts.decos.push(sp); } }
     };
-    if (spec.decoAt) spec.decoAt.forEach(([t, x, z, ry, k]) => { const n0 = grp.children.length; make(t, Math.atan2(z, x), Math.hypot(x, z)); const o = grp.children[grp.children.length - 1]; if (grp.children.length > n0) { o.rotation.set(-.68, ry, 0, 'YXZ'); o.scale.multiplyScalar(k); o.position.y -= .05; } });
+    if (spec.decoAt) spec.decoAt.forEach(([t, x, z, ry, k, en]) => { const n0 = grp.children.length; make(t, Math.atan2(z, x), Math.hypot(x, z)); const o = grp.children[grp.children.length - 1]; if (grp.children.length > n0) { o.rotation.set(-.68, ry, 0, 'YXZ'); o.scale.multiplyScalar(k); o.position.y -= (en || .08); } });
     else if (types.length) for (let i = 0; i < qty; i++) { const a = i / qty * Math.PI * 2 + (spec.decoA0 != null ? spec.decoA0 : .6), rad = (qty > 4 && i % 2 ? .3 : .47) * (spec.decoRad || 1); make(types[i % types.length], a, rad); }
     // mèche
     let wick;
     // nos bougies ont toutes une mèche en coton
-    { const g = new THREE.CylinderGeometry(.050, .054, 1.5, 20, 12), q = g.attributes.position; for (let k = 0; k < q.count; k++) q.setX(k, q.getX(k) + .012 * Math.sin(q.getY(k) * 3)); g.computeVertexNormals(); wick = new THREE.Mesh(g, M.cotton); }
+    { const g = new THREE.CylinderGeometry(.043, .046, 1.5, 20, 12), q = g.attributes.position; for (let k = 0; k < q.count; k++) q.setX(k, q.getX(k) + .012 * Math.sin(q.getY(k) * 3)); g.computeVertexNormals(); wick = new THREE.Mesh(g, M.cotton); }
     const wTop = Math.max(crownTop + .30, top + .8);
     wick.position.y = wTop - .75; wick.castShadow = true; grp.add(wick); parts.wick = wick;
     // étiquette
     if ((spec.labelStyle || 'logo') !== 'aucune') {
-      const ly = H * .51, [q0, q1] = gR(R, shape), rl = q0 + (q1 - q0) * ly / H + .008, slope = (q1 - q0) / H, lh = 1.06;
+      const ly = H * (spec.size === 'grande' ? .48 : .495), [q0, q1] = gR(R, shape), rl = q0 + (q1 - q0) * ly / H + .008, slope = (q1 - q0) / H, lh = spec.size === 'grande' ? 1.2 : 1.13;
       const lab = new THREE.Mesh(new THREE.CylinderGeometry(rl + slope * lh / 2, rl - slope * lh / 2, lh, 64, 1, true, -lh / 2 / rl, lh / rl), new THREE.MeshStandardMaterial({ map:labelTex(spec, env.logo), alphaTest:.5, roughness:.55, envMapIntensity:.7, side:THREE.FrontSide }));
       lab.position.y = ly; lab.name = 'label'; grp.add(lab);
     }
@@ -2772,7 +2778,7 @@ window.Candle3D = (function () {
         scene.add(obj); if (spec.amb) setAmb(spec.amb);
         const h = Math.max(obj.userData.height || 2, ((obj.userData.wickTop || 0) + .55) * .9); ctr.target.set(0, h * .52, 0);
         if (!build.done) {
-          { const z = (spec0 && spec0.story) ? ((el.clientWidth / Math.max(1, el.clientHeight)) < .8 ? 1.3 : .9) : (spec0 && spec0.eco ? .74 : 1); const d = (h * 2.55 + 2.4) * z * 1.22; cam.position.set(0, h * .5 + d * .3, d); }
+          { const z = (spec0 && spec0.story) ? ((el.clientWidth / Math.max(1, el.clientHeight)) < .8 ? 1.3 : .9) : (spec0 && spec0.eco ? .66 : 1); const d = (h * 2.55 + 2.4) * z * 1.22; cam.position.set(0, h * .5 + d * .3, d); }
           build.done = true;
         }
         shadow.scale.setScalar(1); ao.visible = true;
@@ -3545,6 +3551,7 @@ const SC_COL = { Lavande: '#B596DC', Vanille: '#F3DC94', Fraise: '#EE7F93', Pomm
 const lbl = (k, v) => { const o = (OPT[k] || []).find(x => x[0] === v); return o ? pick(o[1]) : v; };
 const colName = c => { const p = PAL.find(x => x[0] === c); return p ? pick(p[1]) : c; };
 function cfgSpec() {
+  if (CFG.type === 'lav' || CFG.type === 'aut') return Object.assign({}, Candle3D.PRESETS[CFG.type], { amb: 'atelier' });
   if (CFG.type === 'tulipe') return { type: 'tulipe', colors: Candle3D.TULIP_COLORS[CFG.tulip] };
   const L = CFG.layers.slice(0, CFG.n);
   return { type: 'gourmande', amb: 'atelier', shape: 'droit', size: CFG.size, layers: L, ratio: L.map(() => 1 / L.length), fill: CFG.topping === 'none' ? .82 : .77, topping: CFG.topping,
@@ -3566,15 +3573,15 @@ function cfgSummary(plain) {
   if (!plain) lines.push([tr('Prix', 'Preis', 'Price'), chf(cfgPrice())]);
   return plain ? lines.map(l => l[0] + ' : ' + l[1]).join(' · ') : lines.map(l => `<span><em>${l[0]}</em> — ${esc(l[1])}</span>`).join('<br/>');
 }
-let C3 = null, cfgT = 0;
+let C3 = null, C3ok = false, cfgT = 0;
 const TULIP_IMG = { 'Violet': 'img/tulip-hq-violet.webp', 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rose.webp' };
 function cfgApply() {
   const au = $('#cfg-aura'); if (au && au.dataset.s !== CFG.scent) { const first = !au.dataset.s; au.dataset.s = CFG.scent; au.style.backgroundColor = SC_COL[CFG.scent]; if (!first && !RM.matches) au.animate([{ transform: 'scale(.7)', opacity: .2 }, { transform: 'scale(1.12)', opacity: 1, offset: .55 }, { transform: 'none', opacity: .75 }], { duration: 900, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
   if (!OPT.topping.some(o => o[0] === CFG.topping)) CFG.topping = 'fouettee';
-  // tulipe : les vrais rendus de la bougie ; gourmande : la 3D qui se compose en direct
+  // la vraie photo patiente pendant que la 3D se charge, et la remplace si la 3D n’est pas disponible
   const ph = $('#cfg-photo'), stg = ph && ph.parentElement, tul = CFG.type !== 'gourmande';
   if (ph) {
-    stg.classList.toggle('photo', tul); ph.hidden = !tul;
+    stg.classList.toggle('modele', tul); stg.classList.toggle('photo', tul && !C3ok); ph.hidden = !tul; const lb = $('#cfg-lit'); if (lb) lb.hidden = CFG.type === 'tulipe';
     if (tul) {
       const key = CFG.type === 'lav' ? 'lav' : CFG.type === 'aut' ? 'aut' : 'tul';
       const cut = { lav: 'img/cut-lav.webp', aut: 'img/cut-aut.webp', tul: TULIP_IMG[CFG.tulip] || TULIP_IMG.Rose }[key];
@@ -3586,8 +3593,8 @@ function cfgApply() {
       const bgEl = $('#cfg-amb-bg'); if (bgEl.getAttribute('src') !== asrc) bgEl.src = asrc;
     }
   }
-  if (C3) C3.autoRotate(!tul);
-  clearTimeout(cfgT); cfgT = setTimeout(() => { if (C3 && !tul) C3.set(cfgSpec()); }, 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
+  if (C3) C3.autoRotate(true);
+  clearTimeout(cfgT); cfgT = setTimeout(() => { if (C3) C3.set(cfgSpec()); }, 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
 function cfgRender() {
   const tiles = (k, multi) => `<div class="tiles" role="${multi ? 'group' : 'radiogroup'}">${OPT[k].map(([v, n, sub]) => { const on = multi ? CFG[k].includes(v) : CFG[k] === v; return `<button type="button" class="tile" data-k="${k}" data-v="${v}" ${multi ? `aria-pressed="${on}"` : `role="radio" aria-checked="${on}"`}>${pick(n)}${sub ? `<small>${pick(sub)}</small>` : ''}</button>`; }).join('')}</div>`;
   const TP = { lav: 'img/cut-lav.webp', aut: 'img/cut-aut.webp', gourmande: 'img/verre-couches.webp', tulipe: 'img/tulip-hq-violet.webp' };
@@ -3642,7 +3649,7 @@ function configurator() {
     if (!e.isIntersecting) return; o.disconnect();
     C3 = Candle3D.mount(host, Object.assign(cfgSpec(), { eco: true }));
     const to = setTimeout(fail, 14000);
-    C3.ready.then(a => { clearTimeout(to); if (!a) fail(); else { $('#cfg-fail').hidden = true; $$('.cfg-tools,.cfg-hint').forEach(x => x.style.display = ''); } }).catch(fail);
+    C3.ready.then(a => { clearTimeout(to); if (!a) fail(); else { C3ok = true; setTimeout(() => stage.classList.remove('photo'), 250); $('#cfg-fail').hidden = true; $$('.cfg-tools,.cfg-hint').forEach(x => x.style.display = ''); } }).catch(fail);
   }), { rootMargin: '60% 0px' }).observe(host);
 }
 const CUSTOM_P = { name: ['Gourmande sur mesure', 'Gourmet nach Mass', 'Custom gourmand'], full: ['Bougie gourmande sur mesure', 'Gourmet-Kerze nach Mass'], tint: 'var(--t-lav)', cut: 'img/cut-marsh.webp' };
