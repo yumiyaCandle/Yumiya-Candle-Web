@@ -2112,7 +2112,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
     <div class="sec-hd"><div><div class="eyebrow rv" data-t="facts.eye">Nos engagements</div><h2 class="h2" id="facts-t" data-split data-t="facts.t">L’essentiel, <em>sans compromis</em></h2></div></div>
     <div class="bento">
       <div class="bt bt-a rv-img"><img src="img/p-lav.webp" alt="Bougie Lavande coulée à la main" loading="lazy"/><div class="bt-tx"><span class="k" data-ab>L’atelier</span><b data-ab>Coulée à la main</b><span data-ab>Une à une, à l’atelier</span></div></div>
-      <div class="bt bt-b rv" style="--dl:.08s"><span class="k" data-ab>La cire</span><div class="big"><span data-count="100">100</span><sup>%</sup></div><b data-ab>Cire de soja</b><span data-ab>100 % végétale, sans paraffine</span></div>
+      <div class="bt bt-b rv" style="--dl:.08s"><span class="k" data-ab>La cire</span><div class="big"><span>100</span><sup>%</sup></div><b data-ab>Cire de soja</b><span data-ab>100 % végétale, sans paraffine</span></div>
       <div class="bt bt-c rv" style="--dl:.16s"><div class="flame-at" id="bento-flame"></div><span class="k" data-ab>La mèche</span><b data-ab>Mèche en coton</b><span data-ab>Une flamme douce et régulière</span></div>
       <div class="bt bt-d rv" style="--dl:.24s"><i class="ch" aria-hidden="true"></i><div><b data-ab>Fabriquée en Suisse</b><span data-ab>Livrée avec soin, partout en Suisse</span></div><img src="img/cut-tulip.webp" alt="" loading="lazy"/></div>
     </div>
@@ -2139,7 +2139,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
       <div class="eyebrow rv" data-t="mai.eye">La maison Yumiya</div>
       <h2 class="h2" id="mai-t" style="margin:1rem 0 1.4rem" data-split data-ab>Une passion <em>qui brûle</em></h2>
       <p class="lead rv" data-ab>Née à La Neuveville d’un amour des senteurs et de l’artisanat soigné, Yumiya Candle imagine des bougies pour chaque émotion et chaque moment précieux.</p>
-      <div class="stats rv"><div><b data-count="5">5</b><span data-ab>élèves fondateurs</span></div><div><b data-count="8">8</b><span data-ab>leçons par semaine à l’atelier</span></div><div><b><span data-count="100">100</span>%</b><span data-ab>cire de soja végétale</span></div><div><b>1</b><span data-ab>atelier, à La Neuveville</span></div></div>
+      <div class="stats rv"><div><b data-count="5">5</b><span data-ab>élèves fondateurs</span></div><div><b data-count="8">8</b><span data-ab>leçons par semaine à l’atelier</span></div><div><b><span>100</span>%</b><span data-ab>cire de soja végétale</span></div><div><b>1</b><span data-ab>atelier, à La Neuveville</span></div></div>
       <button type="button" class="link rv" id="story-open" data-t="mai.more">Lire notre histoire →</button>
     </div>
   </div>
@@ -2225,7 +2225,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
       <div><h4 data-t="ft.write">Nous écrire</h4><ul><li><button type="button" data-contact data-t="ft.contact">Formulaire de contact</button></li><li><a href="mailto:yumiyacandle@outlook.com">yumiyacandle@outlook.com</a></li><li><a href="https://www.instagram.com/yumiya.candle/" target="_blank" rel="noopener">Instagram · @yumiya.candle</a></li><li>Route de Neuchâtel 7<br/>2520 La Neuveville</li></ul></div>
     </div>
     <div class="ft-word" id="ft-word" aria-hidden="true">Yumiya</div>
-    <div class="ft-bot"><span>© <span id="yr">2026</span> Yumiya Candle · <span data-t="ft.esc">Entreprise d’élèves de l’École Supérieure de Commerce de La Neuveville</span></span><div class="pay" aria-label="Paiements acceptés"><span>TWINT</span><span>VISA</span><span>MASTERCARD</span></div></div>
+    <div class="ft-bot"><span>© <span id="yr">2026</span> Yumiya Candle · <span data-t="ft.esc">Entreprise d’élèves de l’École Supérieure de Commerce de La Neuveville</span></span><div class="pay" aria-label="Paiements acceptés"><span>TWINT</span></div></div>
   </div>
 </footer>
 </div>
@@ -3772,11 +3772,7 @@ function openProduct(k, from) {
     } });
 }
 
-function eta() {
-  const add = n => { const d = new Date(); let c = 0; while (c < n) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) c++; } return d; };
-  const f = d => d.toLocaleDateString(LANG === 'de' ? 'de-CH' : LANG === 'en' ? 'en-GB' : 'fr-CH', { weekday: 'short', day: 'numeric', month: 'long' });
-  return tr('entre le ' + f(add(5)) + ' et le ' + f(add(10)), 'zwischen ' + f(add(5)) + ' und ' + f(add(10)), 'between ' + f(add(5)) + ' and ' + f(add(10)));
-}
+const eta = () => tr('en 5 à 10 jours ouvrables', 'in 5 bis 10 Werktagen', 'in 5 to 10 working days');
 
 /* ═══════════════ PANIER ═══════════════ */
 let cart = [];
