@@ -1907,6 +1907,33 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
 .toast{max-width:calc(100vw - 20px)}#toast-t{min-width:0;overflow:hidden;text-overflow:ellipsis}.toast button{flex:none}
 @media (max-width:420px){.toast{gap:.7rem;font-size:.87rem}.toast img{margin-right:0}.toast button{padding:.5rem .75rem}}
 #bagbar *{white-space:nowrap}
+.mini{position:fixed;z-index:46;top:calc(var(--hd-h) + 8px + env(safe-area-inset-top));right:max(12px,var(--gut));width:min(372px,calc(100vw - 24px));max-height:calc(100svh - var(--hd-h) - 28px);display:flex;flex-direction:column;padding:18px;border-radius:26px;background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px rgba(58,28,36,.06),0 30px 70px -20px rgba(58,34,52,.45);transform-origin:calc(100% - 60px) 0;transform:translateY(-10px) scale(.92);opacity:0;pointer-events:none;outline:none;transition:transform .3s var(--ease),opacity .22s var(--ease)}
+.mini[hidden]{display:none}
+.mini.on{transform:none;opacity:1;pointer-events:auto;transition:transform .5s cubic-bezier(.3,1.35,.5,1),opacity .25s}
+@media (max-width:900px){.mini{right:12px;transform-origin:calc(100% - 70px) 0}}
+.mini-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mini-h b{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.15}
+.mini-x{width:44px;height:44px;margin:-6px -8px -6px 0;border-radius:50%;font-size:1.5rem;line-height:1;color:var(--ink-2)}
+.mini-l{list-style:none;margin:8px 0 0;padding:0;overflow:auto;min-height:0;overscroll-behavior:contain}
+.mini-l li{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:9px 0}
+.mini-l .ci-img{width:52px;height:58px;border-radius:14px}
+.mini-l b{display:block;font-weight:600;font-size:.96rem}.mini-l span{font-size:.82rem;color:var(--ink-3)}
+.mini-l em{font-style:normal;font-size:.92rem;white-space:nowrap;color:var(--ink)!important}
+.mini.on li{animation:mnIn .45s var(--ease) calc(.06s + var(--i)*.05s) both}
+.mini-t{display:flex;justify-content:space-between;margin:8px 0 14px;padding-top:12px;border-top:1px solid var(--line);font-size:.95rem}.mini-t b{font-weight:600}
+.mini .btn+.btn{margin-top:8px}.mini .btn{flex:none}
+.mini-e{margin:6px 0 16px;color:var(--ink-2)}
+.pn{background:var(--paper);min-height:70svh}
+.pn .wrap{max-width:1040px}
+.pn-h{font-family:var(--serif);font-weight:400;font-size:clamp(2.3rem,5vw,3.6rem);line-height:1.05;margin:0 0 18px}
+.pn-h small{font-family:var(--sans,inherit);font-size:.95rem;color:var(--ink-3);letter-spacing:0;white-space:nowrap;margin-left:6px}
+.pn-g{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(32px,6vw,72px);align-items:start}
+.pn-s{position:sticky;top:calc(var(--hd-h) + 24px);padding:22px;border-radius:26px;background:#fff;box-shadow:0 0 0 1px rgba(58,28,36,.06),0 24px 50px -34px rgba(58,34,52,.4)}
+.pn-s .btn{margin-top:16px}.pn-s .btn+.btn{margin-top:8px}.pn-s .small{text-align:center;margin:14px 0 0}
+.pn .nul .pn-h{display:none}
+body[data-view=panier] .closing{display:none}
+@media (max-width:900px){.pn-g{grid-template-columns:1fr;gap:26px}.pn-s{position:static}}
+@media (prefers-reduced-motion:reduce){.mini,.mini.on{transition:none;transform:none}.mini.on li{animation:none}}
 .scrim{background:rgba(58,34,52,.42)}
 .toast.on img{animation:tPic .55s cubic-bezier(.3,1.5,.5,1) .12s both}
 @keyframes tPic{from{transform:scale(.3);opacity:0}}
@@ -1976,6 +2003,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
     </div>
   </div>
 </header>
+<div class="mini" id="mini" role="dialog" aria-labelledby="mini-t" tabindex="-1" hidden></div>
 <nav class="lnav" id="lnav" aria-label="Navigation de la rubrique" hidden></nav>
 
 <div id="page">
@@ -2191,6 +2219,7 @@ h1,h2,h3,.h2,.h3,.display,.lead{text-wrap:balance}
 
 <!-- ═══════════ RÉASSURANCE ═══════════ -->
 <section class="buy-v" id="acheter" data-view="acheter" aria-label="Acheter"></section>
+<section class="buy-v pn" id="panier" data-view="panier" aria-labelledby="pn-t"></section>
 <section class="reassure" aria-label="Nos services">
   <div class="wrap re-in">
     <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b data-ab>Livraison en Suisse</b><span>8.90 CHF · <span data-t="re.d">5 à 10 jours ouvrables</span></span></div>
@@ -3382,7 +3411,7 @@ function compare() {
 function bagbar() {
   const bb = $('#bagbar'); if (!bb) return; const n = cartN();
   roll($('#bb-n'), String(n)); roll($('#bb-t'), chf(cartSub()));
-  const on = n > 0 && !Sheet.isOpen && scrollY > innerHeight * .6;
+  const on = n > 0 && !Sheet.isOpen && VIEW !== 'panier' && scrollY > innerHeight * .6;
   bb.classList.toggle('on', on); document.body.classList.toggle('has-bar', on);
 }
 
@@ -3508,8 +3537,8 @@ function cfgAdd() {
   const ex = cart.find(i => i.name === it.name);
   if (ex) ex.qty = Math.min(99, ex.qty + 1); else cart.push(Object.assign(it, { qty: 1 }));
   saveCart(); flyToBag(prodOf(it.key)); badge(true); haptic();
-  toast(tr('Ajouté au panier', 'Hinzugefügt', 'Added to bag') + ' · ' + (t === 'gourmande' ? pick(CUSTOM_P.name) : lbl('type', t)), tr('Voir', 'Ansehen', 'View'), openCart, prodOf(it.key).cut);
-  if (Sheet.isOpen && Sheet.kind === 'cart') renderCart();
+  toast(tr('Ajouté au panier', 'Hinzugefügt', 'Added to bag') + ' · ' + (t === 'gourmande' ? pick(CUSTOM_P.name) : lbl('type', t)), tr('Voir', 'Ansehen', 'View'), openMini, prodOf(it.key).cut);
+  renderCart();
 }
 function cfgSend() {
   openContact({ custom: true, msg: tr('Bonjour, voici ma création : ', 'Hallo, hier ist meine Kreation: ', 'Hello, here is my creation: ') + cfgSummary(true) + '\n\n' + tr('Quantité / occasion : ', 'Menge / Anlass: ', 'Quantity / occasion: ') });
@@ -3797,8 +3826,8 @@ function addToCart(k, qty = 1, color = null) {
   const ex = cart.find(i => i.name === name);
   if (ex) ex.qty = Math.min(99, ex.qty + qty); else cart.push({ key: k, name, label, price: p.price, qty });
   saveCart(); flyToBag(p); badge(true); haptic();
-  toast(tr('Ajouté au panier', 'Hinzugefügt') + ' · ' + pick(p.name), tr('Voir', 'Ansehen'), openCart, color != null && FIG_IMG[k] ? FIG_IMG[k][color] : k === 'tulip' && color != null ? TULIP_IMG[p.colors[color].n[0]] || p.cut : p.cut);
-  if (Sheet.isOpen && Sheet.kind === 'cart') renderCart();
+  toast(tr('Ajouté au panier', 'Hinzugefügt') + ' · ' + pick(p.name), tr('Voir', 'Ansehen'), openMini, color != null && FIG_IMG[k] ? FIG_IMG[k][color] : k === 'tulip' && color != null ? TULIP_IMG[p.colors[color].n[0]] || p.cut : p.cut);
+  renderCart();
 }
 /* La bougie s’envole de l’endroit touché jusqu’au sac : on voit où elle est partie */
 let addSrc = null;
@@ -3825,24 +3854,55 @@ function roll(el, txt) {
   el.textContent = txt; if (RM.matches) return;
   el.animate([{ transform: `translateY(${up ? 60 : -60}%)`, opacity: 0, filter: 'blur(3px)' }, { transform: 'none', opacity: 1, filter: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.8,.24,1)' });
 }
+const thumb = (it, p) => { const cn = (it.name.split(' — ')[1] || '').trim(), tc = it.key === 'tulip' ? TULIP_IMG[cn] : FIG_IMG[it.key] && FIG_IMG[it.key][p.colors.findIndex(c => c.n[0] === cn)]; return tc ? `<img src="${tc}" alt=""/>` : `<img src="${p.cut}" alt="" style="${p.wide ? 'width:90%;height:auto' : ''}"/>`; };
 function itemsHtml() {
   if (!cart.length) return `<div class="empty"><img src="img/logo.webp" alt=""/><div class="h3">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</div><p class="small">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><a class="btn" href="#collection" data-close>${tr('Découvrir la boutique', 'Zum Shop')}</a></div>`;
-  return cart.map((it, i) => { const p = prodOf(it.key); return `<div class="ci-wrap"><div class="ci-del" aria-hidden="true">${tr('Retirer', 'Entfernen')}</div><div class="ci" data-i="${i}" data-nm="${esc(it.name)}"><div class="ci-img" style="--tint:${p.tint}">${(() => { const cn = (it.name.split(' — ')[1] || '').trim(), tc = it.key === 'tulip' ? TULIP_IMG[cn] : FIG_IMG[it.key] && FIG_IMG[it.key][p.colors.findIndex(c => c.n[0] === cn)]; return tc ? `<img src="${tc}" alt=""/>` : `<img src="${p.cut}" alt="" style="${p.wide ? 'width:90%;height:auto' : ''}"/>`; })()}</div><div>
+  return cart.map((it, i) => { const p = prodOf(it.key); return `<div class="ci-wrap"><div class="ci-del" aria-hidden="true">${tr('Retirer', 'Entfernen')}</div><div class="ci" data-i="${i}" data-nm="${esc(it.name)}"><div class="ci-img" style="--tint:${p.tint}">${thumb(it, p)}</div><div>
     <div class="ci-top"><div><div class="ci-name">${pick(p.name)}</div><div class="ci-var">${esc(it.label || pick(p.line))}</div></div><div><span class="ci-pr">${chf(it.price * it.qty)}</span></div></div>
     <div class="ci-bot"><div class="stepper"><button type="button" data-q="${i}" data-d="-1" aria-label="${tr('Moins', 'Weniger')}">−</button><span>${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="${tr('Plus', 'Mehr')}">+</button></div><button type="button" class="ci-rm" data-rm="${i}">${tr('Retirer', 'Entfernen')}</button></div></div></div></div>`; }).join('');
 }
 const sumHtml = () => { const s = cartSub(); return `<div class="sum"><div><span>${tr('Sous-total', 'Zwischensumme')}</span><span>${chf(s)}</span></div><div><span>${tr('Livraison (Suisse)', 'Versand (Schweiz)')}</span><span>${chf(SITE.shipping)}</span></div><div class="tot"><span>Total</span><span>${chf(s + SITE.shipping)}</span></div></div>`; };
 function renderCart() {
-  const was = new Map(Sheet.kind === 'cart' ? $$('#sh-body .ci').map(c => [c.dataset.nm, [c.querySelector('.stepper span').textContent, c.querySelector('.ci-pr').textContent]]) : []);
-  Sheet.body.innerHTML = `<div class="pane on"${was.size ? ' style="animation:none"' : ''}>${itemsHtml()}</div>`;
-  $$('#sh-body .ci').forEach(c => { const o = was.get(c.dataset.nm); if (o) [c.querySelector('.stepper span'), c.querySelector('.ci-pr')].forEach((el, j) => { const t = el.textContent; if (o[j] !== t) { el.textContent = o[j]; roll(el, t); } }); });
-  Sheet.foot.hidden = !cart.length;
-  const prev = $('#sh-foot .tot span:last-child'), prevT = prev && prev.textContent;
-  Sheet.foot.innerHTML = cart.length ? `<p class="ci-eta">${ICON.truck}<span>${tr('Livrée', 'Lieferung', 'Delivered')} <b>${eta()}</b></span></p>` + sumHtml() + `<button type="button" class="btn block" style="margin-top:14px" id="go-co">${tr('Commander', 'Zur Kasse')}</button>` : '';
+  if ($('#mini').classList.contains('on')) miniHtml();
+  if (VIEW !== 'panier') return;
+  const el = $('#panier'), was = new Map($$('#panier .ci').map(c => [c.dataset.nm, [c.querySelector('.stepper span').textContent, c.querySelector('.ci-pr').textContent]]));
+  const prev = $('#panier .tot span:last-child'), prevT = prev && prev.textContent, n = cartN();
+  el.innerHTML = `<div class="wrap${cart.length ? '' : ' nul'}"><h1 class="pn-h" id="pn-t">${tr('Votre panier', 'Ihr Warenkorb', 'Your bag')}${n ? ` <small>${n} ${n > 1 ? tr('articles', 'Artikel', 'items') : tr('article', 'Artikel', 'item')}</small>` : ''}</h1>
+    ${cart.length ? `<div class="pn-g"><div>${itemsHtml()}</div>
+      <aside class="pn-s"><p class="ci-eta">${ICON.truck}<span>${tr('Livrée', 'Lieferung', 'Delivered')} <b>${eta()}</b></span></p>${sumHtml()}
+        <button type="button" class="btn block" id="go-co">${tr('Commander', 'Zur Kasse')}</button><a class="btn ghost block" href="#/boutique">${tr('Continuer mes achats', 'Weiter einkaufen', 'Keep shopping')}</a>
+        <p class="small">${tr('Paiement par TWINT, en toute sécurité.', 'Sichere Zahlung mit TWINT.', 'Secure payment with TWINT.')}</p></aside></div>` : itemsHtml()}</div>`;
+  $$('#panier .ci').forEach(c => { const o = was.get(c.dataset.nm); if (o) [c.querySelector('.stepper span'), c.querySelector('.ci-pr')].forEach((x, j) => { const t = x.textContent; if (o[j] !== t) { x.textContent = o[j]; roll(x, t); } }); });
   const g = $('#go-co'); if (g) g.onclick = checkoutAddress;
-  const nt = $('#sh-foot .tot span:last-child'); if (nt && prevT && prevT !== nt.textContent) { const t = nt.textContent; nt.textContent = prevT; roll(nt, t); }
+  const nt = $('#panier .tot span:last-child'); if (nt && prevT && prevT !== nt.textContent) { const t = nt.textContent; nt.textContent = prevT; roll(nt, t); }
 }
-function openCart() { Sheet.open({ kind: 'cart', title: tr('Votre panier', 'Ihr Warenkorb'), after: renderCart }); }
+/* ─── Aperçu du panier : on voit ce qu’on a mis, puis on choisit d’y entrer ou de continuer ─── */
+function miniHtml() {
+  const n = cartN(), X = `<button type="button" class="mini-x" data-mini="x" aria-label="${tr('Fermer', 'Schliessen', 'Close')}">×</button>`;
+  $('#mini').innerHTML = cart.length ? `<div class="mini-h"><b id="mini-t">${tr('Dans votre panier', 'In Ihrem Warenkorb', 'In your bag')}</b>${X}</div>
+    <ul class="mini-l">${cart.map((it, i) => { const p = prodOf(it.key); return `<li style="--i:${Math.min(i, 5)}"><div class="ci-img" style="--tint:${p.tint}">${thumb(it, p)}</div><div><b>${pick(p.name)}</b><span>${esc(it.label || pick(p.line))} · × ${it.qty}</span></div><em>${chf(it.price * it.qty)}</em></li>`; }).join('')}</ul>
+    <div class="mini-t"><span>${tr('Sous-total', 'Zwischensumme')}</span><b>${chf(cartSub())}</b></div>
+    <button type="button" class="btn block" data-mini="go">${tr('Aller au panier', 'Zum Warenkorb', 'Go to bag')}</button><button type="button" class="btn ghost block" data-mini="x">${tr('Continuer mes achats', 'Weiter einkaufen', 'Keep shopping')}</button>`
+    : `<div class="mini-h"><b id="mini-t">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</b>${X}</div><p class="mini-e">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><button type="button" class="btn block" data-mini="shop">${tr('Découvrir la boutique', 'Zum Shop')}</button>`;
+}
+let miniT = 0;
+function openMini() {
+  if (Sheet.isOpen) { Sheet.close(); setTimeout(openMini, 380); return; }
+  const m = $('#mini'); clearTimeout(miniT); miniHtml(); m.hidden = false; void m.offsetWidth; m.classList.add('on');
+  $('#hd').classList.remove('hide'); $('#toast').classList.remove('on'); $('#bag-btn').setAttribute('aria-expanded', 'true'); m.focus({ preventScroll: true });
+}
+function closeMini(back) {
+  const m = $('#mini'); if (!m.classList.contains('on')) return;
+  m.classList.remove('on'); $('#bag-btn').setAttribute('aria-expanded', 'false'); miniT = setTimeout(() => { m.hidden = true; }, 320);
+  if (back) $('#bag-btn').focus({ preventScroll: true });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-mini]');
+  if (b) { closeMini(true); if (b.dataset.mini === 'go') openCart(); if (b.dataset.mini === 'shop') go('#/boutique'); return; }
+  if (!e.target.closest('#mini,#bag-btn,#toast')) closeMini();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMini(true); });
+function openCart() { if (Sheet.isOpen) { Sheet.close(); setTimeout(() => go('#/panier'), 380); } else go('#/panier'); }
 document.addEventListener('click', e => {
   const q = e.target.closest('[data-q]');
   if (q) { const i = +q.dataset.q; cart[i].qty += +q.dataset.d; if (cart[i].qty <= 0) cart.splice(i, 1); saveCart(); badge(); renderCart(); return; }
@@ -3852,7 +3912,7 @@ document.addEventListener('click', e => {
 // retirer, avec possibilité d’annuler (on pardonne les erreurs)
 function removeLine(i, row) {
   const it = cart[i]; if (!it) return;
-  const done = () => { cart.splice(i, 1); saveCart(); badge(); renderCart(); toast(tr('Article retiré', 'Artikel entfernt', 'Item removed'), tr('Annuler', 'Rückgängig', 'Undo'), () => { cart.splice(Math.min(i, cart.length), 0, it); saveCart(); badge(true); if (Sheet.isOpen && Sheet.kind === 'cart') renderCart(); }); };
+  const done = () => { cart.splice(i, 1); saveCart(); badge(); renderCart(); toast(tr('Article retiré', 'Artikel entfernt', 'Item removed'), tr('Annuler', 'Rückgängig', 'Undo'), () => { cart.splice(Math.min(i, cart.length), 0, it); saveCart(); badge(true); renderCart(); }); };
   const w = row || $(`.ci[data-i="${i}"]`); const wrap = w && w.parentElement;
   if (!wrap || RM.matches) return done();
   wrap.style.height = wrap.offsetHeight + 'px'; wrap.animate([{ height: wrap.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = done;
@@ -3900,7 +3960,7 @@ function checkoutAddress() {
       </form><div id="co-warn" style="display:none;margin-top:14px"></div></div>`,
     foot: sumHtml() + `<button type="button" class="btn block" style="margin-top:14px" id="co-next">${tr('Continuer vers le paiement', 'Weiter zur Zahlung')}</button>`,
     after() {
-      $('#co-back').onclick = openCart;
+      $('#co-back').onclick = () => Sheet.close();
       $('#co-next').onclick = submitAddress;
       $('#co-form').addEventListener('input', e => { const f = e.target.closest('.fld.err'); if (f) f.classList.remove('err'); });
       if (order) [['o-fn', 'prenom'], ['o-ln', 'nom'], ['o-ad', 'adresse'], ['o-npa', 'npa'], ['o-city', 'ville'], ['o-em', 'email'], ['o-ph', 'telephone']].forEach(([id, k]) => $('#' + id).value = order[k] || '');
@@ -3934,7 +3994,7 @@ function sendPending() {
   sendForm(Object.assign({ _subject: subj }, data, { _replyto: order.email })).then(ok => {
     if (!ok) failBox('#pay-warn', subj, data, tr('Votre commande n’a pas pu nous être transmise automatiquement. Envoyez-nous le récapitulatif (déjà rédigé) en un clic.', 'Ihre Bestellung konnte nicht automatisch übermittelt werden. Senden Sie uns die vorbereitete Zusammenfassung mit einem Klick.', 'Your order could not be sent to us automatically. Send us the ready-made summary in one click.'));
   });
-  cart = []; saveCart(); badge();
+  cart = []; saveCart(); badge(); renderCart();
 }
 function checkoutPay() {
   const amt = orderTotal.toFixed(2); payMethod = '';
@@ -4323,12 +4383,12 @@ function goTo(h) {
   const tgt = h === '#top' ? null : $(h), vs = tgt && tgt.closest('[data-view]');
   if (vs && vs.dataset.view !== VIEW) { go('#/' + (vs.dataset.view === 'home' ? '' : vs.dataset.view)); setTimeout(() => goTo(h), 90); return; }
   const el = h === '#top' ? document.body : $(h); if (!el) return; const y = h === '#top' ? 0 : el.getBoundingClientRect().top + scrollY - ($('#lnav').hidden ? (h === '#collection' ? 96 : 0) : 100); scrollTo({ top: y, behavior: RM.matches ? 'auto' : 'smooth' }); }
-$('#bag-btn').addEventListener('click', openCart);
+$('#bag-btn').addEventListener('click', () => VIEW === 'panier' ? scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }) : $('#mini').classList.contains('on') ? closeMini() : openMini());
 $('#menu-btn').addEventListener('click', openMenu);
 
 /* ═══════════════ ONGLETS : une page par rubrique (#/boutique, #/acheter/lav…) ═══════════════ */
 let VIEW = '', ROUTE = '', navUpd = () => {}, BUY = { k: '', color: 0, qty: 1 };
-const VIEWS = ['home', 'boutique', 'nouveautes', 'atelier', 'creer', 'journal', 'maison', 'acheter'];
+const VIEWS = ['home', 'boutique', 'nouveautes', 'atelier', 'creer', 'journal', 'maison', 'acheter', 'panier'];
 const TITLE0 = document.title;
 const POS = {}; let navDepth = 0;
 function go(h) {
@@ -4343,15 +4403,16 @@ function route(anim, restore) {
   if (v === 'acheter' && !PRODUCTS[arg]) arg = 'lav';
   ROUTE = m ? location.hash : '';
   const newBuy = v === 'acheter' && (VIEW !== 'acheter' || arg !== BUY.k);
+  closeMini();
   if (newBuy) { BUY = { k: arg, color: BUY_C, qty: 1 }; BUY_C = 0; renderBuy(); }
   const back = restore ? POS[location.hash || '#/'] : null;
   if (v === VIEW && !newBuy) { if (back != null) scrollTo(0, back); else scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); return; }
-  VIEW = v; document.body.dataset.view = v;
+  VIEW = v; document.body.dataset.view = v; renderCart();
   $$('section[data-view]').forEach(s => { s.hidden = s.dataset.view !== v; });
   scrollTo(0, 0);
   dispatchEvent(new Event('resize')); requestAnimationFrame(() => dispatchEvent(new Event('scroll')));
   if (anim && !RM.matches) $('#page').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
-  const names = { boutique: tr('Boutique', 'Shop', 'Shop'), atelier: tr('L’atelier', 'Das Atelier', 'The workshop'), creer: tr('Créer', 'Gestalten', 'Create'), journal: 'Journal', nouveautes: tr('Nouveautés', 'Neuheiten', 'New releases'), maison: tr('La maison', 'Das Haus', 'Our house'), acheter: tr('Acheter ', 'Kaufen: ', 'Buy ') + (PRODUCTS[BUY.k] ? pick(PRODUCTS[BUY.k].name) : '') };
+  const names = { boutique: tr('Boutique', 'Shop', 'Shop'), atelier: tr('L’atelier', 'Das Atelier', 'The workshop'), creer: tr('Créer', 'Gestalten', 'Create'), journal: 'Journal', nouveautes: tr('Nouveautés', 'Neuheiten', 'New releases'), maison: tr('La maison', 'Das Haus', 'Our house'), acheter: tr('Acheter ', 'Kaufen: ', 'Buy ') + (PRODUCTS[BUY.k] ? pick(PRODUCTS[BUY.k].name) : ''), panier: tr('Votre panier', 'Ihr Warenkorb', 'Your bag') };
   document.title = names[v] ? names[v] + ' · Yumiya Candle' : TITLE0;
   navUpd(); localNav(v);
   // retour en arrière : on revient exactement là où la personne s’était arrêtée
