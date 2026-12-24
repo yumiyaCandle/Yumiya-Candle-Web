@@ -2032,6 +2032,16 @@ body[data-view=panier] .closing{display:none}
 @media (prefers-reduced-motion:reduce){.ho-go svg,.ds-go svg{animation:none}}
 @media (max-width:900px){.hd-act{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.ho-i{animation:none}}
+/* Téléphone : défilement fluide. Pas de flou calculé en direct ni de grain par-dessus la page ; barres opaques, ombres peintes une fois. */
+.hd.hide ~ .lnav{top:var(--hd-h);transform:translate3d(0,calc(-1 * var(--hd-h)),0)}
+.lnav{transition:transform .45s var(--ease)}
+@media (hover:none) and (pointer:coarse){
+body::after{display:none}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.lnav,.hd.solid:not(.ondark) .hd-bar{background:#F7F3EE}.hd.ondark ~ .lnav,.hd.solid.ondark .hd-bar{background:#140D0B}
+.heart,.badge,.vt,.pill{background:rgba(255,255,255,.94)}.pp-ln{background:#FFFDF9}.bv-sum{background:#FBF8F4}
+.ss-it img{filter:none!important}.ss-it::before{content:"";position:absolute;z-index:-1;left:-16%;right:-16%;bottom:-11%;height:32%;background:radial-gradient(closest-side,rgba(60,36,46,.2),rgba(60,36,46,.07) 55%,transparent)}
+}
 </style>
 </head>
 <body>
@@ -2798,7 +2808,9 @@ window.Candle3D = (function () {
       env.logo.src = (typeof IMG !== 'undefined' && IMG.LOGO) || 'photos/logo.webp';
       function size() { const w = el.clientWidth || 300, h = el.clientHeight || 300; renderer.setSize(w, h, false); renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%'; cam.aspect = w / h; cam.updateProjectionMatrix(); }
       const ro = new ResizeObserver(size); ro.observe(el); size();
-      let visible = true; const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(el);
+      let visible = true, scr = 0; const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(el);
+      // pendant que la page défile, la 3D se met en pause : tout le téléphone travaille pour le défilement
+      const onScr = () => { scr = performance.now(); }; if (ECO) addEventListener('scroll', onScr, { passive: true });
       let t0 = performance.now(), camAnim = null; const SPH = new THREE.Spherical(), RM = matchMedia('(prefers-reduced-motion: reduce)');
       renderer.setAnimationLoop(() => {
         if (!visible || document.hidden) return;
@@ -2809,7 +2821,7 @@ window.Candle3D = (function () {
           if (rest) camAnim.x = camAnim.g.slice(); SPH.set(camAnim.x[0], camAnim.x[1], camAnim.x[2]); cam.position.setFromSpherical(SPH).add(ctr.target); if (rest) camAnim = null; }
         const moved = ctr.update();
         // mode économe : on ne redessine que si quelque chose bouge, 30 images/s au plus
-        if (ECO) { const now = performance.now(); if (!(moved || dirty || lit || camAnim || ctr.autoRotate)) return; if (now - lastR < 32) return; lastR = now; dirty = false; }
+        if (ECO) { const now = performance.now(); if (now - scr < 140) return; if (!(moved || dirty || lit || camAnim || ctr.autoRotate)) return; if (now - lastR < 32) return; lastR = now; dirty = false; }
         renderer.render(scene, cam);
       });
       const story = !!(spec0 && spec0.story);
@@ -2844,7 +2856,7 @@ window.Candle3D = (function () {
           const sc = new THREE.Scene(); sc.add(root); return new USDZExporter().parse(sc, { quickLookCompatible:true });
         },
         canvas: () => renderer.domElement,
-        dispose: () => { alive = false; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); ctr.dispose(); if (obj) release(obj); renderer.dispose(); renderer.domElement.remove(); }
+        dispose: () => { alive = false; renderer.setAnimationLoop(null); ro.disconnect(); io.disconnect(); removeEventListener('scroll', onScr); ctr.dispose(); if (obj) release(obj); renderer.dispose(); renderer.domElement.remove(); }
       };
       return api;
     }).catch(err => {
@@ -3378,9 +3390,13 @@ function birth() {
   let started = false;
   // chaque image est décodée à l’avance, hors du fil principal : le défilement ne bloque jamais
   const viaImg = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => ok(im)); im.onerror = no; im.src = u; });
-  const decode = u => window.createImageBitmap ? fetch(u).then(r => r.blob()).then(b => createImageBitmap(b)).catch(() => viaImg(u)) : viaImg(u);
-  function load() { if (started) return; started = true; let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++]; decode(src(i)).then(im => { imgs[i] = im; if (Math.abs(i - pos()) < 9) { drawn = -1; requestAnimationFrame(draw); } }).catch(() => {}).then(next); }; for (let p = 0; p < 3; p++) next(); }
-  function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); drawn = -1; draw(); }
+  const decode = u => window.createImageBitmap ? fetch(u).then(r => r.blob()).then(b => PHONE.matches ? createImageBitmap(b, { resizeWidth: 620, resizeHeight: 734, resizeQuality: 'high' }).catch(() => createImageBitmap(b)) : createImageBitmap(b)).catch(() => viaImg(u)) : viaImg(u);
+  let gen = 0;
+  // en quittant l’atelier, les images du film sont rendues à la mémoire du téléphone
+  addEventListener('hashchange', () => setTimeout(() => { if (VIEW === 'atelier' || !started) return; gen++; started = false; for (let i = 0; i < FILM_N; i++) { const im = imgs[i]; imgs[i] = undefined; if (im && im.close) im.close(); } drawn = -1; }, 900));
+  function load() { if (started) return; started = true; const g = gen; let k = 0; const next = () => { if (k >= order.length || g !== gen) return; const i = order[k++]; decode(src(i)).then(im => { if (g !== gen) { im.close && im.close(); return; } imgs[i] = im; if (Math.abs(i - pos()) < 9) { drawn = -1; requestAnimationFrame(draw); } }).catch(() => {}).then(next); }; for (let p = 0; p < 3; p++) next(); }
+  // la barre du navigateur qui se replie déclenche « resize » : si la scène n’a pas changé de taille, on ne refait rien
+  function size() { if (W && W === cv.clientWidth && H === cv.clientHeight) return; dpr = Math.min(PHONE.matches ? 1.5 : 2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); drawn = -1; draw(); }
   function nearest(i) { for (let d = 0; d < FILM_N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
   const pos = () => Math.min(1, shown / FILM_T) * (FILM_N - 1);
   const fv = $('#film-fl'), fl = flammeVive(fv);
@@ -4316,7 +4332,7 @@ function zoomGallery() {
   function draw() {
     raf = 0; const r = sec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
     const p = clamp(-r.top / (r.height - innerHeight), 0, 1), e = p * p * (3 - 2 * p), fade = 1 - seg(p, .35, .7);
-    L.forEach((l, i) => { l.style.transform = `scale(${(1 + (S[i] - 1) * e).toFixed(4)})`; l.style.opacity = fade.toFixed(3); });
+    L.forEach((l, i) => { l.style.transform = `scale(${(1 + (S[i] - 1) * e).toFixed(4)})`; l.style.opacity = fade.toFixed(3); l.style.visibility = fade < .01 ? 'hidden' : 'visible'; });
     cue.style.opacity = (1 - seg(p, .02, .12)).toFixed(3);
     const t = seg(p, .64, .8); tx.style.opacity = t.toFixed(3); tx.style.transform = `scale(${(.9 + .1 * t).toFixed(4)})`; tx.classList.toggle('on', t > .5);
   }
@@ -4625,30 +4641,42 @@ function storeShow() {
   const FROM = [[-.62, .35, -24], [-.35, .7, 16], [-.12, .8, -10], [.14, .82, 12], [.38, .72, -14]];
   const seg = (p, a, b) => clamp((p - a) / (b - a), 0, 1), ease = t => 1 - Math.pow(1 - t, 3), lerp = (a, b, t) => a + (b - a) * t;
   const tick = () => {
-    if (VIEW !== 'boutique') return;
-    const r = run.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = RM.matches ? 1 : clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), -.75, 1), lo = st.clientWidth < 700 ? -.72 : -.4;
-    const W = st.clientWidth, H = st.clientHeight, phone = W < 700;
-    cue.style.opacity = (1 - seg(p, .02, .12)).toFixed(3);
+    raf = 0; if (VIEW !== 'boutique') return;
+    const r = run.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) { pc = null; return; }
+    if (st.clientWidth !== W || st.clientHeight !== H) place();
+    const p = RM.matches ? 1 : clamp(-r.top / Math.max(1, run.offsetHeight - H), -.75, 1), lo = W < 700 ? -.72 : -.4;
+    // les bougies glissent vers leur place au lieu de sauter d’une position à l’autre
+    const now = performance.now(), dt = Math.min(50, now - last || 16); last = now;
+    if (pc == null || RM.matches) pc = p; else pc += (p - pc) * (1 - Math.exp(-dt / 70));
+    if (Math.abs(p - pc) > .0006) kick(); else pc = p;
+    draw(pc, lo);
+  };
+  // places finales : une rangée (ordinateur) ou 3 + 2 (téléphone), calculées une fois et à chaque changement de taille
+  let W = 0, H = 0, pc = null, raf = 0, last = 0;
+  const place = () => {
+    W = st.clientWidth; H = st.clientHeight; if (!W) return; const phone = W < 700, hB = h.offsetTop + h.offsetHeight + 26;
+    its.forEach((it, i) => {
+      const ih = phone ? Math.min(H * .16, W * .34, H * .44 - hB) : Math.min(H * .4, W * .17, H * .7 - hB), cx = phone ? W * (i < 3 ? .18 + i * .32 : .34 + (i - 3) * .32) : W * (.5 + (i - (N - 1) / 2) * .17), base = phone ? H * (i < 3 ? .44 : .82) : H * .7;
+      it.style.height = ih + 'px'; it.style.left = cx + 'px'; it.style.top = (base - ih) + 'px';
+    });
+  };
+  const draw = (p, lo) => {
     its.forEach((it, i) => {
       const t = ease(seg(p, lo + i * .06, .5 + i * .05));
-      // place finale : une rangée (ordinateur) ou 2 × 2 (téléphone)
-      const hB = hs[0].parentElement.offsetTop + hs[0].parentElement.offsetHeight + 26;
-      const ih = phone ? Math.min(H * .16, W * .34, H * .44 - hB) : Math.min(H * .4, W * .17, H * .7 - hB), cx = phone ? W * (i < 3 ? .18 + i * .32 : .34 + (i - 3) * .32) : W * (.5 + (i - (N - 1) / 2) * .17), base = phone ? H * (i < 3 ? .44 : .82) : H * .7;
-      it.style.height = ih + 'px';
       const x = lerp(FROM[i][0] * W, 0, t), y = lerp(FROM[i][1] * H, 0, t), rot = lerp(FROM[i][2], 0, t), sc = lerp(1.7, 1, t);
-      it.style.left = cx + 'px'; it.style.top = (base - ih) + 'px';
-      it.style.transform = `translate(-50%,0) translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      it.style.transform = `translate(-50%,0) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       it.style.opacity = Math.min(1, t * 2.2).toFixed(3);
-      const l = ease(seg(p, .6 + i * .04, .78 + i * .04)); it.style.setProperty('--l', l.toFixed(3)); it.classList.toggle('live', l > .6);
+      const l = ease(seg(p, .6 + i * .04, .78 + i * .04)).toFixed(3); if (it._l !== l) { it._l = l; it.style.setProperty('--l', l); it.classList.toggle('live', l > .6); }
     });
     const a = ease(seg(p, lo + .08, lo + .3)), b = ease(seg(p, lo + .14, lo + .4));
     hs[0].style.opacity = a.toFixed(3); hs[0].style.transform = `scale(${lerp(1.15, 1, a).toFixed(3)})`;
     hs[1].style.opacity = b.toFixed(3); hs[1].style.transform = `translateY(${lerp(24, 0, b).toFixed(1)}px)`;
     fl.style.opacity = ease(seg(p, .4, .65)).toFixed(3);
-    st.style.setProperty('--z', lerp(1, .94, ease(seg(p, .88, 1))).toFixed(3));
+    st.style.transform = `scale(${lerp(1, .94, ease(seg(p, .88, 1))).toFixed(3)})`;
   };
-  addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', tick);
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { place(); kick(); });
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { if (st.clientWidth !== W || st.clientHeight !== H) place(); kick(); });
 }
 
 /* ─── Texte qui s’allume mot par mot au défilement (réutilisable) ─── */
@@ -4917,10 +4945,10 @@ void main(){
   // position de lecture → bougie de départ i (−1 : au tout début), avancée t du voyage vers i+1
   const where = p => { const s = p * LEN; if (s < GO0) return { i: -1, t: T0 + (1 - T0) * s / GO0 }; const k = Math.min(N - 1, Math.floor((s - GO0) / (REST + GO))), r = s - at(k); return r <= REST || k === N - 1 ? { i: k, t: 0 } : { i: k, t: Math.min(1, (r - REST) / GO) }; };
   const sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  let q = 1, last = 0, slow = 0;
+  let q = 1, last = 0, slow = 0, posee = '';
   function draw(p, now) {
     const W = st.clientWidth, H = st.clientHeight, ph = W < 760, { i, t } = where(p), a = Math.max(0, i), b = Math.min(N - 1, i + 1), live = t > 0;
-    const dpr = Math.min(devicePixelRatio || 1, 2) * q, w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    const dpr = Math.min(devicePixelRatio || 1, ph ? 1.5 : 2) * q, w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     bgs.forEach((g, n) => { g.style.opacity = n === a ? 1 : n === b ? sm(.3, .6, t).toFixed(3) : 0; });
     const say = (x, o, y) => { x.style.opacity = o.toFixed(3); x.style.transform = `translateY(${y.toFixed(1)}px)`; x.style.visibility = o > .01 ? 'visible' : 'hidden'; };
     txs.forEach((x, n) => { const e = n === i ? 1 - sm(.0, .12, t) : n === b && live ? sm(.88, .98, t) : 0; say(x, e, n === i ? -30 * (1 - e) : 30 * (1 - e)); });
@@ -4929,6 +4957,8 @@ void main(){
     const hf = ph ? Math.min(.43, W / H * .9) : Math.min(.64, W / H * .4), ox = ph ? 0 : .4, oy = ph ? .29 : -.04, rest = live ? Math.max(i < 0 ? 0 : 1 - sm(.05, .2, t), sm(.72, .92, t)) : 1, cz = C[t > .5 || i < 0 ? b : a][2];
     sh.style.cssText = `opacity:${(rest * .9).toFixed(3)};left:${(50 + ox * 50).toFixed(1)}%;top:${(50 - oy * 50 + hf * cz * 50).toFixed(2)}%;width:${(hf * cz * H * .95).toFixed(0)}px`;
     if (!S) return live;
+    // bougie posée, rien ne bouge : l’image déjà dessinée suffit
+    const pose = live ? '' : i + '|' + w + '|' + h; if (pose && pose === posee) return live; posee = pose;
     const U = S.U, f = (n, ...v) => gl['uniform' + v.length + 'f'](U[n], ...v), A = S.T[a], B = S.T[b], hA = C[a][2], hB = C[b][2];
     // 1) fonte 0→.26   2) senteurs .22→.64   3) coulée .62→1
     const fig = live && !!PRODUCTS[C[b][0]].fig, F = fig ? sm(.6, .8, t) : 0, M = i < 0 ? 1 : sm(.08, .27, t), pour = clamp((t - (fig ? .74 : .62)) / (fig ? .24 : .36), 0, 1), L = hlerp(-hB - .1, hB + .46, pour < 1 ? pour * (1.12 - .12 * pour) : 1), full = clamp((L + hB) / (2 * hB), 0, 1), up = fig ? 0 : sm(.56, .68, t);
