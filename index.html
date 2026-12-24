@@ -1844,7 +1844,7 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 @media (max-width:759px){.la-gr{grid-template-columns:1fr}.la-dots button{width:40px}.la .btn{height:46px;padding:0 1.4rem}}
 @media (prefers-reduced-motion:reduce){.la *{transition:none!important}}
 
-/* ═══════════════ ACCUEIL : la descente (les bougies éclatent et se reforment) ═══════════════ */
+/* ═══════════════ ACCUEIL : la descente, de la cire à la bougie ═══════════════ */
 .ds{position:relative;color:var(--ink)}
 .ds-run{position:relative}
 .ds-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -1853,7 +1853,7 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .ds-sh{position:absolute;aspect-ratio:7;translate:-50% -46%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(90,50,80,.34),rgba(90,50,80,.12) 55%,transparent)}
 .ds-tx{position:absolute;left:max(var(--gut),calc((100vw - 1240px)/2));top:50%;margin-top:-160px;width:min(40vw,460px);visibility:hidden;will-change:transform,opacity}
 .ds-n{font-size:.95rem;font-weight:600;color:var(--lav)}
-.ds-tx h2{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,6.6vw,6rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0 .8rem}
+.ds-tx h2,.ds-tx h3{font-family:var(--serif);font-weight:400;font-size:clamp(3.2rem,6.6vw,6rem);line-height:.98;letter-spacing:-.02em;margin:.5rem 0 .8rem}
 .ds-tx p{font-size:clamp(1.05rem,1.4vw,1.25rem);color:#4A3A33;margin:0 0 .9rem}
 .ds-tx>b{font-weight:600;font-size:1.2rem}
 .ds-bt{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.5rem}
@@ -1865,9 +1865,11 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .ds-nav [aria-current=true] i{width:28px;opacity:1;background:var(--lav)}
 @media (max-width:759px){
   .ds-tx{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:max(5vh,26px);margin:0;text-align:center}
-  .ds-tx h2{font-size:clamp(2.7rem,13vw,3.6rem);margin:.2rem 0 .4rem}.ds-tx p{margin-bottom:.4rem}
+  .ds-tx h2,.ds-tx h3{font-size:clamp(2.7rem,13vw,3.6rem);margin:.2rem 0 .4rem}.ds-tx p{margin-bottom:.4rem}
   .ds-bt{justify-content:center;margin-top:.9rem}.ds-nav{right:4px;top:34%}
 }
+
+.ds-in{pointer-events:none}.ds-in p{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2vw,1.9rem);color:#4A3A33}
 
 /* Nouveautés : cartes disponibles à l'achat */
 .nw-av{background:#E4F2E7;color:#1F6B3A;letter-spacing:0;text-transform:none;font-size:.84rem}
@@ -4612,173 +4614,162 @@ function homeWick() {
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); addEventListener('resize', () => { total = 0; requestAnimationFrame(tick); });
   requestAnimationFrame(() => { lay(); tick(); });
 }
-// 1 ter. La descente : chaque bougie éclate en morceaux de cire, ils tombent et forment la suivante.
-//   Morceaux découpés dans les vraies photos (cellules de Voronoï en relief), dessinés en WebGL2, sans bibliothèque.
+// 1 ter. De la cire à la bougie : la bougie fond, les senteurs plongent dans la cire liquide et la colorent,
+//   puis la cire est coulée et devient la bougie suivante. Un seul nuanceur WebGL2, sans bibliothèque.
 //   Sans WebGL2 ou avec « réduire les animations » : on garde la gamme sous le projecteur (homeRange).
-function homeDescent() {
+function homeWax() {
   const sec = $('#hm-range'); if (!sec) return;
-  const cv = document.createElement('canvas'), gl = RM.matches ? null : cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+  const cv = document.createElement('canvas'), gl = RM.matches ? null : cv.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return homeRange();
-  const back = () => { sec.className = 'hm-wick hm-range'; sec.innerHTML = ''; sec.setAttribute('aria-labelledby', 'hr-t'); homeRange(); };
-  //        clé, photo, hauteur relative, fond, garniture qui vole avec les morceaux (forme, couleurs)
+  const back = () => { sec.className = 'hm-wick hm-range'; sec.innerHTML = ''; sec.removeAttribute('aria-label'); sec.setAttribute('aria-labelledby', 'hr-t'); homeRange(); };
+  // clé, photo, hauteur relative, fond, couleurs de la cire, ingrédients (cases de img/senteurs.webp)
   const C = [
-    ['lav', 'img/cut-lav.webp', 1, ['#F6F0FC', '#E4D6F3'], 'heart', ['#9A6BD0', '#B994E2', '#FFFDF8']],
-    ['aut', 'img/cut-aut.webp', 1, ['#FFF5EA', '#FBDDBF'], 'heart', ['#F08A2C', '#F6AC62', '#FFFBF3']],
-    ['tulip', 'img/tulip-hq-violet.webp', .88, ['#FBF1FA', '#EBD5EE'], 'petal', ['#8E5AD0', '#C9A4F0', '#EE8FB4']],
-    ['ginger', 'img/ginger-brown.webp', .8, ['#FDF6EC', '#F3DEC6'], 'pearl', ['#FFF9EE', '#A9744F', '#E8CFAE']],
-    ['bear', 'img/bear-pink.webp', .88, ['#FFF3F6', '#F8D7E1'], 'petal', ['#F29DB2', '#F9C3D0', '#FFF6F8']]];
-  const N = C.length, P = 150, K = 10, G = 46, REST = .55, GO = 1.15, LEN = N * REST + (N - 1) * GO;
-  sec.className = 'ds'; sec.removeAttribute('aria-labelledby'); sec.setAttribute('aria-label', tr('Toute la gamme', 'Die ganze Kollektion', 'The whole collection'));
+    ['lav', 'img/cut-lav.webp', 1, ['#F7F2FC', '#E3D5F2'], ['#9A6FD0', '#FAF0E2'], [0, 1, 0, 1, 0]],
+    ['aut', 'img/cut-aut.webp', 1, ['#FFF6EC', '#FBDFC3'], ['#F08A28', '#FFEFD8'], [2, 1, 3, 1, 3]],
+    ['tulip', 'img/tulip-hq-violet.webp', .88, ['#FCF3FA', '#ECD6EE'], ['#8F55D6', '#E3B4EE'], [5, 4, 5, 4, 5]],
+    ['ginger', 'img/ginger-brown.webp', .82, ['#FDF7EE', '#F2DEC8'], ['#8A5B3E', '#C79B77'], [9, 10, 11, 10, 9]],
+    ['bear', 'img/bear-pink.webp', .9, ['#FFF4F7', '#F8D8E2'], ['#F08DA8', '#FBCBD8'], [6, 6, 6, 6, 6]]];
+  const N = C.length, REST = .45, GO = 1.35, GO0 = 1, T0 = .27, LEN = GO0 + N * REST + (N - 1) * GO, at = i => GO0 + i * (REST + GO);
+  const STEP = { lav: 's', aut: 's', tulip: 's', ginger: 'c', bear: 'd' }, EY = { s: tr('Les senteurs', 'Die Düfte', 'The scents'), c: tr('Les coloris', 'Die Farben', 'The colours'), d: tr('Le décor', 'Das Dekor', 'The decor') };
+  const TX = k => { const p = PRODUCTS[k]; return k === 'ginger' ? pick(p.facts[1][1]) : k === 'bear' ? tr('Des petites roses', 'Kleine Rosen', 'Little roses') : pick(p.notes).replace(' · ', ', ').replace(/, (.)/, (m, c) => ', ' + (LANG === 'de' ? c : c.toLowerCase())); };
+  const SUB = { s: tr('fondent dans la cire de soja.', 'schmelzen ins Sojawachs.', 'melt into the soy wax.'), c: tr('à choisir pour votre bougie.', 'wählen Sie Ihre Farbe.', 'choose the one you like.'), d: tr('moulées dans la cire.', 'in Wachs geformt.', 'moulded in wax.') };
+  sec.className = 'ds'; sec.removeAttribute('aria-labelledby'); sec.setAttribute('aria-label', tr('De la cire à la bougie', 'Vom Wachs zur Kerze', 'From wax to candle'));
   sec.innerHTML = `<div class="ds-run" style="height:${Math.round(LEN * 100 + 100)}vh"><div class="ds-st">
     ${C.map((c, i) => `<i class="ds-bg" style="background:linear-gradient(180deg,${c[3][0]},${c[3][1]})${i ? '' : ';opacity:1'}"></i>`).join('')}<i class="ds-sh" aria-hidden="true"></i>
-    ${C.map(([k], i) => { const p = PRODUCTS[k]; return `<div class="ds-tx" data-i="${i}"><span class="ds-n">${pick(p.line)}</span><h2>${pick(p.name)}</h2><p>${pick(p.mood)}.</p><b>${chf(p.price)}</b><div class="ds-bt"><button type="button" class="btn" data-buy="${k}">${tr('Acheter', 'Kaufen', 'Buy')}</button><button type="button" class="btn ghost" data-page="${k}">${tr('En savoir plus', 'Mehr erfahren', 'Learn more')}</button></div></div>`; }).join('')}
+    ${C.map(([k], i) => { const p = PRODUCTS[k], s = STEP[k]; return `<div class="ds-tx ds-in" data-i="${i}" aria-hidden="true"><span class="ds-n">${EY[s]}</span><h3>${TX(k)}</h3><p>${SUB[s]}</p></div>
+    <div class="ds-tx" data-i="${i}"><span class="ds-n">${pick(p.line)}</span><h2>${pick(p.name)}</h2><p>${pick(p.mood)}.</p><b>${chf(p.price)}</b><div class="ds-bt"><button type="button" class="btn" data-buy="${k}">${tr('Acheter', 'Kaufen', 'Buy')}</button><button type="button" class="btn ghost" data-page="${k}">${tr('En savoir plus', 'Mehr erfahren', 'Learn more')}</button></div></div>`; }).join('')}
     <div class="ds-nav">${C.map(([k], i) => `<button type="button" data-i="${i}" aria-label="${esc(pick(PRODUCTS[k].name))}"><i></i></button>`).join('')}</div></div></div>`;
-  const run = sec.firstElementChild, st = run.firstElementChild, bgs = [...st.querySelectorAll('.ds-bg')], txs = [...st.querySelectorAll('.ds-tx')], navs = [...st.querySelectorAll('.ds-nav button')], sh = st.querySelector('.ds-sh');
-  cv.className = 'ds-cv'; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, txs[0]);
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255);
+  const run = sec.firstElementChild, st = run.firstElementChild, bgs = [...st.querySelectorAll('.ds-bg')], ins = [...st.querySelectorAll('.ds-in')], txs = [...st.querySelectorAll('.ds-tx:not(.ds-in)')], navs = [...st.querySelectorAll('.ds-nav button')], sh = st.querySelector('.ds-sh');
+  cv.className = 'ds-cv'; cv.setAttribute('aria-hidden', 'true'); st.insertBefore(cv, ins[0]);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16) / 255), S5 = [0, 1, 2, 3, 4];
 
-  /* ── nuanceurs ── */
-  const HEAD = `#version 300 es
-precision highp float; uniform vec2 uYP; uniform vec4 uV; uniform float uT;
-const float D=6.; float ss(float a,float b,float x){return smoothstep(a,b,x);}
-vec3 view(vec3 p){ float c=cos(uYP.x),s=sin(uYP.x); p.xz=mat2(c,-s,s,c)*p.xz; c=cos(uYP.y); s=sin(uYP.y); p.yz=mat2(c,s,-s,c)*p.yz; return p; }
-vec4 proj(vec3 p){ float w=D-p.z; return vec4(p.x*uV.x*D+uV.z*w, p.y*uV.y*D+uV.w*w, -p.z*.16*w, w); }
-vec3 rot(vec3 v,vec3 k,float a){ float c=cos(a),s=sin(a); return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c); }
-vec3 fly(vec4 r,float t){ float a=r.x*6.283+t*1.5, q=.3+1.15*sqrt(r.y); return vec3(cos(a)*q,(r.z-.5)*3.7+(t-.5)*1.5,sin(a)*q*1.1); }
-`;
-  const VS = HEAD + `layout(location=0) in vec3 lA; layout(location=1) in vec3 cA; layout(location=2) in vec2 uA; layout(location=3) in vec3 lB; layout(location=4) in vec3 cB; layout(location=5) in vec2 uB; layout(location=6) in vec4 r; layout(location=7) in vec4 ax;
-out vec2 vA; out vec2 vB; out vec3 vP; out vec3 vN; out float vM; out float vL; out float vS; out float vE;
-void main(){ float t=clamp(uT*1.34-ax.w*.34,0.,1.), env=ss(.06,.4,t)*(1.-ss(.6,.94,t)), m=ss(.36,.64,t), th=ss(0.,.1,t)*(1.-ss(.9,1.,t));
- vec3 l=mix(lA,lB,m); l.z*=th*mix(1.,.36,ss(.08,.3,t)*(1.-ss(.7,.92,t))); float a=6.2832*(r.w>.5?1.:-1.)*ss(.04,.96,t);
- vN=rot(normalize(l*vec3(1.,1.,1.6)+1e-5),normalize(ax.xyz),a); vS=cA.z; vE=ss(.05,.24,t)*(1.-ss(.76,.95,t));
- l=rot(l,normalize(ax.xyz),a)*mix(1.,1.06,env);
- vec3 c=mix(cA*(1.+.42*ss(0.,.26,t)),cB*(1.+.42*(1.-ss(.74,1.,t))),ss(.3,.7,t)); c.z=0.;
- vec3 p=mix(c,fly(r,t),env*.86)+l; p=view(p); vP=p; vN=view(vN); vA=uA; vB=uB; vM=m; vL=th; gl_Position=proj(p); }`;
-  const LIT = `vec3 lit(vec3 c,vec3 P,vec3 N,float k){ vec3 n=normalize(cross(dFdx(P),dFdy(P))); if(n.z<0.)n=-n; n=normalize(n+normalize(N)*1.1); n.z=abs(n.z); vec3 L=normalize(vec3(-.45,.75,.7)); float d=max(dot(n,L),0.), s=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),26.), f=pow(1.-n.z,3.);
- return mix(c,min(vec3(1.),pow(c,vec3(.86))*(.8+.34*d)+vec3(.16*s)+c*f*.2),k); }`;
+  const VS = `#version 300 es
+in vec2 a; uniform vec4 uV; out vec2 p; void main(){ p=(a-uV.zw)/uV.xy; gl_Position=vec4(a,0.,1.); }`;
   const FS = `#version 300 es
-precision highp float; uniform sampler2D tA; uniform sampler2D tB; in vec2 vA; in vec2 vB; in vec3 vP; in vec3 vN; in float vM; in float vL; in float vS; in float vE; out vec4 o; ${LIT}
-// en vol, la photo fond vers une couleur de cire unie (niveau flou de la texture) ; au repos, c'est la photo exacte
-vec3 wax(vec4 q){ vec3 c=q.rgb/max(q.a,.02); float g=max(c.r,max(c.g,c.b)), s=(g-min(c.r,min(c.g,c.b)))/max(g,.01); return mix(c,vec3(1.,.965,.91),(1.-smoothstep(.1,.38,s))*.6); }
-void main(){ vec4 c=mix(texture(tA,vA),texture(tB,vB),vM); if(c.a<mix(.5,-.1,vE))discard;
- vec3 w=mix(wax(textureLod(tA,vA,5.6)+.06*textureLod(tA,vA,8.)),wax(textureLod(tB,vB,5.6)+.06*textureLod(tB,vB,8.)),vM), f=c.rgb/max(c.a,.02);
- o=vec4(lit(mix(f,w,max(vE*mix(.88,1.,step(c.a,.9)),vS*vL)),vP,vN,vL),1.); }`;
-  // garnitures : cœurs, pétales, perles de sucre
-  const VG = HEAD + `layout(location=0) in vec3 l; layout(location=1) in vec3 n; layout(location=2) in vec3 col; layout(location=3) in vec4 r; layout(location=4) in vec4 ax; uniform float uIn; out vec3 vN; out vec3 vC; out vec3 vP;
-void main(){ float t=clamp(uT,0.,1.), env=uIn*ss(ax.w*.12,.16+ax.w*.12,abs(1.-abs(2.*t-1.))-.16); float a=r.w*6.283+t*(3.+4.*r.y); vec3 k=normalize(ax.xyz);
- vec3 p=fly(vec4(r.x,.15+r.y*.95,r.z,r.w),t)*vec3(1.05,1.15,1.05)*mix(.5,1.,env)+rot(l,k,a)*env; vN=view(rot(n,k,a)); vC=col; p=view(p); vP=p; gl_Position=proj(p); }`;
-  const FG = `#version 300 es
-precision highp float; in vec3 vN; in vec3 vC; in vec3 vP; out vec4 o;
-void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing)n=-n; vec3 L=normalize(vec3(-.45,.75,.7)); float d=max(dot(n,L),0.), s=pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),34.); o=vec4(vC*(.7+.4*d)+.28*s+vC*pow(1.-abs(n.z),3.)*.2,1.); }`;
-  // photo entière au repos (bords nets et doux), et anneaux du décor
-  const VQ = HEAD + `layout(location=0) in vec3 l; layout(location=1) in vec2 u; uniform vec3 uO; out vec2 v; void main(){ v=u; gl_Position=proj(view(l*vec3(uO.x,uO.x,uO.x)+vec3(0.,uO.y,0.))); }`;
-  const FQ = `#version 300 es
-precision highp float; in vec2 v; uniform sampler2D tA; uniform vec4 uC; out vec4 o; void main(){ o=uC.a<0.?texture(tA,v)*-uC.a:vec4(uC.rgb*uC.a,uC.a); }`;
-  const prog = (v, f) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
-    const U = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i).name; U[a] = gl.getUniformLocation(p, a); } return { p, U }; };
-  const vbo = a => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return b; };
-  const attr = (b, list, stride) => { gl.bindBuffer(gl.ARRAY_BUFFER, b); let o = 0; list.forEach(([loc, n]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, stride * 4, o * 4); o += n; }); };
-
-  /* ── découpe d'une photo en P morceaux de cire ── */
-  function shatter(img, hRel) {
-    const h = 132, w = Math.round(h * img.naturalWidth / img.naturalHeight), c = document.createElement('canvas'); c.width = w; c.height = h;
-    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h); const px = x.getImageData(0, 0, w, h).data, on = (i, j) => i >= 0 && j >= 0 && i < w && j < h && px[(j * w + i) * 4 + 3] > 127;
-    // distance au bord : donne l'épaisseur (la bougie est bombée)
-    const dist = new Float32Array(w * h), at = (i, j) => i < 0 || j < 0 || i >= w || j >= h ? 0 : dist[j * w + i];
-    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) dist[j * w + i] = on(i, j) ? Math.min(at(i - 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + 1.4, at(i + 1, j - 1) + 1.4) : 0;
-    for (let j = h - 1; j >= 0; j--) for (let i = w - 1; i >= 0; i--) if (dist[j * w + i]) dist[j * w + i] = Math.min(dist[j * w + i], at(i + 1, j) + 1, at(i, j + 1) + 1, at(i + 1, j + 1) + 1.4, at(i - 1, j + 1) + 1.4);
-    const R = 27, deep = (i, j) => { const d = Math.min(R, at(clamp(Math.round(i), 0, w - 1), clamp(Math.round(j), 0, h - 1))) / R; return .05 + .3 * Math.sqrt(1 - (1 - d) * (1 - d)); };
-    // germes dans la silhouette, légèrement répartis : gros et petits morceaux
-    const S = []; while (S.length < P) { let best = null, bd = -1; for (let q = 0; q < 5; q++) { let i, j; do { i = rnd() * w; j = rnd() * h; } while (!on(i | 0, j | 0)); let d = 1e9; S.forEach(s => { d = Math.min(d, (s[0] - i) ** 2 + (s[1] - j) ** 2); }); if (d > bd) { bd = d; best = [i, j]; } } S.push(best); }
-    S.sort((a, b) => a[1] - b[1] + (a[0] - b[0]) * .02);
-    const sc = 2 * hRel / h, X = i => (i - w / 2) * sc, Y = j => (h / 2 - j) * sc, out = [];
-    S.forEach((s, si) => {
-      let poly = [[-1, -1], [w + 1, -1], [w + 1, h + 1], [-1, h + 1]];
-      S.forEach((o, oi) => { if (oi === si || poly.length < 3) return; const nx = o[0] - s[0], ny = o[1] - s[1], k = (o[0] * o[0] + o[1] * o[1] - s[0] * s[0] - s[1] * s[1]) / 2, r = []; let cut = 0;
-        poly.forEach((a, n) => { const b = poly[(n + 1) % poly.length], da = a[0] * nx + a[1] * ny - k, db = b[0] * nx + b[1] * ny - k; if (da <= 0) r.push(a); else cut = 1; if ((da < 0) !== (db < 0)) { const t = da / (da - db); r.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }); if (cut) poly = r; });
-      const E = n => { const a = poly[n], b = poly[(n + 1) % poly.length]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
-      while (poly.length > K) { let m = 0; poly.forEach((_, n) => { if (E(n) < E(m)) m = n; }); poly.splice(m, 1); }
-      while (poly.length < K) { let m = 0; poly.forEach((_, n) => { if (E(n) > E(m)) m = n; }); const a = poly[m], b = poly[(m + 1) % poly.length]; poly.splice(m + 1, 0, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); }
-      const g = poly.reduce((a, q) => [a[0] + q[0] / K, a[1] + q[1] / K], [0, 0]), ang = q => Math.atan2(q[1] - g[1], q[0] - g[0]); let f = 0; poly.forEach((q, n) => { if (ang(q) < ang(poly[f])) f = n; }); poly = poly.slice(f).concat(poly.slice(0, f));
-      const cx = X(g[0]), cy = Y(g[1]), V = (q, z, e) => { const u = e ? [q[0] + (g[0] - q[0]) * e, q[1] + (g[1] - q[1]) * e] : q; out.push(X(q[0]) - cx, Y(q[1]) - cy, z * deep(q[0], q[1]), cx, cy, e ? 1 : 0, u[0] / w, u[1] / h); };
-      for (let n = 0; n < K; n++) { const a = poly[n], b = poly[(n + 1) % K]; V(g, 1); V(b, 1); V(a, 1); V(g, -1); V(a, -1); V(b, -1); V(a, 1, .12); V(b, 1, .12); V(b, -1, .12); V(a, 1, .12); V(b, -1, .12); V(a, -1, .12); }
-    });
-    return out;
+precision highp float; in vec2 p; out vec4 o;
+uniform sampler2D tA,tB,sA,sB,tI; uniform vec4 uA,uB; // uA,uB : demi-largeur, demi-hauteur de la photo, présence
+uniform float uF,uT,uM,uR,uQ,uL,uLm,uP,uK,uY; uniform vec3 cA1,cA2,cB1,cB2; uniform vec4 uS[5],uZ[5],uD[5];
+float hs(vec2 q){ return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453); }
+float ns(vec2 q){ vec2 i=floor(q),f=fract(q); f=f*f*f*(f*(f*6.-15.)+10.); return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y); }
+float smn(float a,float b,float k){ float h=max(k-abs(a-b),0.)/k; return min(a,b)-h*h*k*.25; }
+float smx(float a,float b,float k){ return -smn(-a,-b,k); }
+float sd(sampler2D s,vec2 q){ return texture(s,vec2(q.x,-q.y)/2.8+.5).r; }
+// forme de la cire (négatif = dedans)
+float shape(vec2 q){
+  float w=sin(q.y*5.+uT*1.3)*.022+sin(q.x*7.-uT*1.1)*.016;
+  float a=atan(q.y-uY,q.x), g=length(vec3((q-vec2(0.,uY))*vec2(1.,1.-.05*sin(uT*1.4)),.1))-.02-uR*(1.+.035*sin(a*2.+uT*1.2)+.028*sin(a*3.-uT*.9)+.012*sin(a*5.+uT*1.7));
+  float d=uM<1.?mix(sd(sA,q+vec2(w,0.)*uM),g,uM):g;
+  if(uF>0.)d=mix(d,sd(sB,q+vec2(w,w*.6)*(1.-uF)),uF);
+  if(uR<.01)d=9.;
+  for(int i=0;i<5;i++) if(uD[i].z>.004) d=smn(d,length(q-uD[i].xy)-uD[i].z,.2);
+  if(uQ>0.){
+    float s=uL+.018*sin(q.x*9.+uT*3.)*uP+.05*exp(-q.x*q.x*50.)*uP, f=smx(sd(sB,q),q.y-s,.03+.2*uP), k=.16*uP+.002;
+    float e=.045+.05*uP*uK+.012*sin(q.y*9.-uT*7.)+.05*smoothstep(uL+.3,uL,q.y); float j=max(sqrt(pow(q.x+.012*sin(q.y*5.-uT*4.),2.)+.0016)-.012-e*uK,max(q.y-uD[0].w,uL-.12-q.y));
+    d=smn(d,uK>.01?j:9.,.14); d=smn(d,f,k); }
+  return d; }
+float hgt(vec2 q){ float d=shape(q), R=mix(.34,max(uR,.2),uM*(1.-uQ)*(1.-uF)), e=clamp(-d/R,0.,1.), h=sqrt(e*(2.-e))*R;
+  for(int i=0;i<5;i++){ float A=uZ[i].w; if(A>.001){ float l=length(q-uD[i].xy*0.-uS[i].xy); h+=A*.011*sin(l*20.-uT*7.)*exp(-l*1.9)*smoothstep(.04,.3,l)*min(1.,e*3.); } }
+  return h+.012*(ns(q*3.+uT*.25)-.5)*e; }
+vec4 pic(sampler2D t,vec4 u,vec2 q,float l){ vec2 v=vec2(q.x/u.x,-q.y/u.y)*.5+.5; vec2 k=step(vec2(0.),v)*step(v,vec2(1.)); return (l<0.?texture(t,v):textureLod(t,clamp(v,.04,.96),l))*(l<0.?k.x*k.y:1.); }
+void main(){
+  float px=fwidth(p.x)*1.2, d=shape(p), in1=smoothstep(px,-px,d); vec4 res=vec4(0.); float h=-1.;
+  vec4 fa=pic(tA,uA,p,-1.), fb=pic(tB,uB,p,-1.);
+  if(d<px){
+    h=hgt(p); float E=.012; vec3 n=normalize(vec3(h-hgt(p+vec2(E,0.)),h-hgt(p+vec2(0.,E)),E)); n=normalize(n+vec3(0.,0.,.12));
+    // marbrures : deux tons de cire qui s'enroulent
+    vec2 q=p*1.15+vec2(0.,-uT*.05); vec2 w=vec2(ns(q*1.7+uT*.12),ns(q*1.7+9.-uT*.1)); float m=ns(q*1.5+w*2.6), m2=ns(q*2.3-w*2.2+4.);
+    float t=smoothstep(.0,.3,uP*1.7-.15-(m2*.7+length(p)*.35)); t=max(t,step(1.,uP));
+    vec3 a=mix(cA1,cA2,smoothstep(.42,.72,m)), b=mix(cB1,cB2,smoothstep(.42,.72,m)), c=mix(a,b,t);
+    vec4 la=pic(tA,uA,p,5.), lb=pic(tB,uB,p,5.); if(uM<1.)c=mix(c,la.rgb/max(la.a,.05),.8*(1.-uM)*smoothstep(.1,.5,la.a)); if(uQ+uF>0.){ vec3 z=lb.rgb/max(lb.a,.05); float mx=max(z.r,max(z.g,z.b)), sa=(mx-min(z.r,min(z.g,z.b)))/max(mx,.01); c=mix(c,z,mix(.25,.8,smoothstep(.12,.35,sa))*max(uF*uF,uQ*smoothstep(uL+.25,uL-.2,p.y))*smoothstep(.1,.5,lb.a)); }
+    // lumière douce, peau de cire satinée
+    vec3 L=normalize(vec3(-.5,.75,.62)), r=reflect(vec3(0.,0.,-1.),n); float df=dot(n,L)*.5+.5, fr=pow(1.-n.z,2.6);
+    vec3 col=c*(.76+.36*df*df+.05*n.y); col=mix(col,c*mix(vec3(.93,.80,.80),c,.55),.55*smoothstep(.62,.05,df)); col+=c*.22*fr;
+    float s1=smoothstep(.62,.86,dot(r,normalize(vec3(-.55,.7,.5)))), s2=smoothstep(.8,.95,dot(r,normalize(vec3(.75,.1,.45)))), s3=pow(max(dot(r,L),0.),60.);
+    col+=vec3(1.,.985,.96)*(s1*.26+s2*.12+s3*.35);
+    for(int i=0;i<5;i++) if(uZ[i].z>0.){ vec2 k=p-uS[i].xy-vec2(.07,-.1)*(max(uZ[i].y,0.)+.15); col*=1.-(vec3(1.)-c*.6)*.3*exp(-dot(k,k)/(uS[i].z*uS[i].z*.08))*uZ[i].z*smoothstep(1.3,.2,uZ[i].y)*smoothstep(-.15,.25,uZ[i].y); }
+    res=vec4(col,1.)*in1;
   }
-  /* ── garnitures ── */
-  function topping(kind, cols) {
-    const v = []; const tri = (a, b, c) => v.push([a, b, c]);
-    if (kind === 'heart') { const n = 22, pt = i => { const a = i / n * 6.2832; return [.062 * Math.sin(a) ** 3 * 1.25, .062 * (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 14]; };
-      for (let i = 0; i < n; i++) { const a = pt(i), b = pt(i + 1), z = .016, f = .8; [1, -1].forEach(s => { tri([0, 0, s * .036], [a[0] * f, a[1] * f, s * .03], [b[0] * f, b[1] * f, s * .03]); tri([a[0] * f, a[1] * f, s * .03], [a[0], a[1], s * z * .2], [b[0], b[1], s * z * .2]); tri([a[0] * f, a[1] * f, s * .03], [b[0], b[1], s * z * .2], [b[0] * f, b[1] * f, s * .03]); }); } }
-    else { const n = 10, m = 7, q = kind === 'petal' ? (i, j) => { const u = i / n, a = (j / m - .5) * 2, wd = .055 * Math.sin(Math.PI * Math.pow(u, .72)); return [a * wd, (u - .5) * .2, .05 * a * a * Math.sin(u * 3.14) + .05 * Math.sin(u * 2.4) - .03]; } : (i, j) => { const a = i / n * Math.PI, b = j / m * 6.2832, r = .034; return [r * Math.sin(a) * Math.cos(b), r * Math.cos(a), r * Math.sin(a) * Math.sin(b)]; };
-      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { tri(q(i, j), q(i + 1, j), q(i + 1, j + 1)); tri(q(i, j), q(i + 1, j + 1), q(i, j + 1)); } }
-    const key = p => p.map(x => x.toFixed(4)).join(), NM = {}; const T = v.map(([a, b, c]) => { const e = b.map((x, i) => x - a[i]), f = c.map((x, i) => x - a[i]); let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; if (kind !== 'petal' && n[0] * (a[0] + b[0] + c[0]) + n[1] * (a[1] + b[1] + c[1]) + n[2] * (a[2] + b[2] + c[2]) < 0) { n = n.map(x => -x); [b, c] = [c, b]; } [a, b, c].forEach(p => { const k = key(p), o = NM[k] || (NM[k] = [0, 0, 0]); n.forEach((x, i) => { o[i] += x; }); }); return [a, b, c]; });
-    const out = [];
-    for (let g = 0; g < G; g++) { const col = hex(cols[g % cols.length]), s = .75 + rnd() * .9, r = [rnd(), rnd(), rnd(), rnd()], ax = [rnd() - .5, rnd() - .5, rnd() - .5, rnd()]; T.forEach(t => t.forEach(p => { const n = NM[key(p)], L = Math.hypot(...n) || 1; out.push(p[0] * s, p[1] * s, p[2] * s, n[0] / L, n[1] / L, n[2] / L, ...col, ...r, ...ax); })); }
-    return out;
-  }
-
-  let S = null, dead = false;
+  // la photo réelle remplace la cire sous la ligne de coulée (ou de fonte)
+  float wa=uA.z*(1.-step(1.,uM))*smoothstep(uLm+.12,uLm-.22,p.y+.05*sin(p.x*6.+1.)), wb=uB.z*smoothstep(uL-.06,uL-.42,p.y+.04*sin(p.x*5.));
+  res=mix(res,fa,wa); res=mix(res,fb,wb);
+  // les ingrédients : ils disparaissent là où la cire passe au-dessus d'eux
+  for(int i=0;i<5;i++){ vec2 q=p-uS[i].xy; float c=cos(uS[i].w),s=sin(uS[i].w); q=mat2(c,-s,s,c)*q/uS[i].z; float cell=uZ[i].x; vec2 u=(vec2(mod(cell,4.),floor(cell/4.))+vec2(q.x,-q.y)+.5)/vec2(4.,3.); vec4 k=texture(tI,u,-.4);
+    k*=step(abs(q.x),.49)*step(abs(q.y),.49)*uZ[i].z; float z=uZ[i].y+.2*(1.-4.*dot(q,q)); float v=h<0.?smoothstep(-.28,-.1,uZ[i].y):smoothstep(-.015,.02,z-h); res=mix(res,vec4(k.rgb/max(k.a,.001),1.),k.a*v); }
+  o=res; }`;
   const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = (window.__img || (x => x))(src); });
-  async function init() {
-    const imgs = await Promise.all(C.map(c => load(c[1]))), pp = prog(VS, FS), pg = prog(VG, FG), pq = prog(VQ, FQ), T = [];
-    for (let i = 0; i < N; i++) {
-      const im = imgs[i], b = vbo(shatter(im, C[i][2])), tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, v]) => gl.texParameteri(gl.TEXTURE_2D, a, v));
-      const H = C[i][2], W = H * im.naturalWidth / im.naturalHeight, qv = gl.createVertexArray(); gl.bindVertexArray(qv); attr(vbo([-W, H, 0, 0, 0, W, H, 0, 1, 0, W, -H, 0, 1, 1, -W, H, 0, 0, 0, W, -H, 0, 1, 1, -W, -H, 0, 0, 1]), [[0, 3], [1, 2]], 5);
-      const gd = topping(C[i][4], C[i][5]), gv = gl.createVertexArray(); gl.bindVertexArray(gv); attr(vbo(gd), [[0, 3], [1, 3], [2, 3], [3, 4], [4, 4]], 17); gl.bindVertexArray(null);
-      T.push({ b, tx, qv, gv, gn: gd.length / 17 }); await new Promise(r => setTimeout(r)); // laisse respirer la page entre deux bougies
-    }
-    const per = K * 12, rd = []; for (let p = 0; p < P; p++) { const r = [rnd(), rnd(), rnd(), rnd()], a = [rnd() - .5, rnd() - .5, (rnd() - .5) * .5, rnd()]; for (let n = 0; n < per; n++) rd.push(...r, ...a); }
-    const rb = vbo(rd), F = [[0, 3], [1, 3], [2, 2]];
-    const va = T.slice(0, -1).map((t, i) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); attr(t.b, F, 8); attr(T[i + 1].b, F.map(([l, n]) => [l + 3, n]), 8); attr(rb, [[6, 4], [7, 4]], 8); return v; });
-    const ring = []; const M = 120, tb = (i, j) => { const a = i / M * 6.2832, b = j / 5 * 6.2832, r = 1.62 + .008 * Math.cos(b); return [Math.cos(a) * r, .008 * Math.sin(b), Math.sin(a) * r, 0, 0]; }; for (let i = 0; i < M; i++) for (let j = 0; j < 5; j++) ring.push(...tb(i, j), ...tb(i + 1, j), ...tb(i + 1, j + 1), ...tb(i, j), ...tb(i + 1, j + 1), ...tb(i, j + 1));
-    const rv = gl.createVertexArray(); gl.bindVertexArray(rv); attr(vbo(ring), [[0, 3], [1, 2]], 5); gl.bindVertexArray(null);
-    S = { pp, pg, pq, T, va, per, rv, rn: ring.length / 5 };
+  const tex = (up, fmin) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); up(); [[gl.TEXTURE_MIN_FILTER, fmin], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, v]) => gl.texParameteri(gl.TEXTURE_2D, a, v)); return t; };
+  const photo = im => tex(() => { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); }, gl.LINEAR_MIPMAP_LINEAR);
+  // distance signée à la silhouette, adoucie
+  function field(im, hr) {
+    const n = 140, u = n / 2.8, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d', { willReadFrequently: true }), h = 2 * hr * u, w = h * im.naturalWidth / im.naturalHeight; x.drawImage(im, (n - w) / 2, (n - h) / 2, w, h); const px = x.getImageData(0, 0, n, n).data;
+    const dt = inside => { const g = new Float32Array(n * n), G = (i, j) => i < 0 || j < 0 || i >= n || j >= n ? (inside ? 0 : 1e4) : g[j * n + i], D = 1.4142;
+      for (let i = 0; i < n * n; i++) g[i] = (px[i * 4 + 3] > 110) === inside ? 1e4 : 0;
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) g[j * n + i] = Math.min(g[j * n + i], G(i - 1, j) + 1, G(i, j - 1) + 1, G(i - 1, j - 1) + D, G(i + 1, j - 1) + D);
+      for (let j = n - 1; j >= 0; j--) for (let i = n - 1; i >= 0; i--) g[j * n + i] = Math.min(g[j * n + i], G(i + 1, j) + 1, G(i, j + 1) + 1, G(i + 1, j + 1) + D, G(i - 1, j + 1) + D); return g; };
+    const a = dt(false), b = dt(true); let f = a.map((v, i) => (v - b[i]) / u);
+    for (let k = 0; k < 5; k++) { const g = f.slice(); for (let j = 1; j < n - 1; j++) for (let i = 1; i < n - 1; i++) { const q = j * n + i; g[q] = (f[q] * 4 + (f[q - 1] + f[q + 1] + f[q - n] + f[q + n]) * 2 + f[q - n - 1] + f[q - n + 1] + f[q + n - 1] + f[q + n + 1]) / 16; } f = g; }
+    return tex(() => { gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, n, n, 0, gl.RED, gl.FLOAT, f); }, gl.LINEAR);
   }
-  /* ── une image ── */
-  const M = { x: 0, y: 0, tx: 0, ty: 0 };
-  // position de lecture → bougie de départ i et avancée t du voyage vers i+1
-  const where = p => { let s = p * LEN; for (let i = 0; i < N; i++) { if (s <= REST || i === N - 1) return { i, t: 0, d: i * (REST + GO) + Math.min(s, REST) }; s -= REST; if (s < GO) return { i, t: s / GO, d: i * (REST + GO) + REST + s }; s -= GO; } };
-  function draw(p) {
-    const W = st.clientWidth, H = st.clientHeight, dpr = Math.min(devicePixelRatio || 1, W < 760 ? 2 : 1.75), w = Math.round(W * dpr), h = Math.round(H * dpr), ph = W < 760;
-    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
-    const { i, t, d } = where(p), j = Math.min(N - 1, i + 1), near = t < .5 ? i : j;
-    bgs.forEach((b, n) => { b.style.opacity = n === i ? 1 : n === j ? hease(hseg(t, .25, .75)).toFixed(3) : 0; });
-    const out = hseg(t, .02, .16), inn = hseg(t, .86, .99);
-    txs.forEach((x, n) => { const o = n === i ? 1 - out : n === j && t ? inn : 0; x.style.opacity = o.toFixed(3); x.style.transform = `translateY(${(n === i ? -34 * out : 34 * (1 - inn)).toFixed(1)}px)`; x.style.visibility = o > .01 ? 'visible' : 'hidden'; });
-    navs.forEach((b, n) => b.setAttribute('aria-current', String(n === near)));
-    const hf = ph ? Math.min(.44, W / H * .92) : Math.min(.66, W / H * .4), ox = ph ? 0 : .4, oy = ph ? .3 : -.05, rest = Math.max(1 - hseg(t, 0, .1), t ? hseg(t, .93, 1) : 0), cz = C[near][2];
+  let S = null, dead = false;
+  async function init() {
+    const imgs = await Promise.all([...C.map(c => load(c[1])), load('img/senteurs.webp')]);
+    const p = gl.createProgram(); [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(([t, s]) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(x)); gl.attachShader(p, x); }); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    const U = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i).name; U[a.replace('[0]', '')] = gl.getUniformLocation(p, a); }
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); gl.useProgram(p);
+    const T = []; for (let i = 0; i < N; i++) { const im = imgs[i], hr = C[i][2]; T.push({ t: photo(im), s: field(im, hr), u: [hr * im.naturalWidth / im.naturalHeight, hr] }); await new Promise(r => setTimeout(r)); }
+    ['tA', 'tB', 'sA', 'sB', 'tI'].forEach((n, i) => gl.uniform1i(U[n], i)); S = { U, T, ing: photo(imgs[N]) };
+  }
+  // position de lecture → bougie de départ i (−1 : au tout début), avancée t du voyage vers i+1
+  const where = p => { const s = p * LEN; if (s < GO0) return { i: -1, t: T0 + (1 - T0) * s / GO0 }; const k = Math.min(N - 1, Math.floor((s - GO0) / (REST + GO))), r = s - at(k); return r <= REST || k === N - 1 ? { i: k, t: 0 } : { i: k, t: Math.min(1, (r - REST) / GO) }; };
+  const sm = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  let q = 1, last = 0, slow = 0;
+  function draw(p, now) {
+    const W = st.clientWidth, H = st.clientHeight, ph = W < 760, { i, t } = where(p), a = Math.max(0, i), b = Math.min(N - 1, i + 1), live = t > 0;
+    const dpr = Math.min(devicePixelRatio || 1, 2) * q, w = Math.round(W * dpr), h = Math.round(H * dpr); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+    bgs.forEach((g, n) => { g.style.opacity = n === a ? 1 : n === b ? sm(.3, .6, t).toFixed(3) : 0; });
+    const say = (x, o, y) => { x.style.opacity = o.toFixed(3); x.style.transform = `translateY(${y.toFixed(1)}px)`; x.style.visibility = o > .01 ? 'visible' : 'hidden'; };
+    txs.forEach((x, n) => { const e = n === i ? 1 - sm(.0, .12, t) : n === b && live ? sm(.88, .98, t) : 0; say(x, e, n === i ? -30 * (1 - e) : 30 * (1 - e)); });
+    ins.forEach((x, n) => { const u = n === b && live ? (i < 0 ? 1 : sm(.24, .34, t)) : 0, v = sm(.66, .76, t); say(x, u * (1 - v), 30 * (1 - u) - 30 * v); });
+    navs.forEach((x, n) => x.setAttribute('aria-current', String(n === (t > .5 || i < 0 ? b : a))));
+    const hf = ph ? Math.min(.43, W / H * .9) : Math.min(.64, W / H * .4), ox = ph ? 0 : .4, oy = ph ? .29 : -.04, rest = live ? Math.max(i < 0 ? 0 : 1 - sm(.05, .2, t), sm(.72, .92, t)) : 1, cz = C[t > .5 || i < 0 ? b : a][2];
     sh.style.cssText = `opacity:${(rest * .9).toFixed(3)};left:${(50 + ox * 50).toFixed(1)}%;top:${(50 - oy * 50 + hf * cz * 50).toFixed(2)}%;width:${(hf * cz * H * .95).toFixed(0)}px`;
-    if (!S) return;
-    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    const mid = Math.sin(Math.PI * t), yaw = M.x * .16 + mid * .35, pit = M.y * .07 + mid * .1, set = (q, T) => { gl.useProgram(q.p); gl.uniform2f(q.U.uYP, yaw, pit); gl.uniform4f(q.U.uV, hf * H / W, hf, ox, oy); q.U.uT && gl.uniform1f(q.U.uT, T); };
-    // anneaux du tube : ils remontent pendant qu'on descend
-    gl.enable(gl.DEPTH_TEST); gl.depthMask(false); set(S.pq, t); gl.bindVertexArray(S.rv); gl.activeTexture(gl.TEXTURE0); gl.uniform1i(S.pq.U.tA, 0);
-    const col = hex(C[near][5][0]); for (let r = -4; r < 4; r++) { const y = ((i + t * t * (3 - 2 * t)) * 6.8 + (d - i * (REST + GO)) * .12 + r * 3.4) % 13.6 - 1.32; if (Math.abs(y) > 4.6) continue; gl.uniform3f(S.pq.U.uO, 1, y, 0); gl.uniform4f(S.pq.U.uC, ...col, (ph ? 0 : .1) + .3 * mid); gl.drawArrays(gl.TRIANGLES, 0, S.rn); }
-    const photo = (n, a) => { if (a <= 0) return; gl.bindVertexArray(S.T[n].qv); gl.bindTexture(gl.TEXTURE_2D, S.T[n].tx); gl.uniform3f(S.pq.U.uO, 1, 0, 0); gl.uniform4f(S.pq.U.uC, 0, 0, 0, -a); gl.drawArrays(gl.TRIANGLES, 0, 6); };
-    photo(i, 1 - hseg(t, 0, .035)); if (t) photo(j, hseg(t, .975, 1)); gl.depthMask(true);
-    if (t > 0) {
-      const v = Math.min(i, N - 2); set(S.pp, t); gl.bindVertexArray(S.va[v]); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, S.T[v + 1].tx); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, S.T[v].tx); gl.uniform1i(S.pp.U.tA, 0); gl.uniform1i(S.pp.U.tB, 1); gl.drawArrays(gl.TRIANGLES, 0, P * S.per);
-      set(S.pg, t); [[i, 1 - hseg(t, .5, .8)], [j, hseg(t, .2, .5)]].forEach(([n, a]) => { if (a <= 0) return; gl.uniform1f(S.pg.U.uIn, hease(a)); gl.bindVertexArray(S.T[n].gv); gl.drawArrays(gl.TRIANGLES, 0, S.T[n].gn); });
-    }
-    gl.bindVertexArray(null);
+    if (!S) return live;
+    const U = S.U, f = (n, ...v) => gl['uniform' + v.length + 'f'](U[n], ...v), A = S.T[a], B = S.T[b], hA = C[a][2], hB = C[b][2];
+    // 1) fonte 0→.26   2) senteurs .22→.64   3) coulée .62→1
+    const fig = live && !!PRODUCTS[C[b][0]].fig, F = fig ? sm(.6, .8, t) : 0, M = i < 0 ? 1 : sm(.08, .27, t), pour = clamp((t - (fig ? .74 : .62)) / (fig ? .24 : .36), 0, 1), L = hlerp(-hB - .1, hB + .46, pour < 1 ? pour * (1.12 - .12 * pour) : 1), full = clamp((L + hB) / (2 * hB), 0, 1), up = fig ? 0 : sm(.56, .68, t);
+    const R = .6 * (fig ? 1 : Math.sqrt(Math.max(0, 1 - full * 1.12))) * (i < 0 ? sm(T0 - .06, T0 + .06, t) * .35 + .65 : 1) * hlerp(1, .8, up), Y = hlerp(0, ph ? 1.1 : 1, up), P = live ? sm(.36, .64, t) : 1;
+    gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    [A.t, B.t, A.s, B.s, S.ing].forEach((x, n) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, x); });
+    f('uV', hf * H / W, hf, ox, oy); f('uA', ...A.u, i < 0 ? 0 : 1, 0); f('uB', ...B.u, live && pour > 0 ? 1 : 0, 0); f('uT', now); f('uM', M); f('uR', R > .02 ? R : 0); f('uY', Y); f('uQ', pour > 0 && !fig ? 1 : 0); f('uF', F); f('uL', L); f('uLm', live && i >= 0 ? hlerp(hA + .24, -hA - .3, clamp(t / .2, 0, 1)) : 9);
+    f('uP', pour > 0 && !fig ? 1 - sm(.8, 1, full) * .98 : P >= 1 ? 1 : P); f('uK', pour > 0 && !fig ? sm(0, .06, pour) * (1 - sm(.86, 1, full)) : 0);
+    const c0 = C[i < 0 ? 0 : a][4]; f('cA1', ...hex(i < 0 ? '#FBF3E4' : c0[0])); f('cA2', ...hex(i < 0 ? '#F3E3CC' : c0[1])); f('cB1', ...hex(C[b][4][0])); f('cB2', ...hex(C[b][4][1]));
+    const sS = [], sZ = [], sD = [], wide = ph ? .88 : 1.04;
+    S5.forEach(k => {
+      const st0 = (i < 0 ? T0 - .2 : .16) + k * .035, u = clamp((t - st0) / .34, 0, 1), ang = [2.5, .55, -2.65, -.5, 1.62][k], come = hease(clamp(u / .4, 0, 1)), dive = sm(.52, .96, u), rr = hlerp(hlerp(2.7, wide, come), .2, dive), aa = ang + (1 - come) * .8 + dive * .5, on = live && u > 0 && u < 1 ? 1 : 0;
+      const x = Math.cos(aa) * rr, y = Math.sin(aa) * rr * (ph ? 1.02 : .92) + Math.sin(now * 1.3 + k * 2) * .035 * (1 - dive), sz = (C[b][0] === 'lav' && k % 2 === 0 ? .98 : [.72, .62, .66, .58, .6][k]) * (ph ? .84 : 1) * hlerp(1.12, .74, dive);
+      sS.push(x, y, sz, [.3, -.2, -.35, .25, .1][k] + (1 - come) * 1.6 + Math.sin(now * .8 + k) * .08 + dive * .9); sZ.push(C[b][5][k], hlerp(1.05, -.36, dive), on, live ? sm(.72, .86, u) * (1 - sm(.0, .1, t - st0 - .34)) : 0);
+      // petite éclaboussure de cire quand l'ingrédient plonge
+      const j = clamp((t - st0 - .25) / .13, 0, 1), jr = .5 + Math.sin(j * Math.PI) * .42; sD.push(Math.cos(aa * 1 + .5) * jr, Math.sin(aa + .5) * jr, live && j > 0 && j < 1 ? .085 * Math.sin(j * Math.PI) : 0, hlerp(Y, L - .2, sm(.86, 1, full)));
+    });
+    gl.uniform4fv(U.uS, sS); gl.uniform4fv(U.uZ, sZ); gl.uniform4fv(U.uD, sD); if (!live) { f('uM', 0); f('uLm', 9); } gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return live;
   }
   let pc = null, raf = 0, boot = 0;
-  const loop = () => {
+  const loop = ms => {
     raf = 0; if (VIEW !== 'home' || dead) return;
     const r = run.getBoundingClientRect(); if (!r.height) return;
-    if (!boot && r.top < innerHeight * 2.5 && r.bottom > -innerHeight) { boot = 1; init().then(() => { pc = null; kick(); }).catch(() => { dead = true; back(); }); }
-    if (r.bottom < -100 || r.top > innerHeight + 100) { pc = null; return; }
-    const p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1);
-    if (pc == null) pc = p; else pc += (p - pc) * .13; M.x += (M.tx - M.x) * .08; M.y += (M.ty - M.y) * .08;
-    draw(pc); if (Math.abs(p - pc) > .00015 || Math.abs(M.tx - M.x) + Math.abs(M.ty - M.y) > .004) kick();
+    if (!boot && r.top < innerHeight * 2.5 && r.bottom > -innerHeight) { boot = 1; init().then(() => { pc = null; kick(); }).catch(e => { console.warn(e); dead = true; back(); }); }
+    if (r.bottom < -100 || r.top > innerHeight + 100) { pc = null; last = 0; return; }
+    const p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1); if (pc == null) pc = p; else pc += (p - pc) * .13;
+    const on = draw(pc, window.__waxT != null ? window.__waxT : ms / 1000);
+    // appareil lent : on baisse un peu la finesse pour rester fluide
+    if (S && on && last) { slow = slow * .92 + (ms - last) * .08; if (slow > 27 && q > .5 && window.__waxT == null) { q = Math.max(.5, q * .8); slow = 16; } } last = on ? ms : 0; if (!on) q = Math.max(q, 1);
+    if (on || Math.abs(p - pc) > .00015) kick();
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
   addEventListener('scroll', kick, { passive: true }); addEventListener('resize', () => { pc = null; kick(); });
-  if (matchMedia('(hover:hover)').matches) st.addEventListener('pointermove', e => { M.tx = e.clientX / innerWidth * 2 - 1; M.ty = e.clientY / innerHeight * 2 - 1; kick(); });
   cv.addEventListener('webglcontextlost', () => { if (dead) return; dead = true; back(); });
-  navs.forEach((b, n) => b.addEventListener('click', () => scrollTo({ top: run.getBoundingClientRect().top + scrollY + (n * (REST + GO) + REST * .5) / LEN * (run.offsetHeight - st.offsetHeight), behavior: 'smooth' })));
+  navs.forEach((x, n) => x.addEventListener('click', () => scrollTo({ top: run.getBoundingClientRect().top + scrollY + (at(n) + REST * .5) / LEN * (run.offsetHeight - st.offsetHeight), behavior: 'smooth' })));
   kick();
 }
 // 1 ter. Juste après l’ouverture : la gamme, mise en scène comme un défilé sous un projecteur
@@ -4911,7 +4902,7 @@ applyLang();
 journal();
 collection();
 faq();
-bspMini(); newsPage(); homeWick(); homeLaunch(); homeDescent(); homeGallery(); store(); storeShow(); storeWords(); storeDiff(); xdr();
+bspMini(); newsPage(); homeWick(); homeLaunch(); homeWax(); homeGallery(); store(); storeShow(); storeWords(); storeDiff(); xdr();
 reveals();
 manifesto();
 header();
