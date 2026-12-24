@@ -1954,7 +1954,7 @@ body[data-view=panier] .closing{display:none}
 @media (max-width:900px){.nw-steps{border-top:0;padding-top:0}.nw-steps li{padding-left:24px}.nw-steps li::before{top:4px;bottom:-22px;width:2px;height:auto;transform:scaleY(0);transform-origin:50% 0}.nw-steps li:last-child::before{bottom:0}}
 .fin{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
 #film-fl{position:absolute;z-index:2;visibility:hidden;pointer-events:none;mix-blend-mode:screen}.fin{overflow:hidden}.fin.on{pointer-events:auto}
-.fin-l{position:absolute;left:50%;top:38%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,#FFF3E8 0,#FFF1E6 62%,rgba(255,236,220,0) 100%);transform:scale(0)}
+.fin-l{position:absolute;left:50%;top:38%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,#FFF3E8 0,rgba(255,240,226,.97) 14%,rgba(255,232,208,.86) 28%,rgba(255,218,180,.64) 42%,rgba(255,200,148,.38) 57%,rgba(255,180,116,.17) 72%,rgba(255,165,95,.05) 87%,rgba(255,160,90,0) 100%);transform:scale(0)}
 .fin-b{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#FFF6EE,#FBE9E6 60%,#F3E8F8)}.fin-g{position:relative}
 #go-on{position:fixed;z-index:44;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,bottom .4s var(--ease)}#go-on.on{opacity:1;visibility:visible}
 .ho-go.flow{position:relative;left:auto;bottom:auto;transform:none;margin:clamp(20px,3svh,34px) auto 0}#go-on{bottom:52px}
@@ -3393,7 +3393,7 @@ function birth() {
     const dw = fw * sc, dh = fh * sc, x = (W - dw) / 2, y = (PHONE.matches ? H * .5 : H * .585) - dh / 2;
     G = { x, y, dw, dh }; placeLabels();
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = '#1B120E'; cx.fillRect(0, 0, W, H); cx.imageSmoothingQuality = 'high'; cx.drawImage(im, x, y, dw, dh); if (nx) { cx.globalAlpha = m; cx.drawImage(nx, x, y, dw, dh); cx.globalAlpha = 1; } // fondu d’une image à l’autre
-    const fs = dw * .74, fx = x + FILM_W[0] * dw, fy = y + FILM_W[1] * dh; fv.style.cssText = `width:${fs}px;height:${fs}px;left:${fx - fs / 2}px;top:${fy - fs * .815}px;visibility:${fv.style.visibility || 'hidden'}`; if (fv.width !== Math.round(fs * dpr)) fv.width = fv.height = Math.round(fs * dpr);
+    const fs = dw * .74, fx = x + FILM_W[0] * dw, fy = y + FILM_W[1] * dh; fv.style.cssText = `width:${fs}px;height:${fs}px;left:${fx - fs / 2}px;top:${fy - fs * .815}px;visibility:${fv.style.visibility || 'hidden'}`; finL.style.left = fx + 'px'; finL.style.top = (fy - fs * .16) + 'px'; if (fv.width !== Math.round(fs * dpr)) fv.width = fv.height = Math.round(fs * dpr);
     finL.style.left = fx + 'px'; finL.style.top = fy - dw * .07 + 'px';
   }
   function paint(t) {
@@ -3406,7 +3406,7 @@ function birth() {
     });
     const k = R.findIndex(([a, b]) => t >= a && t < b); chap.forEach((l, i) => l.classList.toggle('on', i === k));
     bar.style.transform = `scaleX(${t.toFixed(4)})`;
-    const lf = clamp((t - .79) / .08, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.1 + lf * lf * 5.5).toFixed(3)})`; finL.style.opacity = Math.min(1, lf * 4).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); if (fl) fl.set(t > .87 ? 0 : clamp((t - .75) / .035, 0, 1)); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
+    const lf = clamp((t - .803) / .067, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.22 + lf * lf * 7).toFixed(3)})`; finL.style.opacity = (lf < .5 ? 2 * lf * lf * 2 : 1).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); if (fl) fl.set(t > .87 ? 0 : clamp((t - .75) / .035, 0, 1)); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
     st.style.setProperty('--glow', clamp(Math.min((t - .64) / .06, (.9 - t) / .06), 0, 1).toFixed(3));
   }
   const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, sec.offsetHeight - innerHeight), 0, 1); };
