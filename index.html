@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Store", "name": "Yumiya Candle", "url": "https://yumiyacandle.ch/", "email": "yumiyacandle@outlook.com", "image": "https://yumiyacandle.ch/og-image.jpg", "address": {"@type": "PostalAddress", "streetAddress": "Route de Neuchâtel 7", "postalCode": "2520", "addressLocality": "La Neuveville", "addressCountry": "CH"}, "sameAs": ["https://www.instagram.com/yumiya.candle/"]}, {"@type": "Product", "name": "Bougie gourmande Lavande", "description": "La douceur apaisante de la lavande : cire de soja, chantilly de cire et petits cœurs posés à la main.", "image": "https://yumiyacandle.ch/img/p-lav.webp", "brand": {"@type": "Brand", "name": "Yumiya Candle"}, "offers": {"@type": "Offer", "priceCurrency": "CHF", "price": "10.90", "availability": "https://schema.org/InStock", "url": "https://yumiyacandle.ch/#p/lav"}}, {"@type": "Product", "name": "Bougie gourmande Automne", "description": "L’atmosphère chaleureuse de l’automne, aux douces notes de pomme.", "image": "https://yumiyacandle.ch/img/p-aut.webp", "brand": {"@type": "Brand", "name": "Yumiya Candle"}, "offers": {"@type": "Offer", "priceCurrency": "CHF", "price": "10.90", "availability": "https://schema.org/InStock", "url": "https://yumiyacandle.ch/#p/aut"}}, {"@type": "Product", "name": "Bougie Tulipe", "description": "Un bouquet de tulipes en cire sur socle vert mousse, note vanille-fraise.", "image": "https://yumiyacandle.ch/img/tulipes.webp", "brand": {"@type": "Brand", "name": "Yumiya Candle"}, "offers": {"@type": "Offer", "priceCurrency": "CHF", "price": "6.30", "availability": "https://schema.org/InStock", "url": "https://yumiyacandle.ch/#p/tulip"}}, {"@type": "Product", "name": "Bougie Pain d’épices", "description": "Un petit bonhomme en pain d’épices en cire de soja, en chocolat, crème ou beige.", "image": "https://yumiyacandle.ch/img/soon-ginger.webp", "brand": {"@type": "Brand", "name": "Yumiya Candle"}, "offers": {"@type": "Offer", "priceCurrency": "CHF", "price": "7.00", "availability": "https://schema.org/InStock", "url": "https://yumiyacandle.ch/#p/ginger"}}, {"@type": "Product", "name": "Bougie Ourson", "description": "Un ourson en cire de soja couvert de petites roses, en rose, lilas ou bleu.", "image": "https://yumiyacandle.ch/img/soon-bear.webp", "brand": {"@type": "Brand", "name": "Yumiya Candle"}, "offers": {"@type": "Offer", "priceCurrency": "CHF", "price": "10.50", "availability": "https://schema.org/InStock", "url": "https://yumiyacandle.ch/#p/bear"}}]}</script>
 <link rel="icon" type="image/webp" href="img/logo.webp"/>
 <link rel="apple-touch-icon" href="img/logo.webp"/>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
@@ -1948,12 +1948,12 @@ body[data-view=panier] .closing{display:none}
 .nw-steps.go li::before{transform:none;transition:transform .8s var(--ease) .2s}.nw-steps.go li:nth-child(2)::before{transition-delay:.9s}.nw-steps.go li:nth-child(3)::before{transition-delay:1.6s}
 @media (max-width:900px){.nw-steps{border-top:0;padding-top:0}.nw-steps li{padding-left:24px}.nw-steps li::before{top:4px;bottom:-22px;width:2px;height:auto;transform:scaleY(0);transform-origin:50% 0}.nw-steps li:last-child::before{bottom:0}}
 .fin{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
-.fin{overflow:hidden}.fin.on{pointer-events:auto}
+#film-fl{position:absolute;z-index:2;visibility:hidden;pointer-events:none;mix-blend-mode:screen}.fin{overflow:hidden}.fin.on{pointer-events:auto}
 .fin-l{position:absolute;left:50%;top:38%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,#FFF3E8 0,#FFF1E6 62%,rgba(255,236,220,0) 100%);transform:scale(0)}
 .fin-b{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#FFF6EE,#FBE9E6 60%,#F3E8F8)}.fin-g{position:relative}
 #go-on{position:fixed;z-index:44;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,bottom .4s var(--ease)}#go-on.on{opacity:1;visibility:visible}
 .ho-go.flow{position:relative;left:auto;bottom:auto;transform:none;margin:clamp(20px,3svh,34px) auto 0}#go-on{bottom:52px}
-@media (max-width:900px){body[data-view=atelier] #go-on{bottom:150px}.birth-head{top:calc(var(--hd-h) + 66px)}.birth-head .eyebrow{display:none}}
+@media (max-width:900px){body[data-view=atelier] #go-on{bottom:9px;height:36px;font-size:.84rem}.birth-head{top:calc(var(--hd-h) + 66px)}.birth-head .eyebrow{display:none}}
 .fin-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(14px,3svh,30px) clamp(12px,2.4vw,34px);padding:calc(var(--hd-h) + 130px) 16px 150px;max-width:1180px}
 .fin-g button{display:flex;flex-direction:column;align-items:center;color:var(--ink);width:clamp(92px,27vw,170px);opacity:0;transform:translateY(30px) scale(.94);transition:opacity .5s var(--ease),transform .7s cubic-bezier(.3,1.35,.5,1);transition-delay:calc(var(--i)*.07s)}
 .fin.on button{opacity:1;transform:none}
@@ -2161,7 +2161,7 @@ body[data-view=panier] .closing{display:none}
 <section class="birth" id="atelier" data-view="atelier" aria-labelledby="birth-t">
   <div class="birth-stick" id="birth-stick">
     <div class="birth-head"><div class="eyebrow" data-t="story.eye">L’atelier</div><h2 class="h3" id="birth-t" data-t="story.t">La naissance <em>d’une bougie</em></h2></div>
-    <canvas class="film-cv" id="film-cv" aria-hidden="true"></canvas>
+    <canvas class="film-cv" id="film-cv" aria-hidden="true"></canvas><canvas id="film-fl" aria-hidden="true"></canvas>
     <div class="motes" aria-hidden="true"><i style="--x:12%;--y:70%;--d:0.0s;--t:14.0s;--s:1.0"></i><i style="--x:22%;--y:30%;--d:3.0s;--t:18.0s;--s:0.7"></i><i style="--x:31%;--y:82%;--d:6.0s;--t:16.0s;--s:1.3"></i><i style="--x:44%;--y:20%;--d:2.0s;--t:20.0s;--s:0.8"></i><i style="--x:57%;--y:76%;--d:8.0s;--t:15.0s;--s:1.0"></i><i style="--x:66%;--y:36%;--d:4.0s;--t:19.0s;--s:0.6"></i><i style="--x:74%;--y:64%;--d:1.0s;--t:17.0s;--s:1.2"></i><i style="--x:83%;--y:24%;--d:7.0s;--t:21.0s;--s:0.9"></i><i style="--x:90%;--y:58%;--d:5.0s;--t:16.0s;--s:0.7"></i><i style="--x:8%;--y:44%;--d:9.0s;--t:18.0s;--s:1.0"></i><i style="--x:50%;--y:52%;--d:11.0s;--t:22.0s;--s:0.6"></i><i style="--x:38%;--y:58%;--d:13.0s;--t:17.0s;--s:0.9"></i></div>
     <div class="lineup" id="lineup"></div>
     <div class="fin" id="fin" style="visibility:hidden"></div>
@@ -2320,24 +2320,66 @@ body[data-view=panier] .closing{display:none}
 
 <script>
 
+/* Une vraie flamme : base bleutée, zone sombre autour de la mèche, cœur clair, bords orangés. x de -1 à 1, y de 0 (mèche) à 1 (pointe) */
+function flammePix(x, y) {
+  const st = (a, b, v) => { v = Math.max(0, Math.min(1, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, mx = (a, b, k) => a + (b - a) * k;
+  const w = 1.02 * Math.pow(y, .5) * Math.pow(1 - y, .92), e = 1 - Math.abs(x) / Math.max(.001, w), b = st(0, .34, e), k1 = st(.08, .5, e), k2 = st(.3, .85, e) * st(.12, .36, y), dz = st(.24, .06, y) * st(.1, .7, e), bl = st(.2, .02, y);
+  let r = 1, g = mx(.46, .78, k1), u = mx(.08, .34, k1); g = mx(g, .96, k2); u = mx(u, .78, k2); r = mx(r, .30, bl); g = mx(g, .42, bl); u = mx(u, 1, bl);
+  return [r * 255, g * 255, u * 255, 255 * b * (1 - .45 * dz) * (1 - .55 * bl)];
+}
+function flammeVive(cv) {
+  const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return null;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }, pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 v;uniform float t,k;
+    float h(float n){return fract(sin(n*12.9898)*43758.5453);} float ns(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(h(i),h(i+1.),f)*2.-1.;}
+    void main(){ vec2 q=vec2(v.x*4.4,(v.y+.62)/.55); float tall=.80*(1.+.07*ns(t*2.3)+.04*ns(t*6.1))*(.25+.75*k); float y=q.y/tall;
+      float lean=ns(t*.7)*.10+ns(t*1.9+7.)*.05; float x=q.x+(lean*y*y+ns(y*2.4-t*2.6)*.055*y*y)*2.; x/=(.92+.05*ns(t*3.1+3.))*(.4+.6*k);
+      vec4 c=vec4(0.); if(y>0.&&y<1.){ float w=1.02*pow(y,.5)*pow(1.-y,.92),e=1.-abs(x)/max(.001,w),b=smoothstep(0.,.34,e),k1=smoothstep(.08,.5,e),k2=smoothstep(.3,.85,e)*smoothstep(.12,.36,y),dz=smoothstep(.24,.06,y)*smoothstep(.1,.7,e),bl=smoothstep(.2,.02,y);
+        vec3 r=mix(vec3(1.,.46,.08),vec3(1.,.78,.34),k1); r=mix(r,vec3(1.,.96,.78),k2); r=mix(r,vec3(.30,.42,1.),bl); float a=b*(1.-.45*dz)*(1.-.55*bl); c=vec4(r*a,a); }
+      float d=length(vec2(v.x,(v.y+.42)*.86)); float g=exp(-d*d*6.)*.26+exp(-d*d*20.)*.13; g*=(1.+.10*ns(t*4.))*smoothstep(1.,.55,length(v)); vec3 gc=vec3(1.,.40,.10)*g; gl_FragColor=vec4(c.rgb+gc*(1.-c.a),c.a)*k; }`));
+  gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const ut = gl.getUniformLocation(pr, 't'), uk = gl.getUniformLocation(pr, 'k'); let k = 0, raf = 0, t0 = performance.now();
+  const f = () => { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(ut, (performance.now() - t0) / 1000 + 5); gl.uniform1f(uk, k); gl.drawArrays(gl.TRIANGLES, 0, 3); raf = k > .001 && !RM.matches ? requestAnimationFrame(f) : 0; };
+  return { set(v) { if (v === k) return; k = v; cv.style.visibility = v > .001 ? 'visible' : 'hidden'; if (!raf) f(); } };
+}
+
 window.Candle3D = (function () {
-  let THREE, OrbitControls, RoomEnvironment, ready = null;
-  // Three.js : jsdelivr (carte d’import) puis esm.sh en secours si le premier CDN ne répond pas
+  let THREE, OrbitControls, FORMES = null, ready = null;
+  // Three.js : hébergé avec le site (carte d’import) puis esm.sh en secours si le premier CDN ne répond pas
   const SRC = [
     { core:'three', add:p => 'three/addons/' + p },
     { core:'https://esm.sh/three@0.160.0', add:p => 'https://esm.sh/three@0.160.0/examples/jsm/' + p }
   ];
   let ADD = SRC[0].add;
   const within = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('délai dépassé')), ms))]);
-  function from(s) { return Promise.all([import(s.core), import(s.add('controls/OrbitControls.js')), import(s.add('environments/RoomEnvironment.js'))]).then(([t, o, r]) => { THREE = t; OrbitControls = o.OrbitControls; RoomEnvironment = r.RoomEnvironment; ADD = s.add; }); }
+  function from(s) { return Promise.all([import(s.core), import(s.add('controls/OrbitControls.js')), import('./lib/formes.js').then(m => m.default).catch(() => null)]).then(([t, o, f]) => { THREE = t; OrbitControls = o.OrbitControls; FORMES = f; ADD = s.add; neutral(); }); }
+  // rendu des couleurs fidèle (« PBR Neutral ») : les teintes choisies restent celles de la palette, les blancs gardent leur relief
+  function neutral() {
+    const c = THREE.ShaderChunk, a = 'vec3 CustomToneMapping( vec3 color ) { return color; }';
+    c.tonemapping_pars_fragment = c.tonemapping_pars_fragment.replace(a, `vec3 CustomToneMapping( vec3 color ) { color *= toneMappingExposure; float x = min(color.r, min(color.g, color.b)); float o = x < .08 ? x - 6.25 * x * x : .04; color -= o; float p = max(color.r, max(color.g, color.b)); if (p < .76) return color; float d = .24, np = 1. - d * d / (p + d - .76); color *= np / p; float g = 1. - 1. / (.15 * (p - np) + 1.); return mix(color, vec3(np), g); }`);
+  }
+  // formes modelées (chantilly, cœur, tablette, papillon)
+  const FG = {};
+  function forme(k) {
+    if (!FORMES || !FORMES[k]) return null;
+    if (!FG[k]) {
+      const f = FORMES[k], b = Uint8Array.from(atob(f.d), c => c.charCodeAt(0)), P = new Int16Array(b.buffer, 0, f.n * 3), nb = new Int8Array(b.buffer.slice(f.n * 6, f.n * 10)), I = new Uint16Array(b.buffer.slice(f.n * 10, f.n * 10 + f.t * 6));
+      const pos = new Float32Array(f.n * 3), nor = new Float32Array(f.n * 3), col = new Float32Array(f.n * 3), uv = new Float32Array(f.n * 2);
+      for (let i = 0; i < f.n; i++) { for (let d = 0; d < 3; d++) { pos[i * 3 + d] = P[i * 3 + d] / 32767 * f.s; nor[i * 3 + d] = nb[i * 4 + d] / 127; } const a = nb[i * 4 + 3] / 127; col[i * 3] = .66 + .34 * a; col[i * 3 + 1] = .60 + .40 * a; col[i * 3 + 2] = .52 + .48 * a; uv[i * 2] = pos[i * 3] * .8 + pos[i * 3 + 1] * .3; uv[i * 2 + 1] = pos[i * 3 + 2] * .8 + pos[i * 3 + 1] * .7; }
+      FG[k] = { pos, nor, col, uv, I };
+    }
+    const f = FG[k], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(f.pos.slice(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(f.nor.slice(), 3)); g.setAttribute('color', new THREE.BufferAttribute(f.col, 3)); g.setAttribute('uv', new THREE.BufferAttribute(f.uv, 2)); g.setIndex(new THREE.BufferAttribute(f.I, 1)); return g;
+  }
   function load() {
-    if (!ready) ready = within(from(SRC[0]), 9000).catch(() => from(SRC[1])).catch(err => { ready = null; throw err; });
+    if (!ready) ready = within(from(SRC[0]), 12000).catch(() => from(SRC[1])).catch(err => { ready = null; throw err; });
     return ready;
   }
   const PRESETS = {
     marsh: { type:'gourmande', shape:'evase', layers:['#F4EFE7','#D6303D'], ratio:[.5,.5], fill:.56, topping:'spirale', pipeH:1.8, pipeR:.86, pipeTurns:4.6, pipeW:.27, decos:['coeurs'], decoQty:'peu', decoColors:{ coeurs:'#D8283A' }, decoLean:.22, decoSize:1.1, decoRad:1.38, decoA0:1.57 },
     lav:   { type:'gourmande', layers:['#F2ECE3','#B596DC'], ratio:[.6,.4], fill:.64, topping:'fouettee', tiers:2, decos:['coeurs'], decoQty:'normal', decoColors:{ coeurs:'#9F7FD6' }, decoLean:.85, decoRad:1.3, decoSink:.07, decoA0:.9 },
-    aut:   { type:'gourmande', layers:['#F2ECE3','#EA7F1E'], ratio:[.42,.58], fill:.62, topping:'boules', decos:['tablette','papillons','coeurs'], decoQty:'peu', decoColors:{ tablette:'#EE8526', papillons:'#EE8526', coeurs:'#EE8526' }, decoLean:.95, decoSize:1.3, decoA0:1.2 },
+    aut:   { type:'gourmande', layers:['#F2ECE3','#EA7F1E'], ratio:[.42,.58], fill:.62, topping:'boules', decos:['tablette','papillons','coeurs'], decoQty:'peu', decoColors:{ tablette:'#EE8526', papillons:'#EE8526', coeurs:'#EE8526' }, decoLean:.6, decoSize:1.02, decoRad:1.0, decoA0:1.45 },
     tulip: { type:'tulipe', colors:['#E77D90'] },
   };
   const TULIP_COLORS = { 'Rose':['#E7768B','#EE93A3'], 'Orange clair':['#F29A6B','#F6B48A'], 'Rouge & Bleu clair':['#C8323A','#86BFE0'], 'Violet':['#8C5CC0','#A982D6'] };
@@ -2361,34 +2403,53 @@ window.Candle3D = (function () {
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWPos; uniform float uGlow; uniform vec3 uWick;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, .48, .16) * uGlow * exp(-distance(vWPos, uWick) * .85);');
     }; m.customProgramCacheKey = () => 'yumiya-glow'; return m; };
+    // le fond de la page reste visible à travers le verre : là où il n’y a pas de cire, seuls les reflets et les bords sont dessinés
+    const verre = (m, tr) => { m.onBeforeCompile = sh => {
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; attribute float haut;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGy = position.y; vHt = haut;');
+      let f = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vGy; varying float vHt; float vTa = 0.;');
+      if (tr) f = f.replace('#include <transmission_fragment>', THREE.ShaderChunk.transmission_fragment.replace('material.thickness = thickness;', 'material.thickness = thickness * (1. + 9. * smoothstep(.30, .16, vGy));') + '\n#ifdef USE_TRANSMISSION\nvTa = clamp((transmitted.a - .5) * 2., 0., 1.);\n#endif');
+      sh.fragmentShader = f.replace('#include <opaque_fragment>', `float fr = pow(1. - abs(dot(normal, normalize(vViewPosition))), 2.2); float bas = smoothstep(.31, .2, vGy); vec3 sp = max(totalSpecular - .012, 0.) * 2.6; float lv = smoothstep(vHt - .05, vHt - .01, vGy); float on = .5 + .5 * sin(vNormal.x * 11. + vGy * 34.); float ed = fr * .72 + .015 + bas * (.10 + .26 * on) + lv * .16; float ab = clamp(max(sp.r, max(sp.g, sp.b)) * .9 + ed, 0., 1.);
+        vec3 cb = (sp + mix(vec3(.40, .37, .35), vec3(.88, .86, .84), bas * (1. - on)) * ed + vec3(.45) * lv * .16) / max(ab, .001); gl_FragColor = vec4(mix(cb, totalDiffuse + sp, vTa), mix(ab, 1., vTa) ${tr ? '' : '* .7'});`);
+    }; m.customProgramCacheKey = () => 'yumiya-verre' + tr; return m; };
     return {
-      glass: tint => { const m = new THREE.MeshPhysicalMaterial({ color:tint || '#ffffff', metalness:0, roughness:.02, transparent:true, opacity:tint && tint !== '#ffffff' ? .2 : .08, envMapIntensity:2.6, clearcoat:1, clearcoatRoughness:.02, specularIntensity:1, depthWrite:false, side:THREE.FrontSide }); m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <dithering_fragment>', '#include <dithering_fragment>\n float yFr = 1.0 - abs(dot(normalize(normal), normalize(vViewPosition))); gl_FragColor.a = clamp(gl_FragColor.a + pow(yFr, 2.6) * .55, 0.0, .82);'); }; return m; },
+      // vrai verre : il dévie ce qu’on voit au travers et reflète le studio
+      glass: tint => verre(new THREE.MeshPhysicalMaterial({ color:tint || '#ffffff', metalness:0, roughness:0, transmission:1, transparent:true, ior:1.45, thickness:.07, attenuationColor:new THREE.Color(tint || '#eef6f2'), attenuationDistance:6, envMapIntensity:1.1, depthWrite:false, side:THREE.FrontSide }), true),
+      glassBack: verre(new THREE.MeshPhysicalMaterial({ color:'#ffffff', metalness:0, roughness:0, transparent:true, envMapIntensity:.9, depthWrite:false, side:THREE.BackSide }), false),
       glassLite: new THREE.MeshPhysicalMaterial({ color:0xffffff, metalness:0, roughness:.04, transparent:true, opacity:.07, envMapIntensity:1.8, clearcoat:1, clearcoatRoughness:.04, depthWrite:false, side:THREE.DoubleSide }),
-      rim: new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:.05, transparent:true, opacity:.55, envMapIntensity:1.6, clearcoat:1, depthWrite:false }),
-      // cire de soja : satinée, reflets doux, voile clair en bord (sheen) comme une matière légèrement translucide
-      wax: c => glow(new THREE.MeshPhysicalMaterial({ color:c, roughness:.48, bumpMap:nt, bumpScale:.08, sheen:.7, sheenRoughness:.5, sheenColor:new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .6), clearcoat:.08, clearcoatRoughness:.5, envMapIntensity:.7 })),
+      wax: c => glow(new THREE.MeshPhysicalMaterial({ color:c, roughness:.42, bumpMap:nt, bumpScale:.12, sheen:.35, sheenRoughness:.5, sheenColor:new THREE.Color(c).lerp(new THREE.Color('#ffffff'), .5), clearcoat:.18, clearcoatRoughness:.35, envMapIntensity:.8 })),
       // chantilly de cire : mate, très douce, bords lumineux
-      cream: c => glow(new THREE.MeshPhysicalMaterial({ color:c || '#FBF6EE', roughness:.62, bumpMap:nt, bumpScale:.35, sheen:1, sheenRoughness:.45, sheenColor:new THREE.Color('#ffffff'), envMapIntensity:.75 })),
+      cream: c => glow(new THREE.MeshPhysicalMaterial({ color:c || '#FDF9F1', vertexColors:!!FORMES, roughness:.5, bumpMap:nt, bumpScale:.5, sheen:.5, sheenRoughness:.5, sheenColor:new THREE.Color('#fff8ec'), clearcoat:.12, clearcoatRoughness:.45, envMapIntensity:.8 })),
       // fond épais du verre : plus dense que les parois
       glassBase: new THREE.MeshPhysicalMaterial({ color:'#eef3f1', roughness:.06, transparent:true, opacity:.3, envMapIntensity:2.4, clearcoat:1, clearcoatRoughness:.03, depthWrite:false }),
       wood: new THREE.MeshStandardMaterial({ color:'#D9BE97', roughness:.85, bumpMap:nt, bumpScale:2 }),
-      cotton: new THREE.MeshStandardMaterial({ color:'#F4EEE4', roughness:.95 }),
+      cotton: new THREE.MeshStandardMaterial({ color:'#E6CFAE', roughness:.8, bumpMap:nt, bumpScale:1.5 }),
       glossy: c => new THREE.MeshPhysicalMaterial({ color:c, roughness:.32, clearcoat:.6, clearcoatRoughness:.3, envMapIntensity:.75 }),
       // cire des décorations : mate-satinée, couleur légèrement voilée comme la vraie cire
-      decoWax: c => { const col = new THREE.Color(c), hsl = {}; col.getHSL(hsl); col.setHSL(hsl.h, hsl.s * .82, Math.min(.9, hsl.l * .96 + .03)); return glow(new THREE.MeshPhysicalMaterial({ color:col, roughness:.52, bumpMap:nt, bumpScale:.25, sheen:.6, sheenRoughness:.55, sheenColor:col.clone().lerp(new THREE.Color('#ffffff'), .55), clearcoat:.12, clearcoatRoughness:.6, envMapIntensity:.6 })); },
+      decoWax: c => { const col = new THREE.Color(c), hsl = {}; col.getHSL(hsl); col.setHSL(hsl.h, hsl.s * .95, Math.min(.9, hsl.l * .94)); return glow(new THREE.MeshPhysicalMaterial({ color:col, roughness:.44, bumpMap:nt, bumpScale:.2, sheen:.35, sheenRoughness:.5, sheenColor:col.clone().lerp(new THREE.Color('#ffffff'), .45), clearcoat:.22, clearcoatRoughness:.4, envMapIntensity:.75, side:THREE.DoubleSide })); },
       pearl: c => new THREE.MeshPhysicalMaterial({ color:c, roughness:.18, metalness:.1, clearcoat:1, iridescence:.6, iridescenceIOR:1.3, envMapIntensity:1.1 })
     };
   }
   /* ── géométries ── */
-  function glassGeo(R, H, shape) {
-    const w = .055, base = .17, r0 = shape === 'evase' ? R * .8 : R * .96, r1 = shape === 'evase' ? R * 1.1 : R * 1.04;
-    const p = [new THREE.Vector2(0, 0), new THREE.Vector2(r0, 0), new THREE.Vector2(r0 + .04, .04), new THREE.Vector2(r1, H - .02), new THREE.Vector2(r1 - w * .15, H - .003), new THREE.Vector2(r1 - w * .5, H + .006), new THREE.Vector2(r1 - w * .85, H - .003), new THREE.Vector2(r1 - w, H - .02),
-      new THREE.Vector2(r0 + .04 - w * .9, base + .02), new THREE.Vector2(r0 + .02 - w - .02, base), new THREE.Vector2(0, base)];
-    return new THREE.LatheGeometry(p, 96);
+  const GB = .27, GW = .05; // fond et paroi
+  const gR = (R, shape) => shape === 'evase' ? [R * .8, R * 1.1] : [R * .885, R * 1.0];
+  function rondi(p, r, n) {
+    const o = []; p.forEach((B, i) => { if (!i || i === p.length - 1) { o.push(B); return; } const a = p[i - 1].clone().sub(B), c = p[i + 1].clone().sub(B), d = Math.min(r, a.length() * .45, c.length() * .45), P = B.clone().add(a.setLength(d)), Q = B.clone().add(c.setLength(d)); for (let k = 0; k <= n; k++) { const u = k / n; o.push(new THREE.Vector2(P.x * (1 - u) ** 2 + 2 * B.x * u * (1 - u) + Q.x * u * u, P.y * (1 - u) ** 2 + 2 * B.y * u * (1 - u) + Q.y * u * u)); } });
+    return o;
   }
-  function innerR(R, H, shape, y) {
-    const r0 = shape === 'evase' ? R * .8 : R * .96, r1 = shape === 'evase' ? R * 1.1 : R * 1.04;
-    return r0 + (r1 - r0) * Math.max(0, Math.min(1, y / H)) - .075;
+  function glassGeo(R, H, shape) {
+    const [r0, r1] = gR(R, shape), ro = y => r0 + (r1 - r0) * y / H, V = (x, y) => new THREE.Vector2(x, y);
+    const g = new THREE.LatheGeometry(rondi([V(0, .02), V(r0 * .55, .035), V(r0 - .08, 0), V(r0, .03), V(ro(H), H), V(ro(H) - GW, H), V(ro(GB) - GW, GB + .02), V(ro(GB) - GW - .16, GB - .05), V(0, GB - .07)], .045, 5), 128);
+    g.setAttribute('haut', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(H), 1)); return g;
+  }
+  function innerR(R, H, shape, y) { const [r0, r1] = gR(R, shape); return r0 + (r1 - r0) * Math.max(0, Math.min(1, y / H)) - GW - .006; }
+  // la cire : un seul volume, les couches se rejoignent par une frontière irrégulière comme sur les vraies bougies
+  function waxGeo(R, H, shape, base, fill, cols, ratio) {
+    const prof = [new THREE.Vector2(0, base - .04), new THREE.Vector2(innerR(R, H, shape, base) - .14, base - .03)], N = 150; for (let i = 0; i <= N; i++) { const y = base + .02 + (fill - base - .02) * i / N; prof.push(new THREE.Vector2(innerR(R, H, shape, y), y)); }
+    const rt = prof[prof.length - 1].x; for (let i = 1; i <= 8; i++) prof.push(new THREE.Vector2(rt * (1 - i / 8), fill - .016 * Math.min(1, i / 1.5)));
+    const g = new THREE.LatheGeometry(prof, 150), p = g.attributes.position, C = cols.map(c => new THREE.Color(c)), col = new Float32Array(p.count * 3), c = new THREE.Color(), B = []; let y = base; ratio.forEach(r => { y += (fill - base) * r; B.push(y); });
+    const w = (a, y, k) => .024 * Math.sin(2 * a + k * 2.1) + .017 * Math.sin(5 * a + k + y * 3) + .011 * Math.sin(11 * a + 1.7 * k + y * 9) + .008 * Math.sin(23 * a + 3 * k + y * 21) + .005 * Math.sin(47 * a + k);
+    for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)), Y = p.getY(i); c.copy(C[0]); for (let k = 0; k < C.length - 1; k++) { const t = Math.max(0, Math.min(1, (Y - B[k] - w(a, Y, k)) / .035 + .5)); c.lerp(C[k + 1], t * t * (3 - 2 * t)); } col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); return g;
   }
   // chantilly pochée à la douille étoilée : un tube cannelé qui suit une spirale conique
   function pipeGeo(R, H, turns, rad, phase) {
@@ -2445,14 +2506,14 @@ window.Candle3D = (function () {
   function labelTex(spec, logoImg) {
     const text = spec.label || '', paper = spec.labelPaper || 'blanc', style = spec.labelStyle || 'logo', font = spec.labelFont || 'serif';
     const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
-    const bg = { blanc:'#FBFAF7', kraft:'#C9A578', noir:'#211B19', rose:'#F4D3D6' }[paper] || '#FBFAF7', ink = paper === 'noir' ? '#F3E6DA' : paper === 'kraft' ? '#3B2516' : '#2b2b2b';
+    const bg = { blanc:'#F0DED2', kraft:'#C9A578', noir:'#211B19', rose:'#F4D3D6' }[paper] || '#F0DED2', ink = paper === 'noir' ? '#F3E6DA' : paper === 'kraft' ? '#3B2516' : '#2b2b2b';
     x.fillStyle = bg; x.beginPath(); x.arc(256, 256, 250, 0, Math.PI * 2); x.fill();
     if (paper === 'kraft') { for (let i = 0; i < 900; i++) { x.fillStyle = `rgba(80,50,20,${Math.random() * .08})`; x.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); } }
-    x.strokeStyle = ink; x.lineWidth = 6; x.beginPath(); x.arc(256, 256, 236, 0, Math.PI * 2); x.stroke();
+    if (style !== 'logo') { x.strokeStyle = ink; x.lineWidth = 6; x.beginPath(); x.arc(256, 256, 236, 0, Math.PI * 2); x.stroke(); }
     if (style === 'logo' && logoImg && logoImg.complete && logoImg.naturalWidth) {
-      x.save(); x.beginPath(); x.arc(256, 256, 234, 0, Math.PI * 2); x.clip(); const s = text ? 360 : 470;
+      x.save(); x.beginPath(); x.arc(256, 256, 234, 0, Math.PI * 2); x.clip(); const s = text ? 360 : 736;
       if (paper === 'noir') { x.filter = 'invert(1)'; x.globalCompositeOperation = 'screen'; } else x.globalCompositeOperation = 'multiply';
-      for (let k = 0; k < 4; k++) x.drawImage(logoImg, 256 - s / 2, text ? 40 : 256 - s / 2, s, s);
+      for (let k = 0; k < 2; k++) x.drawImage(logoImg, 256 - s / 2, text ? 40 : 256 - s / 2, s, s);
       x.restore();
     }
     const fam = font === 'script' ? '"Great Vibes", "Brush Script MT", cursive' : font === 'caps' ? 'Jost, Helvetica, sans-serif' : '"Cormorant Garamond", Georgia, serif';
@@ -2477,13 +2538,9 @@ window.Candle3D = (function () {
     x.fillStyle = g; x.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
   }
   function flameTex(core) {
-    const c = document.createElement('canvas'); c.width = 128; c.height = 256; const x = c.getContext('2d');
-    const g = x.createRadialGradient(64, 182, 2, 64, 160, core ? 70 : 115);
-    if (core) { g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.35, 'rgba(255,246,214,.95)'); g.addColorStop(1, 'rgba(255,200,120,0)'); }
-    else { g.addColorStop(0, 'rgba(255,250,225,1)'); g.addColorStop(.22, 'rgba(255,214,120,.95)'); g.addColorStop(.55, 'rgba(255,140,40,.55)'); g.addColorStop(1, 'rgba(255,90,0,0)'); }
-    x.fillStyle = g; x.beginPath(); x.moveTo(64, core ? 60 : 8); x.bezierCurveTo(112, 120, 112, 205, 64, 248); x.bezierCurveTo(16, 205, 16, 120, 64, core ? 60 : 8); x.fill();
-    if (!core) { const b = x.createRadialGradient(64, 236, 0, 64, 236, 22); b.addColorStop(0, 'rgba(90,120,255,.75)'); b.addColorStop(1, 'rgba(90,120,255,0)'); x.fillStyle = b; x.fillRect(30, 200, 68, 56); }
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    const c = document.createElement('canvas'), w = 128, h = 256; c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h);
+    if (!core) for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) d.data.set(flammePix((i + .5) / w * 2 - 1, 1 - (j + .5) / h), (j * w + i) * 4);
+    x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   function contactTex() {
     const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
@@ -2511,35 +2568,20 @@ window.Candle3D = (function () {
   /* ── construction d’une bougie gourmande ── */
   function buildGourmande(M, spec, env) {
     const grp = new THREE.Group(), R = 1, shape = spec.shape || 'droit', H = spec.size === 'grande' ? 3.05 : 2.55, parts = { layers:[], decos:[], crown:null, wick:null, cbase:0 };
-    const fill = H * (spec.fill || .76), base = .17, hq = env.lite;
-    const gGeo = glassGeo(R, H, shape), gMat = hq ? M.glassLite : M.glass(spec.glassTint);
-    const glass = new THREE.Mesh(gGeo, gMat); glass.renderOrder = 2; grp.add(glass);
-    const rr1 = shape === 'evase' ? R * 1.1 : R * 1.04, rr0 = shape === 'evase' ? R * .8 : R * .96;
-    if (!hq) {
-      // paroi du fond vue à travers le verre : donne l’épaisseur et un second reflet
-      const bm = gMat.clone(); bm.side = THREE.BackSide; bm.opacity = gMat.opacity * .7; bm.onBeforeCompile = gMat.onBeforeCompile;
-      const back = new THREE.Mesh(gGeo, bm); back.renderOrder = 1; grp.add(back);
-      // fond de verre épais, comme sur la photo
-      const foot = new THREE.Mesh(new THREE.CylinderGeometry(rr0 + .015, rr0 + .03, base - .02, 96), M.glassBase); foot.position.y = (base - .02) / 2 + .008; foot.renderOrder = 3; grp.add(foot);
-      // liseré du col qui accroche la lumière
-      const lip = new THREE.Mesh(new THREE.TorusGeometry(rr1 - .027, .022, 12, 128), M.rim); lip.rotation.x = Math.PI / 2; lip.position.y = H - .006; lip.renderOrder = 3; grp.add(lip);
-    }
+    const fill = H * (spec.fill || .76), base = GB, hq = env.lite;
+    const glass = new THREE.Mesh(glassGeo(R, H, shape), hq ? M.glassLite : M.glass(spec.glassTint)); glass.renderOrder = 2; grp.add(glass); if (!hq) { const gb = new THREE.Mesh(glass.geometry, M.glassBack); gb.renderOrder = 3; grp.add(gb); }
 
     const layers = spec.layers && spec.layers.length ? spec.layers : ['#F4EFE7'];
     const ratio = spec.ratio && spec.ratio.length === layers.length ? spec.ratio : layers.map(() => 1 / layers.length);
-    let y = base;
-    layers.forEach((c, i) => {
-      const h = (fill - base) * ratio[i], ra = innerR(R, H, shape, y), rb = innerR(R, H, shape, y + h);
-      const g = new THREE.CylinderGeometry(rb, ra, h, 96, 1);
-      // jonction légèrement ondulée, comme une coulée à la main
-      if (i < layers.length - 1) { const p = g.attributes.position, v = new THREE.Vector3(); for (let k = 0; k < p.count; k++) { v.fromBufferAttribute(p, k); if (v.y > h / 2 - 1e-4) { const a = Math.atan2(v.z, v.x); p.setY(k, v.y + .025 * Math.sin(3 * a + i * 2) + .012 * Math.sin(7 * a)); } } g.computeVertexNormals(); }
-      const m = new THREE.Mesh(g, M.wax(c)); m.position.y = y + h / 2; m.castShadow = true; m.receiveShadow = true; grp.add(m); parts.layers.push({ m, h, y0: y }); y += h;
-    });
-    const top = y, rTop = innerR(R, H, shape, top), cm = M.cream(spec.creamColor);
+    const wm = M.wax('#ffffff'); wm.vertexColors = true; const wx = new THREE.Mesh(waxGeo(R, H, shape, base, fill, layers, ratio), wm); wx.receiveShadow = true; grp.add(wx); parts.layers.push({ m:wx, h:fill, y0:-fill / 2 });
+    const top = fill, rTop = innerR(R, H, shape, top), cm = M.cream(spec.creamColor);
     let topping = spec.topping || 'rosettes'; if (topping === 'pochee') topping = 'spirale';
     let crownTop = top + .05;
     if (topping !== 'none') {
       const r = rnd(7), crown = new THREE.Group();
+      const fk = { spirale:'spirale', fouettee:'fouettee', boules:'aut' }[topping], fg = fk && forme(fk);
+      if (fg) { const k = rTop / .93, m = new THREE.Mesh(fg, cm); m.scale.setScalar(k); m.position.y = top - .02; m.castShadow = m.receiveShadow = true; crown.add(m); crownTop = top + { spirale:.86, fouettee:1.02, boules:.52 }[topping] * k; }
+      else { if (cm.vertexColors) cm.vertexColors = false;
       const disk = new THREE.Mesh(new THREE.CylinderGeometry(rTop * .985, rTop, .1, 96), cm); disk.position.y = top + .04; crown.add(disk);
       const sc = rTop / .925;
       if (topping === 'rosettes' || topping === 'chantilly') {
@@ -2564,7 +2606,7 @@ window.Candle3D = (function () {
       } else if (topping === 'nuage') {
         for (let i = 0; i < 26; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * .62 * sc, rad = .17 + r() * .1; const m = new THREE.Mesh(cloudGeo(rad, i + 3), cm); m.position.set(Math.cos(a) * d, top + .1 + r() * .14 + (1 - d) * .12, Math.sin(a) * d); m.castShadow = true; crown.add(m); }
         crownTop = top + .45;
-      }
+      } }
       grp.add(crown); parts.crown = crown; parts.cbase = top;
     }
     // décor posé sur la chantilly (hauteur trouvée par lancer de rayon)
@@ -2577,7 +2619,9 @@ window.Candle3D = (function () {
     const place = (o, a, rad, lift, lean) => { if (spec.decoLean != null) { lift *= .5 + .5 * Math.cos(spec.decoLean); lean = spec.decoLean; } o.scale.multiplyScalar(spec.decoSize || 1.18); const x = Math.cos(a) * rad, z = Math.sin(a) * rad; o.position.set(x, surfY(x, z) + lift - (spec.decoSink || 0), z); o.rotation.set(-(lean || .4), -a + Math.PI / 2, 0, 'YXZ'); o.castShadow = true; grp.add(o); parts.decos.push(o); };
     const make = (t, a, rad) => {
       const c = colOf(t), gl = M.decoWax(c);
-      if (t === 'coeurs') place(new THREE.Mesh(heartGeo(.5), gl), a, rad, .07, .45);
+      const fd = { coeurs:'coeur', tablette:'tablette', papillons:'papillon' }[t], gd = fd && forme(fd);
+      if (gd) { gd.rotateX(Math.PI / 2); const o = new THREE.Mesh(gd, gl), sc = { coeurs:.74, tablette:.80, papillons:.82 }[t]; o.scale.setScalar(sc); place(o, a, rad, { coeurs:.15, tablette:.15, papillons:.17 }[t], .5); }
+      else if (t === 'coeurs') place(new THREE.Mesh(heartGeo(.5), gl), a, rad, .07, .45);
       else if (t === 'tablette') { const b = new THREE.Mesh(barGeo(.52, .4, .09), gl); for (let gx = -1; gx <= 1; gx += 2) for (let gy = -1; gy <= 1; gy++) { const q = new THREE.Mesh(new THREE.BoxGeometry(.13, .08, .025), M.decoWax(new THREE.Color(c).offsetHSL(0, 0, .05))); q.position.set(gx * .09, gy * .1, .05); b.add(q); } place(b, a, rad, .13, .3); }
       else if (t === 'fleurs') place(flowerHead(M, c), a, rad, .02, .2);
       else if (t === 'etoiles') place(new THREE.Mesh(starGeo(.52), gl), a, rad, .09, .45);
@@ -2588,15 +2632,13 @@ window.Candle3D = (function () {
     // mèche
     let wick;
     // nos bougies ont toutes une mèche en coton
-    if (spec.wick !== 'bois') { wick = new THREE.Mesh(new THREE.CylinderGeometry(.018, .02, .95, 10), M.cotton); const tip = new THREE.Mesh(new THREE.SphereGeometry(.026, 10, 8), new THREE.MeshStandardMaterial({ color:'#2a1b12', roughness:.9 })); tip.position.y = .47; wick.add(tip); }
-    else wick = new THREE.Mesh(new THREE.BoxGeometry(.12, .95, .028), M.wood);
-    const wTop = Math.max(crownTop + .18, top + .9);
-    wick.position.y = wTop - .475; wick.castShadow = true; grp.add(wick); parts.wick = wick;
+    { const g = new THREE.CylinderGeometry(.052, .056, 1.5, 20, 12), q = g.attributes.position; for (let k = 0; k < q.count; k++) q.setX(k, q.getX(k) + .012 * Math.sin(q.getY(k) * 3)); g.computeVertexNormals(); wick = new THREE.Mesh(g, M.cotton); }
+    const wTop = Math.max(crownTop + .30, top + .8);
+    wick.position.y = wTop - .75; wick.castShadow = true; grp.add(wick); parts.wick = wick;
     // étiquette
     if ((spec.labelStyle || 'logo') !== 'aucune') {
-      const ly = H * .4, rl = (shape === 'evase' ? R * .8 + (R * 1.1 - R * .8) * (ly / H) : R * .96 + (R * 1.04 - R * .96) * (ly / H)) + .006;
-      const slope = shape === 'evase' ? (R * 1.1 - R * .8) / H : (R * 1.04 - R * .96) / H;
-      const lab = new THREE.Mesh(new THREE.CylinderGeometry(rl + slope * .5, rl - slope * .5, 1.0, 64, 1, true, -0.5, 1.0), new THREE.MeshStandardMaterial({ map:labelTex(spec, env.logo), alphaTest:.5, roughness:.65, side:THREE.FrontSide }));
+      const ly = H * .42, [q0, q1] = gR(R, shape), rl = q0 + (q1 - q0) * ly / H + .008, slope = (q1 - q0) / H, lh = 1.06;
+      const lab = new THREE.Mesh(new THREE.CylinderGeometry(rl + slope * lh / 2, rl - slope * lh / 2, lh, 64, 1, true, -lh / 2 / rl, lh / rl), new THREE.MeshStandardMaterial({ map:labelTex(spec, env.logo), alphaTest:.5, roughness:.55, envMapIntensity:.7, side:THREE.FrontSide }));
       lab.position.y = ly; lab.name = 'label'; grp.add(lab);
     }
     parts.decos.forEach(o => o.userData.y0 = o.position.y);
@@ -2609,48 +2651,53 @@ window.Candle3D = (function () {
     const ctr = new THREE.Mesh(new THREE.SphereGeometry(.05, 12, 10), M.glossy('#F3D27A')); ctr.position.y = .03; g.add(ctr); return g;
   }
   /* ── tulipes ── */
-  function tulipHead(mat, matTip) {
-    // bouton de tulipe : rond comme un œuf, six pétales qui se recouvrent, pointes à peine marquées
-    const grp = new THREE.Group();
-    const prof = []; for (let i = 0; i <= 20; i++) { const t = i / 20; const rr = t < .45 ? .125 * Math.sin(t / .45 * Math.PI / 2) : .125 * (1 - .22 * Math.pow((t - .45) / .55, 1.6)); prof.push(new THREE.Vector2(Math.max(.004, rr), t * .34)); }
-    const mk = (rot, sc, m) => {
-      const g = new THREE.LatheGeometry(prof, 30, 0, Math.PI * .86), pos = g.attributes.position, v = new THREE.Vector3();
-      for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i); const t = v.y / .36, th = Math.atan2(v.z, v.x), rr = Math.hypot(v.x, v.z), mid = Math.cos((th - Math.PI * .43) * 1.15); const pin = t > .75 ? 1 - .14 * (t - .75) / .25 * (1 - Math.max(0, mid)) : 1; pos.setXYZ(i, Math.cos(th) * rr * pin, v.y + .07 * Math.pow(Math.max(0, t - .55) / .45, 2) * Math.max(0, mid), Math.sin(th) * rr * pin); }
-      g.computeVertexNormals(); const p = new THREE.Mesh(g, m); p.rotation.y = rot; p.scale.setScalar(sc); return p;
-    };
-    for (let k = 0; k < 3; k++) grp.add(mk(k * Math.PI * 2 / 3, 1, mat));
-    for (let k = 0; k < 3; k++) grp.add(mk(k * Math.PI * 2 / 3 + Math.PI / 3, .96, mat));
-    return grp;
+  function petalGeo(R, H, k) {
+    // un pétale : large et bombé, pointe douce, léger pli au milieu
+    const nu = 12, nv = 18, pos = [], idx = []; for (let j = 0; j <= nv; j++) { const v = j / nv, r = R * Math.pow(Math.sin(Math.PI * Math.min(.98, .06 + .78 * Math.pow(v, .86))), .8) * k, w = 1.16 * Math.pow(Math.max(.02, Math.sin(Math.PI * Math.min(1, .2 + .8 * v))), .42);
+      for (let i = 0; i <= nu; i++) { const u = i / nu * 2 - 1, a = u * w, rr = r * (1 + .05 * (1 - u * u) - .035 * Math.exp(-u * u * 30) + .05 * Math.pow(v, 6)); pos.push(Math.sin(a) * rr, v * H - .035 * H * u * u * Math.pow(v, 3), Math.cos(a) * rr); } }
+    for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(pos.length / 3 * 2 ? Array.from({ length:pos.length / 3 * 2 }, (_, i) => pos[(i >> 1) * 3 + (i & 1)] * 2) : [], 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  function tulipHead(mat) {
+    const grp = new THREE.Group(), out = petalGeo(.132, .37, 1), inn = petalGeo(.120, .385, 1);
+    for (let k = 0; k < 3; k++) { const p = new THREE.Mesh(out, mat); p.rotation.y = k * Math.PI * 2 / 3; const q = new THREE.Mesh(inn, mat); q.rotation.y = p.rotation.y + Math.PI / 3; grp.add(p, q); }
+    const c = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), mat); c.scale.set(1, 1.5, 1); c.position.y = .15; grp.add(c); return grp;
   }
   function buildTulip(M, spec, env, scale = 1) {
     // d’après la vraie bougie : verre épais, socle vert mousse, une douzaine de gros boutons ronds jusqu’au bord, feuilles pointues entre eux
-    const grp = new THREE.Group(), R = .72, H = 1.92, base = .22;
-    const glass = new THREE.Mesh(glassGeo(R, H), env.lite ? M.glassLite : M.glass()); glass.renderOrder = 2; grp.add(glass);
-    const mossH = .38, rIn = innerR(R, H, 'droit', base + mossH) - .012;
-    const moss = new THREE.Mesh(new THREE.CylinderGeometry(rIn, innerR(R, H, 'droit', base) - .012, mossH, 64), new THREE.MeshPhysicalMaterial({ color:'#4C8A3A', roughness:.45, clearcoat:.25, clearcoatRoughness:.5, envMapIntensity:.6 })); moss.position.y = base + mossH / 2; grp.add(moss);
+    const grp = new THREE.Group(), R = .74, H = 1.92, base = GB;
+    const glass = new THREE.Mesh(glassGeo(R, H), env.lite ? M.glassLite : M.glass()); glass.renderOrder = 2; grp.add(glass); if (!env.lite) { const gb = new THREE.Mesh(glass.geometry, M.glassBack); gb.renderOrder = 3; grp.add(gb); }
+    const mossH = .30, mm = M.wax('#ffffff'); mm.vertexColors = true; grp.add(new THREE.Mesh(waxGeo(R, H, 'droit', base, base + mossH, ['#4F9A2E'], [1]), mm));
     const top = base + mossH, cols = spec.colors && spec.colors.length ? spec.colors : ['#E77D90', '#EE93A3'];
-    const r = rnd(23), c0 = new THREE.Color(cols[0]), dark = '#' + c0.clone().multiplyScalar(.74).getHexString(), light = '#' + new THREE.Color(cols[cols.length - 1]).lerp(new THREE.Color('#ffffff'), .12).getHexString();
+    const r = rnd(23), c0 = new THREE.Color(cols[0]), dark = '#' + c0.clone().multiplyScalar(.62).getHexString(), light = '#' + new THREE.Color(cols[cols.length - 1]).lerp(new THREE.Color('#ffffff'), .22).getHexString();
     const mDark = M.decoWax(dark), mMid = M.decoWax(cols[0]), mLight = M.decoWax(light);
     // feuilles longues et pointues, de la couleur des fleurs, qui jaillissent entre les boutons
-    const leafSh = new THREE.Shape(); leafSh.moveTo(-.06, 0); leafSh.bezierCurveTo(-.12, .22, -.06, .46, 0, .62); leafSh.bezierCurveTo(.06, .46, .12, .22, .06, 0); leafSh.lineTo(-.06, 0);
-    const leafG = new THREE.ExtrudeGeometry(leafSh, { depth: .02, bevelEnabled: true, bevelThickness: .012, bevelSize: .01, bevelSegments: 2, curveSegments: 10 });
-    for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2 + r() * .4, rr = .1 + r() * .16, lf = new THREE.Mesh(leafG, mDark); lf.position.set(Math.cos(a) * rr, top + .02 + r() * .25, Math.sin(a) * rr); lf.rotation.set(0, -a + Math.PI / 2, 0, 'YXZ'); lf.rotateX(-.35 - r() * .35); lf.scale.setScalar(.9 + r() * .4); grp.add(lf); }
+    const leafG = (() => { const g = new THREE.SphereGeometry(1, 14, 18), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = (p.getY(i) + 1) / 2, w = Math.pow(1 - y, .4); p.setXYZ(i, p.getX(i) * .095 * (.15 + w), y * .62, p.getZ(i) * .032 - .10 * y * y + .012 * Math.exp(-Math.pow(p.getX(i) * 6, 2))); } g.computeVertexNormals(); return g; })();
+    for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2 + r() * .3, rr = .10 + r() * .12, lf = new THREE.Mesh(leafG, mDark); lf.position.set(Math.cos(a) * rr, top - .02 + (i % 3) * .19 + r() * .06, Math.sin(a) * rr); lf.rotation.set(0, -a + Math.PI / 2, 0, 'YXZ'); lf.rotateX(.42 + r() * .4); lf.scale.setScalar(.8 + r() * .22); grp.add(lf); }
     const core = new THREE.Mesh(new THREE.CylinderGeometry(.16, .22, .5, 18), mDark); core.position.y = top + .25; grp.add(core);
     // boutons : 5 en bas posés sur le socle, 5 au milieu, 3 en haut jusqu’au bord du verre
     const B = [];
-    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .2; B.push([a, .34, top + .06, .75]); }
-    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .72; B.push([a, .3, top + .42, .7]); }
-    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + .4; B.push([a, .18, top + .74, .4]); }
-    B.push([0, 0, top + .9, 0]);
-    B.forEach(([a, rr, y, lean], i) => {
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 - .3; B.push([a, .27, top - .02, .95, mDark]); }
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + .72; B.push([a, .37, top + .26, .72, mLight]); }
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2 + .3; B.push([a, .235, top + .58, .42, mMid]); }
+    B.push([0, 0, top + .74, 0, mLight]);
+    B.forEach(([a, rr, y, lean, bm], i) => {
       const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
       const stem = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .22, 8), mDark); stem.position.set(x * .6, y, z * .6); stem.rotation.set(Math.sin(a) * lean, 0, -Math.cos(a) * lean); grp.add(stem);
-      const head = tulipHead(i < 5 ? mMid : mLight); head.position.set(x, y + .05, z);
-      head.rotation.set(Math.sin(a) * lean * .9, r() * 6, -Math.cos(a) * lean * .9); head.scale.setScalar(1.15 + r() * .1); grp.add(head);
+      const head = tulipHead(bm); head.position.set(x, y + .05, z);
+      head.rotation.set(Math.sin(a) * lean * .9, r() * 6, -Math.cos(a) * lean * .9); head.scale.setScalar(1.28 + r() * .1); grp.add(head);
     });
     // mèche en coton au centre
-    const wick = new THREE.Mesh(new THREE.CylinderGeometry(.016, .016, .4, 8), M.cotton); wick.position.y = top + 1.22; grp.add(wick);
+    const wick = new THREE.Mesh(new THREE.CylinderGeometry(.024, .026, .5, 12), M.cotton); wick.position.y = top + 1.18; grp.add(wick);
     grp.scale.setScalar(scale); grp.userData = { wickTop: null, height: H * scale }; return grp;
+  }
+  /* ── studio photo : grande fenêtre à gauche, bandes de lumière, panneaux sombres qui dessinent le bord du verre ── */
+  function studio() {
+    const sc = new THREE.Scene(), box = new THREE.Mesh(new THREE.BoxGeometry(20, 12, 20), new THREE.MeshBasicMaterial({ color:new THREE.Color(.50, .47, .44), side:THREE.BackSide })); box.position.y = 3; sc.add(box);
+    const pan = (x, y, z, w, h, k, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color:new THREE.Color(c || '#ffffff').multiplyScalar(k), side:THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 1, 0); sc.add(m); };
+    pan(-7, 4, 4, 4.4, 6, 5, '#fff6ea'); pan(8, 2.5, 3.5, .9, 7, 6, '#fff3e6'); pan(6.5, 4, -6, 1.6, 6, 4, '#ffe2c2'); pan(-6, 3, -6.5, 1.2, 6, 3.4, '#fff4e8'); pan(0, 8.6, 1, 6, 4, 3, '#ffffff');
+    pan(-8.6, 2, -1, 3, 9, .05); pan(8.6, 2, -.6, 3.4, 9, .05); pan(1.5, 2, -9, 1.4, 9, .10); pan(0, -2.6, 0, 9, 9, .62, '#f3e6da');
+    return sc;
   }
   /* ── scène ── */
   function mount(el, spec0) {
@@ -2661,19 +2708,19 @@ window.Candle3D = (function () {
       const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, preserveDrawingBuffer:false, powerPreference:'high-performance' });
       const ECO = !!(spec0 && spec0.eco); let dirty = true, lastR = 0;
       renderer.setPixelRatio(Math.min(ECO ? 1.5 : 2, devicePixelRatio || 1)); renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+      renderer.toneMapping = THREE.CustomToneMapping; renderer.toneMappingExposure = 1.0;
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       el.appendChild(renderer.domElement); el.classList.remove('c3d-loading');
       const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(renderer);
-      scene.environment = pm.fromScene(new RoomEnvironment(renderer), .04).texture; scene.environmentIntensity = .7;
+      scene.environment = pm.fromScene(studio(), .012).texture; scene.environmentIntensity = .7;
       const cam = new THREE.PerspectiveCamera(28, 1, .1, 100);
-      const key = new THREE.DirectionalLight('#fff4e6', 1.2); key.position.set(3, 6, 4); key.castShadow = true;
+      const key = new THREE.DirectionalLight('#fff4e6', 1.2); key.position.set(-3.4, 6, 4); key.castShadow = true;
       key.shadow.mapSize.set(ECO ? 1024 : 2048, ECO ? 1024 : 2048); key.shadow.camera.left = -7; key.shadow.camera.right = 7; key.shadow.camera.top = 8; key.shadow.camera.bottom = -5; key.shadow.camera.near = .5; key.shadow.camera.far = 30; key.shadow.camera.updateProjectionMatrix(); key.shadow.radius = 7; key.shadow.bias = -.0006; scene.add(key);
-      const fillL = new THREE.DirectionalLight('#ffe9e0', .5); fillL.position.set(-4, 2, -2); scene.add(fillL);
+      const fillL = new THREE.DirectionalLight('#ffe9e0', .5); fillL.position.set(4, 2, 2); scene.add(fillL);
       const rimL = new THREE.DirectionalLight('#ffffff', .6); rimL.position.set(-2, 4, -5); scene.add(rimL);
       const hemi = new THREE.HemisphereLight('#fff8f0', '#d9c8b4', .45); scene.add(hemi);
       const ground = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity:.14 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
-      const AMB = { atelier:{ k:'#ffe0bf', ki:2.0, f:'#fff1e6', fi:.42, h:.28, e:.82, x:1.06, r:'#ffd2a6', ri:1.5 }, studio:{ k:'#fff4e6', ki:1.2, f:'#ffe9e0', fi:.5, h:.45, e:.7, x:1, r:'#ffffff', ri:.7 }, coucher:{ k:'#ffb070', ki:2.1, f:'#f2d6e6', fi:.85, h:.32, e:.75, x:1, r:'#ffc48a', ri:1.7 }, rose:{ k:'#ffe6e8', ki:1.1, f:'#ffcfdc', fi:.6, h:.5, e:.75, x:1.03, r:'#fff0f2', ri:.8 }, nuit:{ k:'#93a3d6', ki:.22, f:'#3b3150', fi:.15, h:.08, e:.16, x:.95, r:'#8fa0d8', ri:.3 } };
+      const AMB = { atelier:{ k:'#fff0de', ki:1.5, f:'#fff1e6', fi:.25, h:.12, e:.82, x:1, r:'#ffe0c0', ri:.8 }, studio:{ k:'#fff4e6', ki:1.45, f:'#ffe9e0', fi:.25, h:.12, e:.82, x:1, r:'#fff2e4', ri:.7 }, coucher:{ k:'#ffb070', ki:2.1, f:'#f2d6e6', fi:.85, h:.32, e:.75, x:1, r:'#ffc48a', ri:1.7 }, rose:{ k:'#ffe6e8', ki:1.1, f:'#ffcfdc', fi:.6, h:.5, e:.75, x:1.03, r:'#fff0f2', ri:.8 }, nuit:{ k:'#93a3d6', ki:.22, f:'#3b3150', fi:.15, h:.08, e:.16, x:.95, r:'#8fa0d8', ri:.3 } };
       let amb = 'studio';
       const envRoom = scene.environment; let envSun = null;
       function sunEnv() {
@@ -2682,16 +2729,16 @@ window.Candle3D = (function () {
       }
       function setAmb(a) { amb = AMB[a] ? a : 'studio'; const A = AMB[amb]; key.color.set(A.k); key.intensity = A.ki; fillL.color.set(A.f); fillL.intensity = A.fi; hemi.intensity = A.h; rimL.color.set(A.r); rimL.intensity = A.ri; scene.environmentIntensity = A.e;
         // coucher de soleil : contre-jour chaud derrière à droite (comme sur la photo), ciel doux devant ; reflets du vrai décor dans le verre
-        if (amb === 'coucher') { key.position.set(3.2, 4.2, -3.4); fillL.position.set(-2.5, 3, 5); sunEnv(); if (envSun) scene.environment = envSun; } else { key.position.set(3, 6, 4); fillL.position.set(-4, 2, -2); scene.environment = envRoom; } renderer.toneMappingExposure = A.x * (lit ? (amb === 'nuit' ? .78 : .9) : 1); }
-      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4), new THREE.MeshBasicMaterial({ map:shadowTex(), transparent:true, depthWrite:false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; scene.add(shadow);
-      const ao = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map:contactTex(), transparent:true, depthWrite:false, opacity:.75 })); ao.rotation.x = -Math.PI / 2; ao.position.y = .003; scene.add(ao);
+        if (amb === 'coucher') { key.position.set(3.2, 4.2, -3.4); fillL.position.set(-2.5, 3, 5); sunEnv(); if (envSun) scene.environment = envSun; } else { key.position.set(-3.4, 6, 4); fillL.position.set(4, 2, 2); scene.environment = envRoom; } renderer.toneMappingExposure = A.x * (lit ? (amb === 'nuit' ? .78 : .9) : 1); }
+      const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 3.9), new THREE.MeshBasicMaterial({ map:shadowTex(), transparent:true, depthWrite:false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; scene.add(shadow);
+      const ao = new THREE.Mesh(new THREE.PlaneGeometry(2.25, 2.25), new THREE.MeshBasicMaterial({ map:contactTex(), transparent:true, depthWrite:false, opacity:.5 })); ao.rotation.x = -Math.PI / 2; ao.position.y = .003; scene.add(ao);
       const ctr = new OrbitControls(cam, renderer.domElement); ctr.enableDamping = true; ctr.dampingFactor = .08; ctr.enablePan = false; ctr.autoRotate = true; ctr.autoRotateSpeed = 1.6;
       ctr.minPolarAngle = .35; ctr.maxPolarAngle = 1.52; ctr.minDistance = 4; ctr.maxDistance = 14;
       ctr.addEventListener('start', () => { ctr.autoRotate = false; clearTimeout(ctr._t); camAnim = null; el.dispatchEvent(new CustomEvent('c3d-grab', { bubbles:true })); });
       ctr.addEventListener('end', () => { clearTimeout(ctr._t); ctr._t = setTimeout(() => { if (!ctr._lock) ctr.autoRotate = true; }, 4000); });
       const U = { glow:{ value:0 }, wick:{ value:new THREE.Vector3() } };
       const M = mats(U), env = { logo: new Image(), lite: !!(spec0 && spec0.lite) };
-      const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map:flameTex(), transparent:true, depthWrite:false, blending:THREE.NormalBlending })); flame.scale.set(.32, .64, 1); flame.visible = false; scene.add(flame);
+      const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map:flameTex(), transparent:true, depthWrite:false, blending:THREE.NormalBlending })); flame.scale.set(.42, .84, 1); flame.visible = false; scene.add(flame);
       const core = new THREE.Sprite(new THREE.SpriteMaterial({ map:flameTex(true), transparent:true, depthWrite:false, blending:THREE.NormalBlending })); core.scale.set(.16, .34, 1); core.visible = false; scene.add(core);
       const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex(), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending })); halo.scale.set(2.6, 2.6, 1); halo.visible = false; scene.add(halo);
       const glow = new THREE.PointLight('#ffb15c', 0, 7, 1.5); scene.add(glow);
@@ -2709,7 +2756,7 @@ window.Candle3D = (function () {
         spec = Object.assign({}, s);
         if (obj) { scene.remove(obj); release(obj); }
         obj = spec.type === 'tulipe' ? buildTulip(M, spec, env) : buildGourmande(M, spec, env);
-        obj.traverse(o => { if (o.isMesh && o.material && !o.material.transparent && !(o.material.transmission > 0)) o.castShadow = true; });
+        obj.traverse(o => { if (o.isMesh && o.material && !o.material.transparent && !(o.material.transmission > 0)) o.castShadow = o.receiveShadow = true; });
         scene.add(obj); if (spec.amb) setAmb(spec.amb);
         const h = Math.max(obj.userData.height || 2, ((obj.userData.wickTop || 0) + .55) * .9); ctr.target.set(0, h * .52, 0);
         if (!build.done) {
@@ -2724,7 +2771,7 @@ window.Candle3D = (function () {
         lit = !!on && obj && obj.userData.wickTop != null;
         flame.visible = core.visible = halo.visible = lit; glow.intensity = lit ? 1.6 : 0;
         U.glow.value = lit ? 1 : 0;
-        if (lit) { const wt = obj.userData.wickTop; U.wick.value.set(0, wt + .1, 0); flame.position.set(0, wt + .27, 0); core.position.set(0, wt + .2, 0); halo.position.set(0, wt + .25, 0); glow.position.set(0, wt + .35, 0); }
+        if (lit) { const wt = obj.userData.wickTop; U.wick.value.set(0, wt + .1, 0); flame.position.set(0, wt + .34, 0); core.position.set(0, wt + .2, 0); halo.position.set(0, wt + .25, 0); glow.position.set(0, wt + .35, 0); }
         setAmb(amb);
         el.classList.toggle('c3d-lit', lit);
       }
@@ -2738,7 +2785,7 @@ window.Candle3D = (function () {
       renderer.setAnimationLoop(() => {
         if (!visible || document.hidden) return;
         const t = (performance.now() - t0) / 1000;
-        if (lit) { const f = 1 + Math.sin(t * 13) * .05 + Math.sin(t * 7.3) * .06 + (Math.random() - .5) * .05; flame.scale.set(.3 * (2 - f), .62 * f, 1); core.scale.set(.15 * (2 - f), .32 * f, 1); flame.material.rotation = Math.sin(t * 2.1) * .05; halo.material.opacity = .8 + (f - 1) * 2; glow.intensity = (amb === 'nuit' ? 1.9 : 1.2) + (f - 1) * 2.4; U.glow.value = (amb === 'nuit' ? 2.4 : 1.1) + (f - 1) * 3; }
+        if (lit) { const f = 1 + Math.sin(t * 13) * .05 + Math.sin(t * 7.3) * .06 + (Math.random() - .5) * .05; flame.scale.set(.42 * (2 - f), .84 * f, 1); core.scale.set(.15 * (2 - f), .32 * f, 1); flame.material.rotation = Math.sin(t * 2.1) * .05; halo.material.opacity = .8 + (f - 1) * 2; glow.intensity = (amb === 'nuit' ? 1.9 : 1.2) + (f - 1) * 2.4; U.glow.value = (amb === 'nuit' ? 2.4 : 1.1) + (f - 1) * 3; }
         if (camAnim) { const now = performance.now(), dt = Math.min(.034, (now - camAnim.last) / 1000), w = 2 * Math.PI / .55; camAnim.last = now; let rest = true;
           for (let i = 0; i < 3; i++) { camAnim.v[i] += (w * w * (camAnim.g[i] - camAnim.x[i]) - 2 * w * camAnim.v[i]) * dt; camAnim.x[i] += camAnim.v[i] * dt; if (Math.abs(camAnim.g[i] - camAnim.x[i]) > 1e-4 || Math.abs(camAnim.v[i]) > 1e-3) rest = false; }
           if (rest) camAnim.x = camAnim.g.slice(); SPH.set(camAnim.x[0], camAnim.x[1], camAnim.x[2]); cam.position.setFromSpherical(SPH).add(ctr.target); if (rest) camAnim = null; }
@@ -3294,8 +3341,8 @@ function collection() {
   lights.forEach(([c]) => io.observe(c));
 }
 
-/* ═══════════════ RÉCIT : le film de fabrication (120 images), piloté par le défilement comme une page produit Apple ═══════════════ */
-const FILM_N = 120;
+/* ═══════════════ RÉCIT : le film de fabrication (80 images calculées en lumière réelle), piloté par le défilement comme une page produit Apple ═══════════════ */
+const FILM_N = 80, FILM_T = .88, FILM_W = [.5058, .2190]; // images, part du défilement couverte, place de la mèche dans l’image
 function birth() {
   const sec = $('#atelier'), st = $('#birth-stick'), cv = $('#film-cv'), cx = cv.getContext('2d', { alpha: false }), caps = $$('#caps .cap'), chap = $$('#chap li'), bar = $('#birth-bar');
   const R = caps.map(c => c.dataset.r.split(',').map(Number));
@@ -3307,25 +3354,29 @@ function birth() {
   function placeLabels() { const g = G || { x: 0, y: H * .2, dw: W, dh: H * .6 }; lb.forEach(b => { b.style.left = (g.x + +b.dataset.x * g.dw).toFixed(1) + 'px'; b.style.top = (g.y + +b.dataset.y * g.dh).toFixed(1) + 'px'; });
   }
   const imgs = new Array(FILM_N); let shown = 0, anim = null, drawn = -1, W = 0, H = 0, dpr = 1;
-  const src = i => (window.FILM_SRC && window.FILM_SRC[i]) || 'img/film/f' + String(i).padStart(3, '0') + '.webp';
+  const src = i => (window.FILM_SRC && window.FILM_SRC[i]) || 'img/atelier/f' + String(i).padStart(2, '0') + '.webp';
   // chargement : d’abord une image sur huit (le film est lisible tout de suite), puis le reste
   const order = []; for (let s = 8; s >= 1; s = s >> 1) for (let i = 0; i < FILM_N; i += s) if (!order.includes(i)) order.push(i);
   let started = false;
   // chaque image est décodée à l’avance, hors du fil principal : le défilement ne bloque jamais
   const viaImg = u => new Promise((ok, no) => { const im = new Image(); im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => ok(im)); im.onerror = no; im.src = u; });
   const decode = u => window.createImageBitmap ? fetch(u).then(r => r.blob()).then(b => createImageBitmap(b)).catch(() => viaImg(u)) : viaImg(u);
-  function load() { if (started) return; started = true; let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++]; decode(src(i)).then(im => { imgs[i] = im; if (Math.abs(i - Math.round(shown * (FILM_N - 1))) < 9) { drawn = -1; requestAnimationFrame(draw); } }).catch(() => {}).then(next); }; for (let p = 0; p < 3; p++) next(); }
+  function load() { if (started) return; started = true; let k = 0; const next = () => { if (k >= order.length) return; const i = order[k++]; decode(src(i)).then(im => { imgs[i] = im; if (Math.abs(i - pos()) < 9) { drawn = -1; requestAnimationFrame(draw); } }).catch(() => {}).then(next); }; for (let p = 0; p < 3; p++) next(); }
   function size() { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); drawn = -1; draw(); }
   function nearest(i) { for (let d = 0; d < FILM_N; d++) { if (imgs[i - d]) return imgs[i - d]; if (imgs[i + d]) return imgs[i + d]; } return null; }
+  const pos = () => Math.min(1, shown / FILM_T) * (FILM_N - 1);
+  const fv = $('#film-fl'), fl = flammeVive(fv);
   function draw() {
-    const i = Math.round(shown * (FILM_N - 1)); if (i === drawn) return;
-    const im = nearest(i); if (!im) return; drawn = imgs[i] ? i : -1;
+    const q = pos(), i = Math.floor(q), m = q - i; if (Math.abs(q - drawn) < .02) return;
+    const im = nearest(i); if (!im) return; const nx = m > .02 && imgs[i] && imgs[i + 1]; drawn = imgs[i] && (nx || m <= .02) ? q : -1;
     // cadrage : le film remplit la scène, recadré au plus de 35 % sur téléphone
-    const fw = im.naturalWidth || im.width, fh = im.naturalHeight || im.height, ch = PHONE.matches ? H * .56 : H * .76;
+    const fw = im.naturalWidth || im.width, fh = im.naturalHeight || im.height, ch = PHONE.matches ? H * .56 : H * .80;
     let sc = Math.min(W / fw, ch / fh); sc = Math.min(sc * (W < H ? 1.35 : 1), Math.max(W / fw, ch / fh));
-    const dw = fw * sc, dh = fh * sc, x = (W - dw) / 2, y = (PHONE.matches ? H * .5 : H * .57) - dh / 2;
+    const dw = fw * sc, dh = fh * sc, x = (W - dw) / 2, y = (PHONE.matches ? H * .5 : H * .585) - dh / 2;
     G = { x, y, dw, dh }; placeLabels();
-    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = '#1B120E'; cx.fillRect(0, 0, W, H); cx.imageSmoothingQuality = 'high'; cx.drawImage(im, x, y, dw, dh);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = '#1B120E'; cx.fillRect(0, 0, W, H); cx.imageSmoothingQuality = 'high'; cx.drawImage(im, x, y, dw, dh); if (nx) { cx.globalAlpha = m; cx.drawImage(nx, x, y, dw, dh); cx.globalAlpha = 1; } // fondu d’une image à l’autre
+    const fs = dw * .74, fx = x + FILM_W[0] * dw, fy = y + FILM_W[1] * dh; fv.style.cssText = `width:${fs}px;height:${fs}px;left:${fx - fs / 2}px;top:${fy - fs * .815}px;visibility:${fv.style.visibility || 'hidden'}`; if (fv.width !== Math.round(fs * dpr)) fv.width = fv.height = Math.round(fs * dpr);
+    finL.style.left = fx + 'px'; finL.style.top = fy - dw * .07 + 'px';
   }
   function paint(t) {
     shown = t; draw();
@@ -3337,7 +3388,7 @@ function birth() {
     });
     const k = R.findIndex(([a, b]) => t >= a && t < b); chap.forEach((l, i) => l.classList.toggle('on', i === k));
     bar.style.transform = `scaleX(${t.toFixed(4)})`;
-    const lf = clamp((t - .79) / .08, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.1 + lf * lf * 5.5).toFixed(3)})`; finL.style.opacity = Math.min(1, lf * 4).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
+    const lf = clamp((t - .79) / .08, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.1 + lf * lf * 5.5).toFixed(3)})`; finL.style.opacity = Math.min(1, lf * 4).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); if (fl) fl.set(t > .87 ? 0 : clamp((t - .75) / .035, 0, 1)); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
     st.style.setProperty('--glow', clamp(Math.min((t - .64) / .06, (.9 - t) / .06), 0, 1).toFixed(3));
   }
   const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, sec.offsetHeight - innerHeight), 0, 1); };
@@ -4746,9 +4797,9 @@ function homeWax() {
   const back = () => { sec.className = 'hm-wick hm-range'; sec.innerHTML = ''; sec.removeAttribute('aria-label'); sec.setAttribute('aria-labelledby', 'hr-t'); homeRange(); };
   // clé, photo, hauteur relative, fond, couleurs de la cire, ingrédients (cases de img/senteurs.webp)
   const C = [
-    ['lav', 'img/cut-lav.webp', 1, ['#F7F2FC', '#E3D5F2'], ['#9A6FD0', '#FAF0E2'], [0, 1, 0, 1, 0]],
-    ['aut', 'img/cut-aut.webp', 1, ['#FFF6EC', '#FBDFC3'], ['#F08A28', '#FFEFD8'], [2, 1, 3, 1, 3]],
-    ['tulip', 'img/tulip-hq-violet.webp', .88, ['#FCF3FA', '#ECD6EE'], ['#8F55D6', '#E3B4EE'], [5, 4, 5, 4, 5]],
+    ['lav', 'img/cut-lav.webp', 1, ['#F7F2FC', '#E3D5F2'], ['#B78BD2', '#FAF0E2'], [0, 1, 0, 1, 0]],
+    ['aut', 'img/cut-aut.webp', 1, ['#FFF6EC', '#FBDFC3'], ['#F29A48', '#FFEFD8'], [2, 1, 3, 1, 3]],
+    ['tulip', 'img/tulip-hq-violet.webp', .88, ['#FCF3FA', '#ECD6EE'], ['#A87CDA', '#E6C2F0'], [5, 4, 5, 4, 5]],
     ['ginger', 'img/ginger-brown.webp', .82, ['#FDF7EE', '#F2DEC8'], ['#8A5B3E', '#C79B77'], [9, 10, 11, 10, 9]],
     ['bear', 'img/bear-pink.webp', .9, ['#FFF4F7', '#F8D8E2'], ['#F08DA8', '#FBCBD8'], [6, 6, 6, 6, 6]]];
   const N = C.length, REST = .45, GO = 1.35, GO0 = 1, T0 = .27, LEN = GO0 + N * REST + (N - 1) * GO, at = i => GO0 + i * (REST + GO);
@@ -4781,7 +4832,7 @@ float sd(sampler2D s,vec2 q){ return texture(s,vec2(q.x,-q.y)/2.8+.5).r; }
 // forme de la cire (négatif = dedans)
 float shape(vec2 q){
   float w=sin(q.y*5.+uT*1.3)*.022+sin(q.x*7.-uT*1.1)*.016;
-  float a=atan(q.y-uY,q.x), g=length(vec3((q-vec2(0.,uY))*vec2(1.,1.-.05*sin(uT*1.4)),.1))-.02-uR*(1.+.035*sin(a*2.+uT*1.2)+.028*sin(a*3.-uT*.9)+.012*sin(a*5.+uT*1.7));
+  float a=atan(q.y-uY,q.x), am=smoothstep(.0,.95,length(q-vec2(0.,uY))/max(uR,.05)), g=length(vec3((q-vec2(0.,uY))*vec2(1.,1.-.05*sin(uT*1.4)),.1))-.02-uR*(1.+am*am*(.034*sin(a*2.+uT*1.)+.024*sin(a*3.-uT*.8)+.008*sin(a*5.+uT*1.4)));
   float d=uM<1.?mix(sd(sA,q+vec2(w,0.)*uM),g,uM):g;
   if(uF>0.)d=mix(d,sd(sB,q+vec2(w,w*.6)*(1.-uF)),uF);
   if(uR<.01)d=9.;
@@ -4802,14 +4853,15 @@ void main(){
     h=hgt(p); float E=.012; vec3 n=normalize(vec3(h-hgt(p+vec2(E,0.)),h-hgt(p+vec2(0.,E)),E)); n=normalize(n+vec3(0.,0.,.12));
     // marbrures : deux tons de cire qui s'enroulent
     vec2 q=p*1.15+vec2(0.,-uT*.05); vec2 w=vec2(ns(q*1.7+uT*.12),ns(q*1.7+9.-uT*.1)); float m=ns(q*1.5+w*2.6), m2=ns(q*2.3-w*2.2+4.);
-    float t=smoothstep(.0,.3,uP*1.7-.15-(m2*.7+length(p)*.35)); t=max(t,step(1.,uP));
-    vec3 a=mix(cA1,cA2,smoothstep(.42,.72,m)), b=mix(cB1,cB2,smoothstep(.42,.72,m)), c=mix(a,b,t);
+    float t=smoothstep(.0,.55,uP*1.95-.15-(m2*.7+length(p)*.35)); t=max(t,step(1.,uP));
+    vec3 a=mix(cA1,cA2,smoothstep(.22,.95,m)*.8), b=mix(cB1,cB2,smoothstep(.22,.95,m)*.8), c=mix(a,b,t);
     vec4 la=pic(tA,uA,p,5.), lb=pic(tB,uB,p,5.); if(uM<1.)c=mix(c,la.rgb/max(la.a,.05),.8*(1.-uM)*smoothstep(.1,.5,la.a)); if(uQ+uF>0.){ vec3 z=lb.rgb/max(lb.a,.05); float mx=max(z.r,max(z.g,z.b)), sa=(mx-min(z.r,min(z.g,z.b)))/max(mx,.01); c=mix(c,z,mix(.25,.8,smoothstep(.12,.35,sa))*max(uF*uF,uQ*smoothstep(uL+.25,uL-.2,p.y))*smoothstep(.1,.5,lb.a)); }
     // lumière douce, peau de cire satinée
     vec3 L=normalize(vec3(-.5,.75,.62)), r=reflect(vec3(0.,0.,-1.),n); float df=dot(n,L)*.5+.5, fr=pow(1.-n.z,2.6);
-    vec3 col=c*(.76+.36*df*df+.05*n.y); col=mix(col,c*mix(vec3(.93,.80,.80),c,.55),.55*smoothstep(.62,.05,df)); col+=c*.22*fr;
-    float s1=smoothstep(.62,.86,dot(r,normalize(vec3(-.55,.7,.5)))), s2=smoothstep(.8,.95,dot(r,normalize(vec3(.75,.1,.45)))), s3=pow(max(dot(r,L),0.),60.);
-    col+=vec3(1.,.985,.96)*(s1*.26+s2*.12+s3*.35);
+    c=mix(c,vec3(dot(c,vec3(.3,.59,.11))),.10); float dp=clamp(-d/max(uR,.2),0.,1.);
+    vec3 col=c*(.70+.34*df*df+.06*n.y); col=mix(col,c*c*1.02+c*.12,.42*smoothstep(.70,.10,df)); col+=c*(.26*fr+.16*(1.-smoothstep(0.,.45,dp)))*smoothstep(-.6,.7,dot(n,L));
+    float s1=smoothstep(.30,1.,dot(r,normalize(vec3(-.55,.7,.5)))), s2=smoothstep(.55,1.,dot(r,normalize(vec3(.75,.1,.45)))), s3=pow(max(dot(r,L),0.),22.);
+    col+=vec3(1.,.985,.95)*(s1*s1*.17+s2*s2*.05+s3*.15); col*=.988+.024*ns(p*70.);
     for(int i=0;i<5;i++) if(uZ[i].z>0.){ vec2 k=p-uS[i].xy-vec2(.07,-.1)*(max(uZ[i].y,0.)+.15); col*=1.-(vec3(1.)-c*.6)*.3*exp(-dot(k,k)/(uS[i].z*uS[i].z*.08))*uZ[i].z*smoothstep(1.3,.2,uZ[i].y)*smoothstep(-.15,.25,uZ[i].y); }
     res=vec4(col,1.)*in1;
   }
