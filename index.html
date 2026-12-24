@@ -2382,7 +2382,7 @@ window.Candle3D = (function () {
     aut:   { type:'gourmande', layers:['#F8EFE2','#F08A10'], ratio:[.446,.554], fill:.79, topping:'boules', decoAt:[['tablette',-.45,.08,-.18,1],['papillons',.44,-.20,.16,.86],['coeurs',.20,.47,-.04,.86]], decos:['tablette','papillons','coeurs'], decoQty:'peu', decoColors:{ tablette:'#F08410', papillons:'#F08410', coeurs:'#F08410' }, decoLean:.6, decoSize:1.02, decoRad:1.0, decoA0:1.45 },
     tulip: { type:'tulipe', colors:['#E77D90'] },
   };
-  const TULIP_COLORS = { 'Rose':['#E7768B','#EE93A3'], 'Orange clair':['#F29A6B','#F6B48A'], 'Rouge & Bleu clair':['#C8323A','#86BFE0'], 'Violet':['#9355EA','#C295FA'] };
+  const TULIP_COLORS = { 'Rose':['#F23A7C','#FA8FC6'], 'Orange clair':['#F76A50','#FDA68E'], 'Rouge & Bleu clair':['#C8323A','#86BFE0'], 'Violet':['#9450E8','#C698F8'] };
 
   /* ── matériaux ── */
   let NOISE_TEX = null;
@@ -2410,8 +2410,8 @@ window.Candle3D = (function () {
       if (tr) f = f.replace('#include <transmission_fragment>', THREE.ShaderChunk.transmission_fragment.replace('material.thickness = thickness;', 'material.thickness = thickness * (1. + 9. * smoothstep(.46, .30, vGy));') + '\n#ifdef USE_TRANSMISSION\nvTa = clamp((transmitted.a - .5) * 2., 0., 1.);\n#endif');
       sh.fragmentShader = f.replace('#include <opaque_fragment>', `float ndv = abs(dot(normal, normalize(vViewPosition))), fr = pow(1. - ndv, 3.), Fz = .034 + .966 * pow(1. - ndv, 5.), bas = smoothstep(.50, .40, vGy);
         float sw = sin(vGy * 46. + sin(vNormal.x * 5.) * 2.2 + vNormal.x * 6.) * .5 + sin(vGy * 21. - vNormal.x * 9.) * .5; float br = smoothstep(-.1, .85, sw), dk = smoothstep(.05, -.9, sw);
-        vec3 sp = max(totalSpecular - .56 * Fz, 0.) * 2.6; float lv = smoothstep(vHt - .05, vHt - .015, vGy); float ed = clamp(fr * .82 + .01 + lv * .38, 0., .9), be = bas * (.14 + .50 * dk + .46 * br);
-        float ab = clamp(max(sp.r, max(sp.g, sp.b)) * .9 + ed + be, 0., 1.); vec3 cb = (sp + vec3(.30, .28, .28) * ed + mix(vec3(.25, .22, .20), vec3(1., .99, .97), br) * be) / max(ab, .001);
+        vec3 sp = max(totalSpecular - .80 * Fz, 0.) * 2.6; float lv = smoothstep(vHt - .05, vHt - .015, vGy); float ed = clamp(fr * .80 + lv * .38, 0., .9), be = bas * (.14 + .50 * dk + .46 * br);
+        float ab = clamp(max(sp.r, max(sp.g, sp.b)) * .9 + ed + be, 0., 1.); vec3 cb = (sp + vec3(.46, .46, .49) * ed + mix(vec3(.30, .29, .30), vec3(1., 1., 1.), br) * be) / max(ab, .001);
         gl_FragColor = vec4(mix(cb, mix(totalDiffuse, vec3(.27, .24, .22), fr * .75) + sp * .7, vTa), mix(ab, max(ab, 1.), vTa) ${tr ? '' : '* .4'});`);
     }; m.customProgramCacheKey = () => 'yumiya-verre' + tr; return m; };
     return {
@@ -2671,14 +2671,16 @@ window.Candle3D = (function () {
     // d’après la vraie bougie : verre épais, socle vert mousse, une douzaine de gros boutons ronds jusqu’au bord, feuilles pointues entre eux
     const grp = new THREE.Group(), R = .83, H = 2.10, base = .22, gx = !env.lite && forme('tulSombre');
     const glass = new THREE.Mesh(glassGeo(R, H, 'tube', base), env.lite ? M.glassLite : M.glass()); glass.renderOrder = 2; grp.add(glass); if (!env.lite) { const gb = new THREE.Mesh(glass.geometry, M.glassBack); gb.renderOrder = 3; grp.add(gb); }
-    const mossH = .28, mm = M.wax('#ffffff'); mm.vertexColors = true; grp.add(new THREE.Mesh(waxGeo(R, H, 'tube', base, base + mossH, ['#4F9A2E'], [1]), mm));
+    const mossH = .28, mm = M.wax('#ffffff'); mm.vertexColors = true; { const q = innerR(R, H, 'tube', base) - .055, y0 = base + .004, y1 = base + mossH, V = (x, y) => new THREE.Vector2(x, y), g = new THREE.LatheGeometry(rondi([V(0, y0), V(q - .03, y0), V(q, y1), V(q - .10, y1 - .004), V(q - .15, y1 - .03), V(0, y1 - .03)], .045, 7), 110), p = g.attributes.position, col = new Float32Array(p.count * 3), a = new THREE.Color('#3F8F22'), b = new THREE.Color('#6CBF3E'), d = new THREE.Color('#3E8C24'), c = new THREE.Color();
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = p.getY(i), rr = Math.hypot(x, z), t = Math.max(0, Math.min(1, (y - y0) / mossH)); c.copy(a).lerp(b, t * t * t); if (y > y1 - .04) c.lerp(d, Math.max(0, Math.min(1, (q - .07 - rr) / .16))); c.multiplyScalar(1 + .05 * Math.sin(Math.atan2(z, x) * 7 + y * 40)); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; const w = 1 + .006 * Math.sin(Math.atan2(z, x) * 5) ; p.setX(i, x * w); p.setZ(i, z * w); }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); grp.add(new THREE.Mesh(g, mm)); }
     const top = base + mossH, cols = spec.colors && spec.colors.length ? spec.colors : ['#E77D90', '#EE93A3'];
     const r = rnd(23), c0 = new THREE.Color(cols[0]), dark = '#' + (() => { const h = c0.getHSL({}); return new THREE.Color().setHSL(h.h, Math.min(1, h.s * 1.08), h.l * .74); })().getHexString(), light = '#' + new THREE.Color(cols[cols.length - 1]).lerp(new THREE.Color('#ffffff'), .12).getHexString();
     const mDark = M.decoWax(dark), mMid = M.decoWax(cols[0]), mLight = M.decoWax(light);
     if (gx) {
       // bouquet modelé d’après la vraie bougie : boutons clairs en haut, gros boutons foncés au pied, feuilles charnues
-      [['tulClair', light], ['tulMoyen', cols[0]], ['tulSombre', dark]].forEach(([k, c], i) => { const m = M.decoWax(cols.length > 1 && i === 1 && spec.duo ? cols[1] : c); m.vertexColors = true; m.emissive = new THREE.Color(c); m.emissiveIntensity = .13; m.envMapIntensity = 1; const o = new THREE.Mesh(forme(k), m); o.castShadow = o.receiveShadow = true; grp.add(o); });
-      const w = new THREE.Mesh(new THREE.CylinderGeometry(.019, .021, .40, 12), new THREE.MeshStandardMaterial({ color:'#F1ECE6', roughness:.7 })); w.position.y = 1.86; grp.add(w);
+      [['tulClair', light], ['tulMoyen', (() => { const a = c0.getHSL({}), l = new THREE.Color(light), b = l.getHSL({}), d = Math.abs(a.h - b.h); return Math.min(d, 1 - d) < .12 ? '#' + c0.clone().lerp(l, .55).getHexString() : cols[0]; })()], ['tulSombre', dark]].forEach(([k, c], i) => { const m = M.decoWax(c); m.vertexColors = true; m.emissive = new THREE.Color(c); m.emissiveIntensity = .03; m.envMapIntensity = 1.2; m.roughness = .42; m.clearcoat = .3; m.clearcoatRoughness = .38; m.bumpScale = .5; const ge = forme(k).clone(), cc = ge.attributes.color, q = new THREE.Color(c), mx = Math.max(q.r, q.g, q.b), ex = [q.r, q.g, q.b].map(v => 1.75 - 1.15 * v / mx); for (let n = 0; n < cc.count; n++) { const a = cc.getX(n); cc.setXYZ(n, Math.pow(a, ex[0]) * 1.12, Math.pow(a, ex[1]) * 1.12, Math.pow(a, ex[2]) * 1.12); } const o = new THREE.Mesh(ge, m); o.castShadow = o.receiveShadow = true; grp.add(o); });
+      const w = new THREE.Mesh(new THREE.CylinderGeometry(.019, .021, .40, 12), new THREE.MeshStandardMaterial({ color:'#F1ECE6', roughness:.7 })); w.position.y = 1.86; grp.add(w); { const h = new THREE.Mesh(new THREE.SphereGeometry(.026, 12, 10), w.material); h.scale.y = 1.4; h.position.y = 2.06; grp.add(h); }
       grp.scale.setScalar(scale); grp.userData = { wickTop: null, height: H * scale }; return grp;
     }
     // feuilles longues et pointues, de la couleur des fleurs, qui jaillissent entre les boutons
