@@ -1947,14 +1947,19 @@ body[data-view=panier] .closing{display:none}
 .nw-steps li{position:relative}.nw-steps li::before{content:"";position:absolute;left:0;top:calc(-1 * clamp(28px,3vw,40px) - 1px);width:100%;height:2px;background:var(--lav);transform:scaleX(0);transform-origin:0 50%}
 .nw-steps.go li::before{transform:none;transition:transform .8s var(--ease) .2s}.nw-steps.go li:nth-child(2)::before{transition-delay:.9s}.nw-steps.go li:nth-child(3)::before{transition-delay:1.6s}
 @media (max-width:900px){.nw-steps{border-top:0;padding-top:0}.nw-steps li{padding-left:24px}.nw-steps li::before{top:4px;bottom:-22px;width:2px;height:auto;transform:scaleY(0);transform-origin:50% 0}.nw-steps li:last-child::before{bottom:0}}
-.fin{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,#FFF6EE,#FBE9E6 60%,#F3E8F8);-webkit-mask:radial-gradient(circle at 50% 38%,#000 calc(var(--f,0%) - 26%),transparent var(--f,0%));mask:radial-gradient(circle at 50% 38%,#000 calc(var(--f,0%) - 26%),transparent var(--f,0%));display:grid;place-items:center;pointer-events:none}
-.fin.on{pointer-events:auto}
+.fin{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none}
+.fin{overflow:hidden}.fin.on{pointer-events:auto}
+.fin-l{position:absolute;left:50%;top:38%;width:60vmax;height:60vmax;margin:-30vmax 0 0 -30vmax;border-radius:50%;background:radial-gradient(closest-side,#FFF3E8 0,#FFF1E6 62%,rgba(255,236,220,0) 100%);transform:scale(0)}
+.fin-b{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#FFF6EE,#FBE9E6 60%,#F3E8F8)}.fin-g{position:relative}
+#go-on{position:fixed;z-index:44;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s,bottom .4s var(--ease)}#go-on.on{opacity:1;visibility:visible}
+.ho-go.flow{position:relative;left:auto;bottom:auto;transform:none;margin:clamp(20px,3svh,34px) auto 0}#go-on{bottom:52px}
+@media (max-width:900px){body[data-view=atelier] #go-on{bottom:150px}.birth-head{top:calc(var(--hd-h) + 66px)}.birth-head .eyebrow{display:none}}
 .fin-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(14px,3svh,30px) clamp(12px,2.4vw,34px);padding:calc(var(--hd-h) + 130px) 16px 150px;max-width:1180px}
 .fin-g button{display:flex;flex-direction:column;align-items:center;color:var(--ink);width:clamp(92px,27vw,170px);opacity:0;transform:translateY(30px) scale(.94);transition:opacity .5s var(--ease),transform .7s cubic-bezier(.3,1.35,.5,1);transition-delay:calc(var(--i)*.07s)}
 .fin.on button{opacity:1;transform:none}
 .fin-g img{height:clamp(84px,17svh,190px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(90,40,50,.18));transition:transform .4s var(--ease)}.fin-g button:active img{transform:scale(.94)}
 .fin-g b{font-family:var(--serif);font-weight:400;font-size:1.2rem;line-height:1.1;margin-top:10px}.fin-g span{font-size:.86rem;color:var(--ink-3)}
-.birth-stick .birth-head,.birth-stick .cap b{transition:color .4s}
+.birth-stick .cap b{transition:color .3s}
 .birth-stick.end .birth-head,.birth-stick.end .cap b{color:var(--ink)}.birth-stick.end .cap{text-shadow:none}.birth-stick.end .birth-head .eyebrow,.birth-stick.end .cap .n{color:var(--lav)}.birth-stick.end .cap em{color:var(--pink)}
 .birth-stick.end .birth-bar{background:rgba(58,28,36,.14)}.birth-stick.end .birth-bar i{background:var(--lav)}.birth-stick.end .chap li,.birth-stick.end .chap li.on{color:var(--ink)}
 @media (min-width:901px){.fin-g{padding:120px var(--gut) 40px max(34vw,420px);gap:26px clamp(16px,2vw,34px)}.fin-g button{width:clamp(120px,12vw,170px)}}
@@ -2049,6 +2054,7 @@ body[data-view=panier] .closing{display:none}
   </div>
 </header>
 <div class="mini" id="mini" role="dialog" aria-labelledby="mini-t" tabindex="-1" hidden></div>
+<button type="button" class="ho-go" id="go-on"></button>
 <nav class="lnav" id="lnav" aria-label="Navigation de la rubrique" hidden></nav>
 
 <div id="page">
@@ -2158,7 +2164,7 @@ body[data-view=panier] .closing{display:none}
     <canvas class="film-cv" id="film-cv" aria-hidden="true"></canvas>
     <div class="motes" aria-hidden="true"><i style="--x:12%;--y:70%;--d:0.0s;--t:14.0s;--s:1.0"></i><i style="--x:22%;--y:30%;--d:3.0s;--t:18.0s;--s:0.7"></i><i style="--x:31%;--y:82%;--d:6.0s;--t:16.0s;--s:1.3"></i><i style="--x:44%;--y:20%;--d:2.0s;--t:20.0s;--s:0.8"></i><i style="--x:57%;--y:76%;--d:8.0s;--t:15.0s;--s:1.0"></i><i style="--x:66%;--y:36%;--d:4.0s;--t:19.0s;--s:0.6"></i><i style="--x:74%;--y:64%;--d:1.0s;--t:17.0s;--s:1.2"></i><i style="--x:83%;--y:24%;--d:7.0s;--t:21.0s;--s:0.9"></i><i style="--x:90%;--y:58%;--d:5.0s;--t:16.0s;--s:0.7"></i><i style="--x:8%;--y:44%;--d:9.0s;--t:18.0s;--s:1.0"></i><i style="--x:50%;--y:52%;--d:11.0s;--t:22.0s;--s:0.6"></i><i style="--x:38%;--y:58%;--d:13.0s;--t:17.0s;--s:0.9"></i></div>
     <div class="lineup" id="lineup"></div>
-    <div class="fin" id="fin"></div>
+    <div class="fin" id="fin" style="visibility:hidden"></div>
     <div class="caps" id="caps">
       <p class="cap" data-r="0,.17"><span class="n">01</span><b data-t="c1">Un verre, <em>une mèche.</em></b></p>
       <p class="cap" data-r=".17,.34"><span class="n">02</span><b data-t="c2">La cire de soja, <em>coulée à la main.</em></b></p>
@@ -3296,7 +3302,8 @@ function birth() {
   // étiquettes nom + prix sous chaque bougie de la gamme (dernières images du film)
   const lu = $('#lineup'), lb = [...lu.querySelectorAll('button')]; let G = null;
   lb.forEach((b, i) => { const p = PRODUCTS[b.dataset.open]; b.style.setProperty('--i', i); b.querySelector('b').textContent = pick(p.name); b.querySelector('span').textContent = chf(p.price); b.setAttribute('aria-label', pick(p.name) + ', ' + chf(p.price)); });
-  const fin = $('#fin'); fin.innerHTML = `<div class="fin-g">${['lav', 'aut', 'tulip', 'ginger', 'bear'].map((k, i) => { const p = PRODUCTS[k]; return `<button type="button" data-buy="${k}" style="--i:${i}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : p.cut}" alt="" loading="lazy"/><b>${pick(p.name)}</b><span>${chf(p.price)}</span></button>`; }).join('')}</div>`;
+  const fin = $('#fin'); fin.innerHTML = `<div class="fin-l"></div><div class="fin-b"></div><div class="fin-g">${['lav', 'aut', 'tulip', 'ginger', 'bear'].map((k, i) => { const p = PRODUCTS[k]; return `<button type="button" data-buy="${k}" style="--i:${i}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : p.cut}" alt="" loading="lazy"/><b>${pick(p.name)}</b><span>${chf(p.price)}</span></button>`; }).join('')}</div>`;
+  const hdT = st.querySelector('.birth-head'), finL = fin.querySelector('.fin-l'), finB = fin.querySelector('.fin-b');
   function placeLabels() { const g = G || { x: 0, y: H * .2, dw: W, dh: H * .6 }; lb.forEach(b => { b.style.left = (g.x + +b.dataset.x * g.dw).toFixed(1) + 'px'; b.style.top = (g.y + +b.dataset.y * g.dh).toFixed(1) + 'px'; });
   }
   const imgs = new Array(FILM_N); let shown = 0, anim = null, drawn = -1, W = 0, H = 0, dpr = 1;
@@ -3330,7 +3337,7 @@ function birth() {
     });
     const k = R.findIndex(([a, b]) => t >= a && t < b); chap.forEach((l, i) => l.classList.toggle('on', i === k));
     bar.style.transform = `scaleX(${t.toFixed(4)})`;
-    const lf = clamp((t - .79) / .08, 0, 1); fin.style.setProperty('--f', (lf * lf * 135).toFixed(1) + '%'); fin.classList.toggle('on', t > .85); st.classList.toggle('end', t > .845); if (t > .85) placeLabels();
+    const lf = clamp((t - .79) / .08, 0, 1); fin.style.visibility = lf > 0 ? 'visible' : 'hidden'; finL.style.transform = `scale(${(.1 + lf * lf * 5.5).toFixed(3)})`; finL.style.opacity = Math.min(1, lf * 4).toFixed(3); finB.style.opacity = clamp((lf - .55) / .4, 0, 1).toFixed(3); fin.classList.toggle('on', t > .85); hdT.style.opacity = clamp(Math.abs(t - .828) / .025, 0, 1).toFixed(3); st.classList.toggle('end', t > .828); if (t > .85) placeLabels();
     st.style.setProperty('--glow', clamp(Math.min((t - .64) / .06, (.9 - t) / .06), 0, 1).toFixed(3));
   }
   const prog = () => { const r = sec.getBoundingClientRect(); return clamp(-r.top / Math.max(1, sec.offsetHeight - innerHeight), 0, 1); };
@@ -3453,7 +3460,8 @@ function compare() {
 function bagbar() {
   const bb = $('#bagbar'); if (!bb) return; const n = cartN();
   roll($('#bb-n'), String(n)); roll($('#bb-t'), chf(cartSub()));
-  const on = n > 0 && !Sheet.isOpen && VIEW !== 'panier' && scrollY > innerHeight * .6;
+  const film = VIEW === 'atelier' && $('#atelier').getBoundingClientRect().bottom > innerHeight * .9;
+  const on = n > 0 && !film && !Sheet.isOpen && VIEW !== 'panier' && scrollY > innerHeight * .6;
   bb.classList.toggle('on', on); document.body.classList.toggle('has-bar', on);
 }
 
@@ -4508,13 +4516,14 @@ addEventListener('scroll', () => requestAnimationFrame(() => { const b = $('#lna
 /* ─── Boutique : en-tête façon Apple Store ─── */
 function store() {
   const items = SHOP_ORDER().filter(k => PRODUCTS[k].active).map(k => { const p = PRODUCTS[k]; return `<a role="listitem" href="#/acheter/${k}" class="st-cat"><span class="st-ci${p.wide ? ' w' : ''}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : p.cut}" alt="" loading="lazy"/></span><b>${pick(p.name)}</b></a>`; }).join('')
-    + `<a role="listitem" href="#creer" class="st-cat"><span class="st-ci"><img src="img/cut-marsh.webp" alt="" loading="lazy"/></span><b>${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</b></a>`
+    + `<a role="listitem" href="#creer" class="st-cat"><span class="st-ci"><img src="img/verre-couches.webp" alt="" loading="lazy"/></span><b>${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</b></a>`
     + `<a role="listitem" href="#sur-mesure" class="st-cat"><span class="st-ci"><img src="img/tulipes.webp" class="ph" alt="" loading="lazy"/></span><b>${tr('Sur mesure', 'Nach Mass', 'Made to order')}</b></a>`;
   $('#store').innerHTML = `<div class="wrap st-top">
       <h1 class="st-h rv" id="store-t">${tr('Boutique.', 'Shop.', 'Shop.')} <span>${tr('La plus belle façon d’offrir de la lumière.', 'Die schönste Art, Licht zu verschenken.', 'The most beautiful way to give light.')}</span></h1>
       <div class="st-help rv" style="--dl:.1s"><span>${tr('Une question avant d’acheter ?', 'Eine Frage vor dem Kauf?', 'A question before you buy?')}</span><a href="https://www.instagram.com/${SITE.instagram}/" target="_blank" rel="noopener">${tr('Écrivez-nous sur Instagram', 'Schreiben Sie uns auf Instagram', 'Message us on Instagram')} ›</a><a href="mailto:${SITE.email}">${tr('Ou par email', 'Oder per E-Mail', 'Or by email')} ›</a></div>
     </div>
-    <div class="st-cats rv" style="--dl:.15s" role="list" aria-label="${tr('Catégories', 'Kategorien', 'Categories')}">${items}</div>`;
+    <div class="st-cats rv" style="--dl:.15s" role="list" aria-label="${tr('Catégories', 'Kategorien', 'Categories')}">${items}</div><button type="button" class="ho-go flow" id="st-go">${SCROLL()}</button>`;
+  $('#st-go').onclick = () => { const r = $('.ss-run'); scrollTo({ top: r.getBoundingClientRect().top + scrollY + (r.offsetHeight - innerHeight) * .5, behavior: RM.matches ? 'auto' : 'smooth' }); };
 }
 function storeDiff() {
   const I = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -4548,11 +4557,11 @@ function storeShow() {
   const tick = () => {
     if (VIEW !== 'boutique') return;
     const r = run.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    const p = RM.matches ? 1 : clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), -.4, 1);
+    const p = RM.matches ? 1 : clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), -.75, 1), lo = st.clientWidth < 700 ? -.72 : -.4;
     const W = st.clientWidth, H = st.clientHeight, phone = W < 700;
     cue.style.opacity = (1 - seg(p, .02, .12)).toFixed(3);
     its.forEach((it, i) => {
-      const t = ease(seg(p, -.4 + i * .06, .5 + i * .05));
+      const t = ease(seg(p, lo + i * .06, .5 + i * .05));
       // place finale : une rangée (ordinateur) ou 2 × 2 (téléphone)
       const hB = hs[0].parentElement.offsetTop + hs[0].parentElement.offsetHeight + 26;
       const ih = phone ? Math.min(H * .16, W * .34, H * .44 - hB) : Math.min(H * .4, W * .17, H * .7 - hB), cx = phone ? W * (i < 3 ? .18 + i * .32 : .34 + (i - 3) * .32) : W * (.5 + (i - (N - 1) / 2) * .17), base = phone ? H * (i < 3 ? .44 : .82) : H * .7;
@@ -4563,7 +4572,7 @@ function storeShow() {
       it.style.opacity = Math.min(1, t * 2.2).toFixed(3);
       const l = ease(seg(p, .6 + i * .04, .78 + i * .04)); it.style.setProperty('--l', l.toFixed(3)); it.classList.toggle('live', l > .6);
     });
-    const a = ease(seg(p, -.3, -.06)), b = ease(seg(p, -.18, .06));
+    const a = ease(seg(p, lo + .08, lo + .3)), b = ease(seg(p, lo + .14, lo + .4));
     hs[0].style.opacity = a.toFixed(3); hs[0].style.transform = `scale(${lerp(1.15, 1, a).toFixed(3)})`;
     hs[1].style.opacity = b.toFixed(3); hs[1].style.transform = `translateY(${lerp(24, 0, b).toFixed(1)}px)`;
     fl.style.opacity = ease(seg(p, .4, .65)).toFixed(3);
@@ -4999,6 +5008,14 @@ function heroOut() {
   addEventListener('scroll', () => requestAnimationFrame(() => { if (VIEW !== 'home') return; const p = clamp(scrollY / (innerHeight * .7), 0, 1); tx.style.opacity = (1 - p).toFixed(3); tx.style.transform = `translateY(${(-p * 60).toFixed(1)}px) scale(${(1 - p * .05).toFixed(3)})`; }), { passive: true });
 }
 
+/* « Faites défiler » : au début du film de l’atelier */
+(function () {
+  const b = $('#go-on'); b.innerHTML = SCROLL();
+  const upd = () => { const run = VIEW === 'atelier' ? $('#atelier') : null; let on = false;
+    if (run && !Sheet.isOpen) { const p = -run.getBoundingClientRect().top / Math.max(1, run.offsetHeight - innerHeight); on = p < .09; } b.classList.toggle('on', on); };
+  b.onclick = () => scrollBy({ top: innerHeight * .8, behavior: RM.matches ? 'auto' : 'smooth' });
+  addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true }); addEventListener('resize', upd); setTimeout(upd, 400);
+})();
 /* La maison : les photos se relaient doucement, un doigt suffit pour choisir */
 function maisonPhotos() {
   const ph = $('#mai-ph'), dt = $('#mai-dots'); if (!ph) return;
