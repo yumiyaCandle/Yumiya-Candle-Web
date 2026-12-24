@@ -1846,8 +1846,8 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 @media (max-width:700px){.hz-lab b{font-size:.92rem}}
 
 /* ═══════════════ ACCUEIL : l'annonce « Elles sont enfin là » ═══════════════ */
-.la{background:linear-gradient(180deg,#FDF1EE 0%,#FFFBF7 45%,#FDF3F0 100%);color:var(--ink)}
-.la-run{height:560vh;position:relative}
+.la{background:linear-gradient(180deg,#FEF7F4 0%,#FFFDFB 40%,#FEF8F5 100%);color:var(--ink)}
+.la-run{height:480vh;position:relative}
 .la-st{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .la-hd{position:absolute;left:0;right:0;top:calc(var(--hd-h) + 5vh);text-align:center;padding:0 var(--gut);z-index:1}
 .la-pill{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--lav);color:#fff;font-size:.86rem;font-weight:600}
@@ -1862,13 +1862,13 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .la.on em .la-w>span{transition-delay:calc(.3s + var(--i) * .09s)}
 /* les deux mondes */
 .la-wd{position:absolute;inset:0;visibility:hidden;will-change:clip-path}
-.la-ginger{z-index:2;background:linear-gradient(180deg,#FCF3E7 0%,#F3DEC5 62%,#E8C8A4 100%)}
-.la-bear{z-index:3;background:linear-gradient(180deg,#FFF3F6 0%,#F8DCE6 58%,#E6D5F3 100%)}
+.la-ginger{z-index:2;background:linear-gradient(180deg,#FEFAF4 0%,#FDF6ED 60%,#F8EADA 100%)}
+.la-bear{z-index:3;background:linear-gradient(180deg,#FFF9FA 0%,#FEF3F6 58%,#F9E6EE 100%)}
 .la-sun{position:absolute;left:50%;top:50%;width:min(110vh,90vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 66%)}
 .la-fx{position:absolute;inset:0}
-.la-fx i{position:absolute;top:-4%;left:var(--x);animation:laFall var(--t) linear var(--d) infinite;animation-play-state:paused}
+.la-fx i{position:absolute;top:-4%;left:var(--x);animation:laFall calc(var(--t)*1.7) linear var(--d) infinite;animation-play-state:paused}
 .la.near .la-fx i{animation-play-state:running}
-.la-ginger .la-fx i{width:calc(8px * var(--s));height:calc(8px * var(--s));border-radius:50%;background:#fff}
+.la-ginger .la-fx i{width:calc(8px * var(--s));height:calc(8px * var(--s));border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(170,125,85,.38)}
 .la-bear .la-fx i{width:calc(15px * var(--s));height:calc(11px * var(--s));border-radius:80% 10% 80% 10%;background:linear-gradient(135deg,#FBC9D8,#EE9DB8)}
 @keyframes laFall{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(26px,54vh) rotate(190deg)}100%{transform:translate(-8px,110vh) rotate(380deg)}}
 /* textes des mondes */
@@ -1878,23 +1878,58 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .la-k{display:inline-block;padding:6px 14px;border-radius:999px;background:#fff;font-size:.84rem;font-weight:600;color:var(--lav)}
 .la-tx h3{font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6.2vw,5.6rem);line-height:.98;letter-spacing:-.02em;margin:1rem 0 .4rem}
 .la-hook{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.15;color:#B23E67;margin:0 0 .9rem}
-.la-ginger~.la-tx[data-k=ginger] .la-hook,.la-ginger~.la-tx[data-k=ginger] .la-k{color:#8A4B25}
+.la-ginger~.la-tx[data-k=ginger] .la-hook,.la-ginger~.la-tx[data-k=ginger] .la-k{color:#A83F37}
+.la-k{box-shadow:0 1px 8px rgba(120,70,50,.12)}
 .la-line{color:#4A3A33;font-size:clamp(1rem,1.3vw,1.15rem);line-height:1.5;margin:0 0 1.6rem;max-width:32ch}
 .la-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .la-act b{font-weight:600;font-size:1.2rem}
 .la-tx.live{pointer-events:auto}
 .la .btn{background:var(--lav);color:#fff}.la .btn:hover{background:var(--lav-h)}
-.la [data-k=ginger] .btn{background:#7B4A2E}.la [data-k=ginger] .btn:hover{background:#613820}
+.la [data-k=ginger] .btn{background:#B4483F}.la [data-k=ginger] .btn:hover{background:#96382F}
 /* figurines */
 .la-f{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform;cursor:pointer}
 .la-sc{height:100%;transform-origin:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
 .la-f img{width:100%;height:100%;object-fit:contain;transform-origin:50% 100%;opacity:0;-webkit-user-select:none;user-select:none}
-.la-sh{position:absolute;left:4%;right:4%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(90,50,40,.34),transparent);opacity:0;transition:opacity .5s ease calc(.7s + var(--i) * .12s)}
+.la-sh{position:absolute;left:4%;right:4%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(90,50,40,.34),transparent);opacity:0;transition:opacity .4s ease calc(2s + var(--o,0)*.13s)}
 .la.on .la-sh{opacity:1}
-.la.on .la-f img{animation:laHop 1.15s cubic-bezier(.3,.7,.4,1) calc(.25s + var(--i) * .12s) both,laIdle 5.4s ease-in-out calc(2.4s + var(--i) * .14s) infinite}
+.la.on .la-sc{animation:laArcX 1.15s cubic-bezier(.25,.6,.45,1) calc(1.25s + var(--o,0)*.13s) backwards}
+.la.on .la-f img{animation:laArcY 1.15s calc(1.25s + var(--o,0)*.13s) both,laIdle 7s ease-in-out calc(4.5s + var(--i)*.5s) infinite}
 .la:not(.near) .la-f img{animation-play-state:paused}
-@keyframes laHop{0%{transform:translateY(130%) scale(.9,1.12);opacity:0}12%{opacity:1}48%{transform:translateY(-24%) scale(.95,1.06)}68%{transform:translateY(0) scale(1.08,.9)}82%{transform:translateY(-7%) scale(.98,1.03)}93%{transform:translateY(0) scale(1.02,.98)}100%{transform:none;opacity:1}}
-@keyframes laIdle{0%,84%,100%{transform:none}88%{transform:scale(1.04,.95)}92%{transform:translateY(-6%) rotate(-3deg) scale(.98,1.03)}96%{transform:scale(1.03,.97)}}
+@keyframes laArcX{from{translate:var(--dx) 0}to{translate:0 0}}
+@keyframes laArcY{0%{translate:0 var(--dy);scale:.16;opacity:0;animation-timing-function:cubic-bezier(.1,.7,.3,1)}10%{opacity:1}50%{translate:0 -30%;scale:.9 .98;animation-timing-function:cubic-bezier(.6,0,.9,.5)}80%{translate:0 0;scale:1.09 .9}90%{translate:0 -5%;scale:.98 1.03}100%{translate:0 0;scale:1;opacity:1}}
+@keyframes laIdle{0%,80%,100%{transform:none}90%{transform:translateY(-3%)}}
+/* le cadeau qui s'ouvre */
+.la-gift{position:absolute;width:0;height:0;z-index:0;pointer-events:none}
+.la-gift>i{position:absolute;left:0;top:-110px;opacity:0}
+.la-bx{position:absolute;width:210px;left:-105px;bottom:-4px;transform-origin:50% 100%;opacity:0;filter:drop-shadow(0 16px 18px rgba(130,80,60,.2))}
+.la-bx svg{display:block;width:100%;overflow:visible}
+.la-lid{transform-box:fill-box;transform-origin:50% 100%}
+.la.on .la-bx{animation:laBox 2.75s both}
+.la.on .la-lid{animation:laLid 1s cubic-bezier(.15,.7,.4,1) 1.15s both}
+@keyframes laBox{0%{opacity:0;transform:translateY(-70vh)}4%{opacity:1}18%{transform:none;animation-timing-function:ease-out}22%{transform:scale(1.12,.86)}27%{transform:scale(.96,1.05)}31%{transform:none}34%{transform:rotate(-3deg)}37%{transform:rotate(3deg)}40%{transform:scale(1.08,.9)}45%{transform:scale(.95,1.07)}50%{transform:none}70%{transform:none;opacity:1}100%{transform:translateY(24px) scale(.7);opacity:0}}
+@keyframes laLid{0%{transform:none;opacity:1}60%{opacity:1}100%{transform:translate(270px,-120px) rotate(96deg);opacity:0}}
+.la-ray{width:min(1500px,190vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,214,150,.5) 0 7deg,rgba(255,214,150,0) 13deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 4%,transparent 62%);mask-image:radial-gradient(circle,#000 4%,transparent 62%)}
+.la.on .la-ray{animation:laRay 2.7s ease-out 1.15s both}
+@keyframes laRay{0%{opacity:0;transform:scale(.1)}22%{opacity:1}55%{opacity:.8}100%{opacity:0;transform:scale(1) rotate(26deg)}}
+.la-ring{width:420px;height:420px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,226,170,.85) 26%,rgba(255,226,170,0) 68%)}
+.la.on .la-ring{animation:laGlow 1.5s ease-out 1.12s both}
+@keyframes laGlow{0%{opacity:0;transform:scale(.1)}25%{opacity:1;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
+.la-sp{width:calc(9px*var(--s));height:calc(9px*var(--s));margin:-4px;border-radius:50%;background:#EBB765;box-shadow:0 0 10px 2px rgba(247,200,120,.7)}
+.la.on .la-sp{animation:laSp 1.7s cubic-bezier(.1,.75,.35,1) 1.2s both}
+@keyframes laSp{0%{opacity:0;transform:rotate(var(--a)) translateX(10px) scale(.3)}12%{opacity:1}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(.5)}}
+/* la guirlande de Noël */
+.la-gl{position:absolute;left:0;top:0;transform-origin:0 0}
+.la-gl canvas{display:block;filter:drop-shadow(0 8px 10px rgba(80,95,70,.16))}
+.la-bu{position:absolute;width:9px;height:9px;margin:-4px;border-radius:50%;background:#E9DCC6;transition:background .5s,box-shadow .7s;transition-delay:calc(var(--i)*.06s)}
+.la-st.lit .la-bu{background:#FFF3CF;box-shadow:0 0 5px 2px #FFD98C,0 0 20px 8px rgba(255,206,115,.6)}
+.la-ba{position:absolute;width:0;transform-origin:0 0;animation:laSwing 5s ease-in-out calc(var(--i)*-1.3s) infinite alternate;animation-play-state:paused}
+.la.near .la-ba{animation-play-state:running}
+@keyframes laSwing{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.la-ba::before{content:'';position:absolute;left:0;top:0;width:1px;height:var(--l);background:#C9A36A}
+.la-ba::after{content:'';position:absolute;left:-5px;top:calc(var(--l) - 3px);width:10px;height:7px;border-radius:2px;background:linear-gradient(90deg,#D9B274,#F1D9A8,#C29651)}
+.la-ba b{position:absolute;left:-21px;top:calc(var(--l) + 2px);width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 5%,#E9A39C 16%,#C9605A 52%,#A6423C 100%);box-shadow:0 8px 12px rgba(140,70,55,.2)}
+.la-ba.c1 b{background:radial-gradient(circle at 34% 28%,#fff 0 6%,#FFFAF3 20%,#F1E3D2 58%,#DCC6B0 100%)}
+.la-ba.c2 b{background:radial-gradient(circle at 34% 28%,#fff 0 5%,#F6E3BD 18%,#DDB979 56%,#BE9553 100%)}
 .la-st.fin .la-f.sel .la-sc{transform:scale(1.13)}
 .la-fx{transition:opacity .6s}.la-st.fin .la-fx{opacity:.45}
 @media (hover:hover){.la-st.fin .la-f:not(.sel):hover .la-sc{transform:scale(1.05)}}
@@ -1913,7 +1948,7 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .la-dots [aria-checked=true] i{box-shadow:inset 0 0 0 1px rgba(60,30,20,.18),0 0 0 3px #fff,0 0 0 5px var(--ink)}
 .la-dots span{margin-left:8px;font-size:.95rem;color:#4A3A33}
 @media (max-width:759px){
-  .la-run{height:500vh}
+  .la-run{height:440vh}
   .la-hd{top:calc(var(--hd-h) + 3vh)}
   .la-tx,.la-tx[data-k]{left:var(--gut);right:var(--gut);width:auto;top:calc(var(--hd-h) + 2.5vh);margin:0;text-align:center}
   .la-line{margin:0 auto 1.1rem}.la-hook{margin-bottom:.6rem}.la-tx h3{margin:.7rem 0 .3rem}
@@ -1921,9 +1956,12 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
   .la-dots button{width:40px}
   .la-fx{-webkit-mask-image:linear-gradient(transparent 46%,#000 62%);mask-image:linear-gradient(transparent 46%,#000 62%)}
   .la-cd .btn{height:44px;padding:0 1.3rem}
+  .la-tx[data-k=ginger]{top:calc(var(--hd-h) + 7.5vh)}
+  .la-bx{width:150px;left:-75px}.la-gift>i{top:-80px}
+  .la-bu{width:6px;height:6px;margin:-3px}.la-ba b{width:26px;height:26px;left:-13px}
 }
 @media (max-height:620px) and (min-width:760px){.la-tx{margin-top:-150px}.la-hd{top:calc(var(--hd-h) + 1vh)}.la-hd h2{font-size:3.4rem;margin:.4rem 0}.la-tx h3{font-size:3rem;margin:.5rem 0 .2rem}.la-line{margin-bottom:.9rem}}
-.la.still .la-run{height:auto}.la.still .la-w>span{transform:none;transition:none}.la.still .la-f img{animation:none;opacity:1}.la.still .la-fx{display:none}
+.la.still .la-run{height:auto}.la.still .la-w>span{transform:none;transition:none}.la.still .la-f img,.la.still .la-sc,.la.still .la-ba{animation:none;opacity:1}.la.still .la-gift{display:none}.la.still .la-fx{display:none}
 
 /* Nouveautés : cartes disponibles à l'achat */
 .nw-av{background:#E4F2E7;color:#1F6B3A;letter-spacing:0;text-transform:none;font-size:.84rem}
@@ -4211,8 +4249,8 @@ function zoomGallery() {
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); draw();
 }
 /* ═══════════════ ACCUEIL : « Elles sont enfin là », l’annonce des deux nouvelles bougies ═══════════════
-   1) les six figurines sautent en scène · 2) le monde Pain d’épices s’ouvre depuis le petit bonhomme
-   3) le monde Ourson s’ouvre depuis l’ourson · 4) les deux mondes se rangent en deux cartes, prêtes à acheter */
+   1) un cadeau s’ouvre et les six figurines en jaillissent · 2) le monde Pain d’épices s’ouvre depuis le petit bonhomme
+   3) le monde Ourson s’ouvre à son tour · 4) les deux mondes se rangent en deux cartes, prêtes à acheter */
 const LAUNCH = {
   ginger: { hook: ['Un sourire tout en cire.', 'Ein Lächeln aus Wachs.', 'A smile made of wax.'],
     line: ['Un petit bonhomme moulé avec son sourire, ses boutons et son glaçage en relief.', 'Ein kleines Männchen, gegossen mit Lächeln, Knöpfen und Zuckerguss im Relief.', 'A little man moulded with his smile, buttons and icing in relief.'] },
@@ -4228,7 +4266,11 @@ function homeLaunch() {
       <div class="la-hd"><span class="la-pill">${tr('Disponibles maintenant', 'Jetzt erhältlich', 'Available now')}</span>
         <h2 id="la-t">${words(tr('Elles sont', 'Endlich', 'They are'))} <em>${words(tr('enfin là.', 'sind sie da.', 'finally here.'))}</em></h2>
         <p>${tr('Pain d’épices et Ourson rejoignent la boutique.', 'Lebkuchen und Rosenbär sind neu im Shop.', 'Gingerbread and Rose Bear join the shop.')}</p></div>
-      ${KS.map(k => `<div class="la-wd la-${k}" aria-hidden="true"><div class="la-sun"></div><div class="la-fx">${bits(22)}</div></div>`).join('')}
+      <div class="la-gift" aria-hidden="true"><i class="la-ray"></i><i class="la-ring"></i>${Array.from({ length: 16 }, (_, i) => `<i class="la-sp" style="--a:${-168 + i * 10.4}deg;--r:${150 + (i * 47) % 130}px;--s:${(.6 + (i * 37 % 9) / 10).toFixed(1)}"></i>`).join('')}
+        <div class="la-bx"><svg viewBox="0 0 200 190"><defs><linearGradient id="laB" x1="0" x2="1"><stop offset="0" stop-color="#FFFDFA"/><stop offset="1" stop-color="#F1E4D8"/></linearGradient><linearGradient id="laR" x1="0" x2="1"><stop offset="0" stop-color="#D2716B"/><stop offset="1" stop-color="#B4483F"/></linearGradient></defs>
+          <rect x="22" y="82" width="156" height="104" rx="7" fill="url(#laB)"/><rect x="22" y="82" width="156" height="12" fill="#D9C4B4" opacity=".5"/><rect x="87" y="82" width="26" height="104" fill="url(#laR)"/>
+          <g class="la-lid"><rect x="12" y="56" width="176" height="32" rx="7" fill="url(#laB)"/><rect x="12" y="84" width="176" height="4" rx="2" fill="#E3D2C3"/><rect x="87" y="56" width="26" height="32" fill="url(#laR)"/><path d="M100 54C82 18 46 12 44 32s34 24 56 22zM100 54c18-36 54-42 56-22s-34 24-56 22z" fill="url(#laR)"/><path d="M100 54C86 32 62 24 58 34s22 18 42 20zM100 54c14-22 38-30 42-20s-22 18-42 20z" fill="#9C3A33" opacity=".55"/><rect x="89" y="42" width="22" height="18" rx="7" fill="#C45A52"/></g></svg></div></div>
+      ${KS.map((k, j) => `<div class="la-wd la-${k}" aria-hidden="true"><div class="la-sun"></div>${j ? '' : '<div class="la-gl"><canvas></canvas><div></div></div>'}<div class="la-fx">${bits(j ? 7 : 11)}</div></div>`).join('')}
       ${KS.map(k => { const p = PRODUCTS[k]; return `<div class="la-tx" data-k="${k}"><span class="la-k">${tr('Nouveau', 'Neu', 'New')}</span><h3>${pick(p.name)}</h3><p class="la-hook">${pick(LAUNCH[k].hook)}</p><p class="la-line">${pick(LAUNCH[k].line)}</p>
         <div class="la-act"><b>${chf(p.price)}</b><button type="button" class="btn" data-buy="${k}">${buy}</button><button type="button" class="link" data-page="${k}">${tr('En savoir plus', 'Mehr erfahren', 'Learn more')} ›</button></div></div>`; }).join('')}
       ${KS.map(k => FIG_IMG[k].map((src, c) => `<div class="la-f" data-k="${k}" data-c="${c}" style="--i:${KS.indexOf(k) * 3 + c}"><i class="la-sh"></i><div class="la-sc"><img src="${src}" alt="${esc(pick(PRODUCTS[k].full) + ', ' + pick(PRODUCTS[k].colors[c].n))}" draggable="false"/></div></div>`).join('')).join('')}
@@ -4244,7 +4286,25 @@ function homeLaunch() {
   fg.forEach(f => f.addEventListener('click', () => goBuy(f.dataset.k, +f.dataset.c)));
   const show = (el, o, y) => { el.style.opacity = o.toFixed(3); el.style.transform = `translateY(${y.toFixed(1)}px)`; el.style.visibility = o > .01 ? 'visible' : 'hidden'; el.classList.toggle('live', o > .6); };
   const mix = (a, b, t) => ({ x: hlerp(a.x, b.x, t), y: hlerp(a.y, b.y, t), h: hlerp(a.h, b.h, t) }), io = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-  let G = null;
+  const gift = sec.querySelector('.la-gift'), gl = sec.querySelector('.la-gl');
+  // la guirlande de Noël : sapin dessiné une fois, puis ampoules et boules posées dessus
+  const garland = (W, phone) => {
+    const cv = gl.firstElementChild, H = phone ? 96 : 190, d = Math.min(2, devicePixelRatio || 1), n = phone ? 1 : 2, sg = phone ? 20 : 48, z = phone ? .62 : 1;
+    cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    const g = cv.getContext('2d'); g.scale(d, d); g.lineCap = 'round';
+    let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const Y = x => 6 * z + sg * Math.sin(Math.PI * ((x / W * n) % 1)), edge = x => 1 + .5 * Math.pow(Math.abs(x / W * 2 - 1), 4);
+    const twig = (x, y, a, len, c) => {
+      const bx = Math.cos(a), by = Math.sin(a); g.strokeStyle = '#8A6A50'; g.lineWidth = 1.6 * z; g.beginPath(); g.moveTo(x, y); g.lineTo(x + bx * len, y + by * len); g.stroke();
+      for (let t = 0; t < 1; t += 1.5 * z / len) { const nl = (17 - t * 6) * z * (.8 + rnd() * .4), sd2 = rnd() < .5 ? -1 : 1, b = a + sd2 * (.45 + rnd() * .5), px = x + bx * len * t, py = y + by * len * t;
+        g.strokeStyle = c[rnd() * c.length | 0]; g.lineWidth = (.9 + rnd() * .6) * (phone ? .8 : 1); g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + Math.cos(b) * nl * .6, py + Math.sin(b) * nl * .6, px + Math.cos(b - sd2 * .25) * nl, py + Math.sin(b - sd2 * .25) * nl); g.stroke(); }
+    };
+    [['#4F6B54', '#5B775E', '#647F66'], ['#6E8B6E', '#7F9B7C', '#5F7C62'], ['#8FAA89', '#7B987A', '#A3BA9B']].forEach((c, l) => { for (let x = -20; x < W + 20; x += 25 * z) { const f = edge(clamp(x, 0, W)), dir = x < W / 2 ? 1 : -1; twig(x + rnd() * 12, Y(clamp(x, 0, W - 1)) - 4, Math.PI / 2 - dir * (.35 + rnd() * 1.05), (50 - l * 9) * z * f * (.75 + rnd() * .4), c); } });
+    const m = phone ? 9 : 21, bs = phone ? [[.09, 24, 0], [.88, 30, 1]] : [[.07, 62, 0], [.29, 58, 1], [.5, 66, 0], [.72, 52, 2], [.93, 70, 1]];
+    gl.lastElementChild.innerHTML = Array.from({ length: m }, (_, i) => { const x = (i + .5) / m * W; return `<i class="la-bu" style="left:${x.toFixed(0)}px;top:${(Y(x) + (14 + (i % 3) * 13) * z).toFixed(0)}px;--i:${i}"></i>`; }).join('')
+      + bs.map(([x, l, c], i) => `<i class="la-ba c${c}" style="left:${(x * W).toFixed(0)}px;top:${Y(x * W).toFixed(0)}px;--l:${l}px;--i:${i}"><b></b></i>`).join('');
+  };
+  let G = null, gw = 0;
   // toutes les positions, calculées une fois par taille d’écran
   const lay = () => {
     const W = st.clientWidth, H = st.clientHeight, phone = W < 760, hb = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hd-h')) || 64;
@@ -4266,29 +4326,36 @@ function homeLaunch() {
     const cards = [0, 1].map(j => phone ? { x: mg, y: top + j * ((H - top - bt - gp) / 2 + gp), w: W - mg * 2, h: (H - top - bt - gp) / 2 } : { x: mg + j * ((W - mg * 2 - gp) / 2 + gp), y: top, w: (W - mg * 2 - gp) / 2, h: H - top - bt });
     const D = cards.map((r, j) => { Object.assign(cd[j].style, { left: r.x + 'px', width: r.w + 'px', bottom: (H - r.y - r.h) + 'px' });
       const area = r.h - cd[j].offsetHeight, h = Math.min(r.w / 2.75, (area - (phone ? 18 : 30)) / 1.16), y = r.y + area - Math.max(phone ? 4 : 10, (area - h * 1.14) / 2 - 6); return c => ({ x: r.x + r.w / 2 + (c - 1) * h * .86, y, h }); });
-    const poses = fg.map((f, i) => { const c = i % 3; return i < 3 ? { a: A(i), b: B(c), c: { x: -W * .25 - (2 - c) * W * .1, y: H * .8, h: hA }, d: D[0](c) } : { a: A(i), b: { x: W * 1.2 + c * W * .1, y: H * .8, h: hA }, c: C(c), d: D[1](c) }; });
+    const poses = fg.map((f, i) => { const c = i % 3; return i < 3 ? { a: A(i), b: B(c), c: { x: D[0](c).x, y: D[0](c).y + H * .05, h: D[0](c).h * .9 }, d: D[0](c) } : { a: A(i), b: { x: C(c).x, y: C(c).y + H * .16, h: C(c).h * .82 }, c: C(c), d: D[1](c) }; });
     const h0 = Math.max(...poses.flatMap(q => [q.a.h, q.b.h, q.c.h, q.d.h]));
     fg.forEach(f => { f.style.height = h0 + 'px'; f.style.width = h0 * RT[f.dataset.k] + 'px'; });
+    const gx = W / 2, gy = phone ? H * .93 : H * .88; gift.style.left = gx + 'px'; gift.style.top = gy + 'px';
+    const far = poses.map(q => Math.abs(q.a.x - gx) + (gy - q.a.y) * .5), od = far.map((v, i) => i).sort((a, b) => far[b] - far[a]);
+    fg.forEach((f, i) => { const k = h0 / poses[i].a.h; f.style.setProperty('--dx', ((gx - poses[i].a.x) * k).toFixed(0) + 'px'); f.style.setProperty('--dy', ((gy - poses[i].a.y - (phone ? 70 : 110)) * k).toFixed(0) + 'px'); if (!gw) f.style.setProperty('--o', od.indexOf(i)); });
+    if (gw !== W) { gw = W; garland(W, phone); }
     G = { W, H, phone, cards, poses, h0, R: Math.hypot(W, H) };
   };
   const draw = p => {
-    if (!G) lay(); const { W, H, cards, poses, h0, R } = G;
-    const w1 = io(hseg(p, .12, .3)), w2 = io(hseg(p, .42, .6)), w3 = io(hseg(p, .74, .9));
-    show(hd, 1 - hseg(p, .08, .15), -hseg(p, .08, .15) * 40);
+    if (!G) lay(); const { W, H, phone, cards, poses, h0, R } = G;
+    const w1 = io(hseg(p, .12, .3)), w2 = io(hseg(p, .4, .56)), w3 = io(hseg(p, .74, .9));
+    show(hd, 1 - hseg(p, .08, .15), -hseg(p, .08, .15) * 40); gift.style.opacity = (1 - hseg(p, .03, .1)).toFixed(3);
+    gl.style.transform = `translate(${(cards[0].x * w3).toFixed(1)}px,${(cards[0].y * w3).toFixed(1)}px) scale(${hlerp(1, .62, w3).toFixed(3)})`; gl.style.opacity = phone ? (1 - w3).toFixed(3) : 1;
+    st.classList.toggle('lit', p > .2);
     // les mondes : un cercle qui s’ouvre depuis une figurine, puis un cadre qui se pose en carte
     [w1, w2].forEach((o, j) => {
       const el = wd[j], a = poses[j ? 4 : 1][j ? 'c' : 'a'], r = cards[j]; el.style.visibility = o > .001 ? 'visible' : 'hidden';
       el.style.clipPath = w3 > 0 ? `inset(${(r.y * w3).toFixed(1)}px ${((W - r.x - r.w) * w3).toFixed(1)}px ${((H - r.y - r.h) * w3).toFixed(1)}px ${(r.x * w3).toFixed(1)}px round ${(30 * w3).toFixed(1)}px)` : `circle(${(R * o).toFixed(1)}px at ${(j ? W * .5 : a.x).toFixed(0)}px ${(a.y - a.h * .5).toFixed(0)}px)`;
     });
     show(tx[0], hseg(p, .22, .3) * (1 - hseg(p, .4, .46)), hlerp(34, 0, hease(hseg(p, .22, .32))) - hseg(p, .4, .46) * 30);
-    show(tx[1], hseg(p, .53, .61) * (1 - hseg(p, .72, .78)), hlerp(34, 0, hease(hseg(p, .53, .63))) - hseg(p, .72, .78) * 30);
+    show(tx[1], hseg(p, .5, .57) * (1 - hseg(p, .72, .78)), hlerp(34, 0, hease(hseg(p, .5, .6))) - hseg(p, .72, .78) * 30);
     cd.forEach((c, j) => { const t = hease(hseg(p, .86 + j * .02, .95 + j * .02)); show(c, t, (1 - t) * 24); });
     fg.forEach((f, i) => {
-      const q = poses[i], c = i % 3, dl = c * .014, t1 = io(hseg(p, .13 + dl, .28 + dl)), t2 = i < 3 ? io(hseg(p, .4 + dl, .52 + dl)) : io(hseg(p, .44 + dl, .58 + dl)), t3 = io(hseg(p, .73 + dl, .87 + dl));
-      const o = mix(mix(mix(q.a, q.b, t1), q.c, t2), q.d, t3), hop = Math.sin(t1 * Math.PI) + Math.sin(t2 * Math.PI) + Math.sin(t3 * Math.PI);
-      // en marchant, les figurines se dandinent
-      const wad = (Math.sin(t1 * Math.PI * 4) * Math.sin(t1 * Math.PI) + Math.sin(t2 * Math.PI * 4) * Math.sin(t2 * Math.PI) + Math.sin(t3 * Math.PI * 4) * Math.sin(t3 * Math.PI)) * 7;
-      f.style.transform = `translate(${(o.x - h0 * RT[f.dataset.k] / 2).toFixed(1)}px,${(o.y - h0 - hop * H * .035).toFixed(1)}px) rotate(${wad.toFixed(2)}deg) scale(${(o.h / h0).toFixed(4)})`;
+      const q = poses[i], c = i % 3, dl = c * .014, t1 = io(hseg(p, .13 + dl, .28 + dl)), t2 = i < 3 ? +(p > .6) : hease(hseg(p, .45 + dl, .59 + dl)), t3 = i < 3 ? hease(hseg(p, .84 + dl, .93 + dl)) : io(hseg(p, .73 + dl, .87 + dl));
+      const o = mix(mix(mix(q.a, q.b, t1), q.c, t2), q.d, t3), hop = Math.sin(t3 * Math.PI) * .6 + (i < 3 ? Math.sin(t1 * Math.PI) : 0);
+      // un seul trio en scène à la fois : l’autre s’efface avant
+      f.style.opacity = (i < 3 ? Math.max(1 - hseg(p, .4, .47), hseg(p, .84 + dl, .9 + dl)) : Math.max(1 - hseg(p, .11, .18), hseg(p, .45 + dl, .51 + dl))).toFixed(3);
+      f.style.visibility = f.style.opacity > .01 ? 'visible' : 'hidden';
+      f.style.transform = `translate(${(o.x - h0 * RT[f.dataset.k] / 2).toFixed(1)}px,${(o.y - h0 - hop * H * .035).toFixed(1)}px) scale(${(o.h / h0).toFixed(4)})`;
       f.style.zIndex = c === 1 ? 6 : 5;
       const lb = nm[i], lo = i < 3 ? hseg(p, .29, .33) * (1 - hseg(p, .39, .43)) : hseg(p, .59, .63) * (1 - hseg(p, .7, .74));
       lb.style.opacity = lo.toFixed(3); lb.style.transform = `translate(${o.x.toFixed(1)}px,${(o.y + 12).toFixed(1)}px) translateX(-50%)`;
@@ -4301,7 +4368,7 @@ function homeLaunch() {
     raf = 0; if (VIEW !== 'home') return;
     const r = run.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, run.offsetHeight - st.offsetHeight), 0, 1), near = r.bottom > 0 && r.top < innerHeight; sec.classList.toggle('near', near);
     if (!near) { pc = null; return; }
-    if (r.top < innerHeight * .45) sec.classList.add('on');
+    if (r.top < innerHeight * .3) sec.classList.add('on');
     if (pc == null) pc = p; else pc += (p - pc) * .13;
     draw(pc); if (Math.abs(p - pc) > .0004) raf = requestAnimationFrame(loop);
   };
