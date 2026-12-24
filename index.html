@@ -3315,7 +3315,7 @@ function shelf() {
   const step = () => { const c = cards()[0]; return c ? c.offsetWidth + parseFloat(getComputedStyle(el).columnGap || 20) : 300; };
   shelfUpd = () => {
     const max = el.scrollWidth - el.clientWidth - 2; prev.disabled = el.scrollLeft <= 2; next.disabled = el.scrollLeft >= max;
-    const n = cards().length - 1; cnt.textContent = tr(n + (n > 1 ? ' créations' : ' création') + ' · glissez pour découvrir', n + (n > 1 ? ' Kreationen' : ' Kreation') + ' · zum Entdecken wischen', n + (n > 1 ? ' creations' : ' creation') + ' · swipe to explore');
+    const n = cards().filter(c => !c.classList.contains('create')).length; cnt.textContent = tr(n + (n > 1 ? ' créations' : ' création') + ' · glissez pour découvrir', n + (n > 1 ? ' Kreationen' : ' Kreation') + ' · zum Entdecken wischen', n + (n > 1 ? ' creations' : ' creation') + ' · swipe to explore');
   };
   const go = d => el.scrollBy({ left: d * step() * (innerWidth < 700 ? 1 : 2), behavior: RM.matches ? 'auto' : 'smooth' });
   prev.onclick = () => go(-1); next.onclick = () => go(1);
@@ -3458,7 +3458,7 @@ function configurator() {
     }
     if (p) { haptic(); if (p.dataset.i != null) CFG.layers[+p.dataset.i] = p.dataset.c; else CFG[p.dataset.pal] = p.dataset.c; p.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === p))); cfgApply(); return; }
     if (e.target.closest('#cfg-send')) cfgSend();
-    if (e.target.closest('#cfg-add')) { addSrc = e.target.closest('#cfg-add'); cfgAdd(); addedBtn(addSrc); }
+    if (e.target.closest('#cfg-add')) { const ab = addSrc = e.target.closest('#cfg-add'); cfgAdd(); addedBtn(ab); }
   });
   let on = false;
   const setLit = v => { on = v; if (C3) C3.light(v); stage.classList.toggle('lit', v); lit.setAttribute('aria-pressed', String(v)); lit.textContent = v ? tr('Éteindre', 'Löschen', 'Blow out') : tr('Allumer', 'Anzünden', 'Light it'); };
