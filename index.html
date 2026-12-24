@@ -92,8 +92,6 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brand img{width:34px;height:34px;border-radius:50%;background:#fff}
 .brand small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.32em;margin-top:3px;opacity:.7}
 .nav{position:relative;display:flex;gap:.2rem;margin:0 auto}
-.nav-pill{position:absolute;top:0;left:0;height:100%;width:0;border-radius:999px;background:rgba(127,110,100,.16);opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),opacity .4s;pointer-events:none;z-index:-1}
-.hd.solid .nav-pill{background:rgba(30,21,18,.08)}
 .nav a{padding:.55rem .9rem;border-radius:999px;font-size:.9rem;font-weight:500;transition:background .25s}
 .nav a:hover{background:rgba(127,110,100,.14)}
 .hd-act{display:flex;align-items:center;gap:.2rem}
@@ -581,7 +579,6 @@ html.sheet-open,html.sheet-open body{background:#E9DCE6}
 .seg::-webkit-scrollbar{display:none}
 .seg button{position:relative;z-index:1;height:38px;padding:0 1.1rem;border-radius:999px;font-size:.9rem;font-weight:500;white-space:nowrap;color:var(--ink-2);transition:color .3s}
 .seg button[aria-selected=true]{color:var(--ink)}
-.seg-pill{position:absolute;top:4px;left:0;height:38px;border-radius:999px;background:#fff;box-shadow:0 2px 8px -2px rgba(40,20,10,.18);transition:transform .5s cubic-bezier(.3,1.15,.5,1),width .5s cubic-bezier(.3,1.15,.5,1)}
 .card.gone{display:none}
 /* comparateur */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);max-width:900px;margin:0 auto}
@@ -619,7 +616,7 @@ html.sheet-open,html.sheet-open body{background:#E9DCE6}
 body.has-bar .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
 /* vol de la bougie vers la fiche */
 .fly{position:fixed;z-index:70;left:0;top:0;transform-origin:0 0;pointer-events:none;will-change:transform}
-@media (prefers-reduced-motion:reduce){.seg-pill,.bagbar{transition:none}}
+@media (prefers-reduced-motion:reduce){.bagbar{transition:none}}
 
 
 /* ═══════════════ FUSION : tuiles, maison, journal, galerie, réassurance, favoris ═══════════════ */
@@ -871,7 +868,6 @@ html.sheet-open .toast.on,body.locked .toast.on{transform:translate3d(-50%,0,0) 
 .nav{gap:0}
 .nav a{font-size:.75rem;font-weight:400;letter-spacing:-.01em;padding:.5rem .95rem;opacity:.85;border-radius:0}
 .nav a:hover{opacity:1;background:none}
-.nav-pill{display:none}
 .nav a[aria-current]{opacity:1}
 .icon-btn{width:40px;height:40px}.icon-btn svg{width:18px;height:18px}
 .icon-btn:hover{background:none;opacity:.7}
@@ -1587,9 +1583,6 @@ body[data-view=acheter] .ft-bot{padding-bottom:calc(96px + env(safe-area-inset-b
 /* ═══════════════ FINITIONS DE MOUVEMENT ═══════════════ */
 /* Menu : un seul soulignement qui glisse d'un lien à l'autre */
 .nav.glide a::after{opacity:0!important}
-.nav-line{position:absolute;left:0;bottom:2px;height:1px;width:0;background:currentColor;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.24,1),width .5s cubic-bezier(.22,.8,.24,1),opacity .3s}
-.nav-line.on{opacity:.9}
-@media (prefers-reduced-motion:reduce){.nav-line{transition:none}}
 </style>
 <style id="style-doux">
 /* ═══════════════ STYLE PLUS DOUX ═══════════════
@@ -1888,7 +1881,6 @@ h1 em,h2 em,.display em,.h2 em,.h3 em,.hz-copy h1 em,.hz-t h2 em,.hz-info h2 em,
 .pp-card.fg img{object-fit:contain;padding:26px;background:#FBF3EC}
 
 /* ─── Petites réponses des boutons ─── */
-.seg-pill{transition:none}
 .ho .btn,.la .btn,.ds .btn,#bv-add,#pd-add,#cfg-add{transition:translate .45s cubic-bezier(.2,1.3,.4,1),background .3s,color .3s,transform .3s var(--ease)}
 .heart svg,.heart[aria-pressed=true] svg{fill:none;stroke:none;width:22px;height:22px}
 .hq-o{fill:none;stroke:var(--ink);stroke-width:1.5;transition:stroke .3s .25s}.heart[aria-pressed=true] .hq-o{stroke:var(--pink)}
@@ -2032,6 +2024,24 @@ body[data-view=panier] .closing{display:none}
 @media (prefers-reduced-motion:reduce){.ho-go svg,.ds-go svg{animation:none}}
 @media (max-width:900px){.hd-act{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.ho-i{animation:none}}
+/* Goutte de verre : la pastille des onglets se presse, se glisse et se pose (menu du haut et filtres de la boutique) */
+.nav a::after{display:none}
+.g-host{touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:visible}
+.g-row{display:flex;gap:inherit}.g-row a{-webkit-user-drag:none}
+.g-row.on{-webkit-mask:linear-gradient(90deg,#000 var(--a),transparent var(--a),transparent var(--b),#000 var(--b));mask:linear-gradient(90deg,#000 var(--a),transparent var(--a),transparent var(--b),#000 var(--b))}
+.goutte{position:absolute;left:0;top:0;z-index:2;border-radius:999px;overflow:hidden;pointer-events:none;opacity:0;transform-origin:50% 50%;transition:opacity .3s;will-change:transform;--k:0}
+.goutte.on{opacity:1}
+.goutte::before,.goutte::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.goutte::before{background:#fff;opacity:calc(1 - var(--k) * .5)}
+.goutte::after{opacity:var(--k);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 42%,rgba(255,255,255,.22));box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 2px 3px rgba(255,255,255,.95),inset 0 -2px 5px rgba(116,82,160,.22),inset 7px 0 9px -7px rgba(139,91,181,.6),inset -7px 0 9px -7px rgba(240,140,90,.55)}
+.g-om{position:absolute;left:0;top:0;z-index:1;border-radius:999px;pointer-events:none;opacity:0;box-shadow:0 2px 8px -2px rgba(40,20,10,.2)}
+.g-in{position:absolute;left:0;top:0;z-index:1;color:var(--ink)}
+.g-in span{position:absolute;top:0;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.nav .goutte::before{background:currentColor;opacity:calc(.09 - var(--k) * .05)}.nav .g-in{color:inherit}.nav .g-om{box-shadow:none}
+.nav .goutte::after{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.04) 45%,rgba(255,255,255,.16))}
+.hd.ondark .nav .goutte::after{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.02) 45%,rgba(255,255,255,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 1px 2px rgba(255,255,255,.5),inset 7px 0 9px -7px rgba(180,140,230,.7),inset -7px 0 9px -7px rgba(255,170,110,.6)}
+.g-host:has(.g-row [aria-current]:focus-visible,.g-row [aria-selected=true]:focus-visible) .goutte{outline:2px solid var(--lav);outline-offset:2px}
+@media (max-width:400px){.seg button{padding:0 .85rem}}
 /* Téléphone : défilement fluide. Pas de flou calculé en direct ni de grain par-dessus la page ; barres opaques, ombres peintes une fois. */
 .hd.hide ~ .lnav{top:var(--hd-h);transform:translate3d(0,calc(-1 * var(--hd-h)),0)}
 .lnav{transition:transform .45s var(--ease)}
@@ -2051,7 +2061,7 @@ body::after{display:none}
 <header class="hd" id="hd">
   <div class="hd-bar">
     <a class="brand" href="#/" aria-label="Yumiya Candle, accueil"><img src="img/logo.webp" alt=""/><span>YUMIYA<small>CANDLE · HANDMADE</small></span></a>
-    <nav class="nav" aria-label="Navigation principale"><span class="nav-pill" aria-hidden="true"></span>
+    <nav class="nav" aria-label="Navigation principale">
       <a href="#/" data-v="home" data-t="nav.home">Accueil</a>
       <a href="#/boutique" data-v="boutique" data-t="nav.coll">Boutique</a>
       <a href="#/nouveautes" data-v="nouveautes" data-t="nav.new">Nouveautés</a>
@@ -2157,7 +2167,7 @@ body::after{display:none}
       <div><div class="eyebrow rv" data-t="coll.eye">La boutique</div><h2 class="h2" data-split data-t="coll.t">Choisissez <em>votre lumière</em></h2></div>
       <button type="button" class="link rv" data-quiz data-t="coll.quiz">Vous hésitez ? Faites le quiz →</button>
     </div>
-    <div class="seg rv" id="seg" role="tablist" aria-label="Filtrer la boutique"><span class="seg-pill" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-f="all" data-t="seg.all">Tout</button><button type="button" role="tab" aria-selected="false" data-f="gourmande" data-t="seg.g">Gourmandes</button><button type="button" role="tab" aria-selected="false" data-f="florale" data-t="seg.f">Florales</button><button type="button" role="tab" aria-selected="false" data-f="figurine" data-t="seg.fig">Figurines</button></div>
+    <div class="seg rv" id="seg" role="tablist" aria-label="Filtrer la boutique"><button type="button" role="tab" aria-selected="true" data-f="all" data-t="seg.all">Tout</button><button type="button" role="tab" aria-selected="false" data-f="gourmande" data-t="seg.g">Gourmandes</button><button type="button" role="tab" aria-selected="false" data-f="florale" data-t="seg.f">Florales</button><button type="button" role="tab" aria-selected="false" data-f="figurine" data-t="seg.fig">Figurines</button></div>
   </div>
   <div class="shelf" id="grid" role="list" aria-label="Bougies"></div>
   <div class="wrap shelf-nav"><span class="small" id="shelf-count"></span><div class="paddles"><button type="button" class="paddle" id="pad-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="paddle" id="pad-next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
@@ -3318,6 +3328,70 @@ function manifesto() {
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
 }
 
+/* ═══════════════ GOUTTE DE VERRE ═══════════════
+   La pastille d’une rangée d’onglets : un clic la fait couler vers l’onglet ; on peut aussi l’attraper (doigt ou souris),
+   la glisser de gauche à droite et la lâcher : elle se pose sur l’onglet le plus proche. Le texte est grossi à travers elle. */
+function goutte(host, items, attr) {
+  const row = document.createElement('div'), dr = document.createElement('span'), om = document.createElement('span'), inn = document.createElement('span');
+  row.className = 'g-row'; items[0].before(row); items.forEach(a => row.appendChild(a)); if (attr === 'aria-selected') row.setAttribute('role', 'presentation');
+  dr.className = 'goutte'; om.className = 'g-om'; inn.className = 'g-in'; dr.setAttribute('aria-hidden', 'true'); dr.appendChild(inn); host.append(om, dr); host.classList.add('g-host');
+  let B = [], on = false, raf = 0, last = 0, drag = null, blockT = 0;
+  const X = { v: 0, d: 0, g: 0 }, L = { v: 0, d: 0, g: 0 }, K = { v: 0, d: 0, g: 0 }; // position, largeur, pression : valeur, vitesse, but
+  const cur = () => items.findIndex(a => a.hasAttribute(attr) && a.getAttribute(attr) !== 'false');
+  const step = (s, dt, resp, damp) => { const w = 2 * Math.PI / resp, n = Math.ceil(dt / .006), h = dt / n; for (let i = 0; i < n; i++) { s.d += (w * w * (s.g - s.v) - 2 * damp * w * s.d) * h; s.v += s.d * h; } };
+  const near = c => { let k = 0, m = 1e9; B.forEach((b, i) => { const d = Math.abs(b.x + b.w / 2 - c); if (d < m) { m = d; k = i; } }); return k; };
+  function paint() {
+    const k = clamp(K.v, 0, 1.2), str = clamp(Math.abs(X.d) / 2600, 0, .16), sx = 1 + k * .10 + str, sy = 1 + k * .20 - str * .7, c = X.v + L.v / 2, hw = L.v * sx / 2;
+    const tf = `translate3d(${X.v.toFixed(2)}px,0,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+    dr.style.width = om.style.width = L.v.toFixed(2) + 'px'; dr.style.transform = om.style.transform = tf; dr.style.setProperty('--k', clamp(k, 0, 1).toFixed(3));
+    om.style.opacity = on ? 1 : 0; if (attr === 'aria-selected') om.style.boxShadow = `0 ${(2 + k * 10).toFixed(1)}px ${(8 + k * 16).toFixed(1)}px ${(-2 - k * 6).toFixed(1)}px rgba(60,30,70,${(.2 + k * .16).toFixed(2)})`;
+    inn.style.transform = `translate3d(${(-X.v).toFixed(2)}px,0,0)`;
+    const o = row.offsetLeft; row.style.setProperty('--a', (c - hw - o).toFixed(1) + 'px'); row.style.setProperty('--b', (c + hw - o).toFixed(1) + 'px');
+  }
+  function loop(now) {
+    raf = 0; const dt = clamp((now - last) / 1000, .004, .034); last = now;
+    const tight = drag && drag.go; step(X, dt, tight ? .13 : .42, tight ? .9 : .74); step(L, dt, .34, .85); step(K, dt, K.g ? .26 : .42, K.g ? .8 : .62);
+    const rest = s => Math.abs(s.g - s.v) < .003 * (s === K ? 1 : 30) && Math.abs(s.d) < (s === K ? .02 : 2);
+    if (!drag && rest(X) && rest(L) && rest(K)) { [X, L, K].forEach(s => { s.v = s.g; s.d = 0; }); paint(); return; }
+    paint(); kick();
+  }
+  const kick = () => { if (!raf) { if (!last || performance.now() - last > 60) last = performance.now() - 8; raf = requestAnimationFrame(loop); } };
+  function to(k, jump) {
+    const b = B[k], was = on; on = !!b && b.w > 0; dr.classList.toggle('on', on); row.classList.toggle('on', on); om.style.opacity = on ? 1 : 0; if (!on) return;
+    X.g = b.x; L.g = b.w; if (jump || !was || RM.matches) { X.v = X.g; L.v = L.g; X.d = L.d = 0; if (RM.matches && !drag) { K.v = K.d = 0; } paint(); } else kick();
+  }
+  function build() {
+    B = items.map(a => ({ x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight })); if (!B[0].w) return;
+    dr.style.top = om.style.top = B[0].y + 'px'; dr.style.height = om.style.height = B[0].h + 'px';
+    const cs = getComputedStyle(items[0]); inn.style.font = cs.font; inn.style.letterSpacing = cs.letterSpacing;
+    inn.innerHTML = ''; items.forEach((a, i) => { const t = document.createElement('span'); t.textContent = a.textContent.trim(); t.style.cssText = `left:${B[i].x}px;width:${B[i].w}px;height:${B[i].h}px`; inn.appendChild(t); });
+    if (!drag) to(cur(), true);
+  }
+  new MutationObserver(m => { if (m.some(x => x.type !== 'attributes')) build(); else if (!drag) to(cur()); }).observe(row, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: [attr] });
+  new ResizeObserver(build).observe(row); if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); build();
+  // ── doigt ou souris ──
+  const px = e => e.clientX - host.getBoundingClientRect().left - host.clientLeft;
+  host.addEventListener('pointerdown', e => {
+    if (e.button || !e.isPrimary || !on || !e.target.closest('.g-row')) return; const x = px(e), held = x >= X.v && x <= X.v + L.v;
+    drag = { id: e.pointerId, x0: x, y0: e.clientY, off: held ? x - X.v - L.v / 2 : 0, held, go: false, k: cur() }; if (held && !RM.matches) { K.g = 1; kick(); }
+  });
+  host.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; const x = px(e);
+    if (!drag.go) { if (Math.abs(x - drag.x0) < 5) return; drag.go = true; try { host.setPointerCapture(e.pointerId); } catch (_) {} if (!RM.matches) K.g = 1; }
+    // aux deux bouts, la goutte résiste comme un élastique
+    const a = B[0].x + B[0].w / 2, z = B[B.length - 1], b = z.x + z.w / 2; let c = x - drag.off; if (c < a) c = a - (a - c) * 14 / (14 + a - c); if (c > b) c = b + (c - b) * 14 / (14 + c - b);
+    const k = near(c); if (k !== drag.k) { drag.k = k; haptic(); } L.g = B[k].w; X.g = c - L.g / 2; if (RM.matches) { X.v = X.g; L.v = L.g; X.d = L.d = 0; } kick();
+  });
+  const end = (e, ok) => {
+    if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; K.g = 0; kick();
+    if (!d.go) return; blockT = performance.now(); const k = ok ? near(X.g + L.g / 2 + clamp(X.d * .06, -40, 40)) : cur();
+    to(k); if (ok && k !== cur()) items[k].click();
+  };
+  addEventListener('pointerup', e => end(e, true)); addEventListener('pointercancel', e => end(e, false)); host.addEventListener('dragstart', e => e.preventDefault());
+  // le clic que le navigateur envoie après un glissement ne doit rien ouvrir
+  host.addEventListener('click', e => { if (e.isTrusted && performance.now() - blockT < 350) { e.preventDefault(); e.stopPropagation(); } }, true);
+}
+
 /* ═══════════════ EN-TÊTE ═══════════════ */
 function header() {
   const hd = $('#hd'); let lastY = scrollY; const darks = $$('.birth, .xdr');
@@ -3331,14 +3405,12 @@ function header() {
   };
   addEventListener('scroll', () => requestAnimationFrame(tick), { passive: true }); tick();
   hd.addEventListener('focusin', () => hd.classList.remove('hide'));
-  const pill = $('.nav-pill'), links = $$('.nav a');
+  const links = $$('.nav a');
   const nav = () => {
     const v = VIEW === 'acheter' ? 'boutique' : VIEW, k = links.findIndex(a => a.dataset.v === v);
     links.forEach((a, i) => a.toggleAttribute('aria-current', i === k));
-    if (k < 0) { pill.style.opacity = 0; return; }
-    const a = links[k]; pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
   };
-  navUpd = nav; addEventListener('resize', nav); nav();
+  navUpd = nav; nav(); goutte($('.nav'), links, 'aria-current');
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 }
 
@@ -3467,18 +3539,10 @@ function flyTo(src, dst) {
 
 /* Filtre de la boutique : la pastille glisse, les cartes rejoignent leur nouvelle place */
 function shopFilter() {
-  const seg = $('#seg'), pill = seg.querySelector('.seg-pill'), btns = [...seg.querySelectorAll('button')];
-  let was = null;
-  const place = b => {
-    const x = b.offsetLeft, w = b.offsetWidth, o = was; was = [x, w];
-    pill.style.width = w + 'px'; pill.style.transform = `translateX(${x}px)`;
-    if (!o || o[0] === x || RM.matches) return;
-    const l = Math.min(o[0], x), r = Math.max(o[0] + o[1], x + w), k = (a, c) => ({ transform: `translateX(${a}px)`, width: c + 'px' });
-    pill.animate([{ ...k(o[0], o[1]), easing: 'cubic-bezier(.3,0,.3,1)' }, { ...k(l, r - l), offset: .42, easing: 'cubic-bezier(.2,.9,.25,1)' }, k(x, w)], { duration: 520 });
-  };
-  requestAnimationFrame(() => place(btns[0])); addEventListener('resize', () => place(seg.querySelector('[aria-selected=true]')));
+  const seg = $('#seg'), btns = [...seg.querySelectorAll('button')];
+  goutte(seg, btns, 'aria-selected');
   btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-selected', String(x === b))); place(b); haptic();
+    btns.forEach(x => x.setAttribute('aria-selected', String(x === b))); haptic();
     const f = b.dataset.f, cards = $$('#grid .card'), first = new Map(cards.filter(c => !c.classList.contains('gone')).map(c => [c, c.getBoundingClientRect()]));
     cards.forEach(c => c.classList.toggle('gone', f !== 'all' && c.dataset.cat !== f)); shelfUpd();
     if (RM.matches) return;
@@ -5233,27 +5297,6 @@ if (/^#p\/\w+/.test(location.hash)) { const k = location.hash.slice(3); if (PP[k
     addEventListener('scroll', function () { if (!gliding) target = current = lastSet = scrollY; }, { passive: true });
     // un clic, une touche ou un geste tactile arrête le glissement tout de suite
     ['pointerdown', 'keydown', 'touchstart', 'hashchange', 'popstate'].forEach(function (ev) { addEventListener(ev, function () { if (gliding) stop(); }, { capture: true, passive: true }); });
-  }
-
-  // Menu : le soulignement glisse vers le lien survolé, puis revient sur la page en cours
-  var nav = document.querySelector('.nav');
-  if (nav && fine) {
-    var line = document.createElement('span'); line.className = 'nav-line'; line.setAttribute('aria-hidden', 'true');
-    nav.appendChild(line); nav.classList.add('glide');
-    var links = [].slice.call(nav.querySelectorAll('a'));
-    var to = function (a) {
-      if (!a) { line.classList.remove('on'); return; }
-      var pad = parseFloat(getComputedStyle(a).paddingLeft) || 0;
-      line.style.width = (a.offsetWidth - pad * 2) + 'px';
-      line.style.transform = 'translateX(' + (a.offsetLeft + pad) + 'px)';
-      line.classList.add('on');
-    };
-    var activeLink = function () { return links.filter(function (a) { return a.hasAttribute('aria-current'); })[0]; };
-    nav.addEventListener('pointerover', function (e) { var a = e.target.closest('a'); if (a) to(a); });
-    nav.addEventListener('pointerleave', function () { to(activeLink()); });
-    new MutationObserver(function () { if (!nav.matches(':hover')) to(activeLink()); }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
-    addEventListener('resize', function () { to(activeLink()); });
-    setTimeout(function () { to(activeLink()); }, 300);
   }
 })();
 </script>
