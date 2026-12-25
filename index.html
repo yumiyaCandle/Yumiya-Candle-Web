@@ -3052,6 +3052,7 @@ window.Candle3D = (function () {
 /* ═══════════════════════════════════════════════
    RÉGLAGES DE LA BOUTIQUE — tout se modifie ici
    ═══════════════════════════════════════════════ */
+const HASH0 = location.hash;
 const SITE = {
   email: 'yumiyacandle@outlook.com',
   instagram: 'yumiya.candle',
@@ -4417,19 +4418,61 @@ function submitAddress() {
    Au clic sur TWINT, seule l’équipe reçoit un email (adresse, référence, réponse prête) ; elle confirme au client après avoir vu l’argent dans TWINT. */
 const ATT = 'yumiya_attente';
 const attente = o => { try { o ? localStorage.setItem(ATT, JSON.stringify(o)) : localStorage.removeItem(ATT); } catch (e) {} };
+// lien réservé à l’équipe, reçu dans l’email de commande : les données restent après le « # », elles ne passent par aucun serveur
+const lienPayee = o => { const t = JSON.stringify({ r: o.reference, p: o.prenom, n: o.nom, e: o.email, m: o.montant, c: (o._items || []).map(i => i.name + ' × ' + i.qty).join(', '), l: o.langue }); return SITE.url + '#payee=' + btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 function sendPending() {
   if (!order) return; const o = order;
   if (!o._sent) {
     o._sent = true;
     const subj = 'EN ATTENTE DE PAIEMENT (à vérifier dans TWINT) — ' + o.reference + ' — ' + o.montant + ' — ' + o.prenom + ' ' + o.nom;
     const data = Object.assign({}, o, { moyen: payMethod || 'TWINT', statut: 'PAS PAYÉE pour l’instant. Ne rien préparer avant d’avoir vu ' + o.montant + ' avec la référence ' + o.reference + ' dans TWINT.',
-      reponse_si_paye: tr(`Bonjour ${o.prenom}, nous avons bien reçu votre paiement de ${o.montant} (référence ${o.reference}). Votre commande est confirmée : livraison ${eta()}. Merci, l’équipe Yumiya Candle`, `Guten Tag ${o.prenom}, wir haben Ihre Zahlung von ${o.montant} erhalten (Referenz ${o.reference}). Ihre Bestellung ist bestätigt: Lieferung ${eta()}. Danke, Ihr Team von Yumiya Candle`, `Hello ${o.prenom}, we have received your payment of ${o.montant} (reference ${o.reference}). Your order is confirmed: delivery ${eta()}. Thank you, the Yumiya Candle team`) });
+      quand_vous_voyez_l_argent_dans_TWINT_cliquez_ici: lienPayee(o) });
     Object.keys(data).forEach(k => k[0] === '_' && delete data[k]);
     sendForm(Object.assign({ _subject: subj }, data, { _replyto: o.email })).then(ok => {
       if (!ok && order === o) failBox('#pay-warn', subj, data, tr('Votre commande n’a pas pu nous être transmise automatiquement. Envoyez-nous le récapitulatif (déjà rédigé) en un clic.', 'Ihre Bestellung konnte nicht automatisch übermittelt werden. Senden Sie uns die vorbereitete Zusammenfassung mit einem Klick.', 'Your order could not be sent to us automatically. Send us the ready-made summary in one click.'));
     });
   }
   attente({ order: o, total: orderTotal, t: Date.now() });
+}
+/* L’équipe a vu l’argent dans TWINT : elle ouvre le lien de son email, appuie une fois, et le client reçoit « Merci pour votre achat » dans sa langue */
+function sendMerci(d) {
+  const E = SITE.emailjs, k = { FR: 0, DE: 1, EN: 2 }[d.l] || 0, t = (...a) => a[k];
+  const params = {
+    to_email: d.e, to_name: d.p, reply_to: SITE.email, image_url: SITE.url + 'img/mail/bienvenue.jpg', site_url: SITE.url,
+    subject: t('Merci pour votre achat, ', 'Danke für Ihren Einkauf, ', 'Thank you for your purchase, ') + d.p,
+    preheader: t('Votre paiement est bien arrivé.', 'Ihre Zahlung ist angekommen.', 'Your payment has arrived.'),
+    eyebrow: t('Commande confirmée', 'Bestellung bestätigt', 'Order confirmed'),
+    title: t('Merci pour votre achat, ', 'Danke für Ihren Einkauf, ', 'Thank you for your purchase, ') + d.p + '.',
+    intro: t(`Nous avons bien reçu votre paiement de ${d.m}. Votre commande ${d.r} est confirmée.`, `Wir haben Ihre Zahlung von ${d.m} erhalten. Ihre Bestellung ${d.r} ist bestätigt.`, `We have received your payment of ${d.m}. Your order ${d.r} is confirmed.`),
+    label_collections: t('Votre commande', 'Ihre Bestellung', 'Your order'), collections: d.c,
+    body: t('Nous préparons vos bougies à la main, à La Neuveville. Livraison en 5 à 10 jours ouvrables.', 'Wir bereiten Ihre Kerzen in La Neuveville von Hand vor. Lieferung in 5 bis 10 Werktagen.', 'We are preparing your candles by hand in La Neuveville. Delivery in 5 to 10 working days.'),
+    label_button: t('Voir le site', 'Zur Website', 'Visit the website'),
+    outro: t('Une question ? Répondez simplement à cet email.', 'Eine Frage? Antworten Sie einfach auf diese E-Mail.', 'A question? Just reply to this email.'), unsub: ''
+  };
+  const envoi = fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: E.serviceId, template_id: E.welcomeTemplateId, user_id: E.publicKey, template_params: params }) }).then(x => x.ok).catch(() => false);
+  return envoi.then(ok => ({ ok, mail: 'mailto:' + encodeURIComponent(d.e) + '?subject=' + encodeURIComponent(params.subject) + '&body=' + encodeURIComponent([params.title, params.intro, params.collections, params.body, 'Yumiya Candle'].join('\n\n')) }));
+}
+function ecranEquipe() {
+  const m = /^#payee=([\w-]+)/.exec(HASH0); if (!m) return false;
+  let d = null; try { d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch (e) {}
+  history.replaceState(null, '', location.pathname);
+  if (!d || !d.r || !EMAIL(d.e || '')) { toast('Ce lien est incomplet. Recopiez-le en entier depuis l’email.'); return true; }
+  const K = 'yumiya_confirmees'; let faits = []; try { faits = JSON.parse(localStorage.getItem(K) || '[]'); } catch (e) {}
+  const deja = faits.includes(d.r);
+  Sheet.open({ kind: 'cart', title: 'Équipe Yumiya', body: `<div class="pane on"><p class="pd-desc">Avez-vous vu <b>${esc(d.m)}</b> avec la référence <b>${esc(d.r)}</b> dans TWINT ?</p>
+      <div class="ref" style="margin-top:16px"><span>${esc(d.p)} ${esc(d.n)}</span><b>${esc(d.m)}</b></div><p class="small" style="margin-top:14px">${esc(d.c)}</p>
+      <div class="pay-q" id="eq-ok" ${deja ? '' : 'hidden'}><b>Commande confirmée</b><span>L’email « Merci pour votre achat » a été envoyé à ${esc(d.e)}. Vous pouvez préparer la commande.</span></div><div id="eq-ko"></div></div>`,
+    foot: `<div id="eq-bt" ${deja ? 'hidden' : ''}><button type="button" class="btn block" id="eq-go">Oui, l’argent est arrivé</button><button type="button" class="btn ghost block" style="margin-top:10px" id="eq-no">Pas encore, ne rien envoyer</button></div>`,
+    after() {
+      $('#eq-no').onclick = () => Sheet.close();
+      $('#eq-go').onclick = e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Envoi…';
+        sendMerci(d).then(({ ok, mail }) => {
+          if (ok) { try { localStorage.setItem(K, JSON.stringify(faits.concat(d.r).slice(-200))); } catch (x) {} $('#eq-bt').hidden = true; $('#eq-ko').innerHTML = ''; $('#eq-ok').hidden = false; return; }
+          b.disabled = false; b.textContent = 'Réessayer';
+          $('#eq-ko').innerHTML = `<div class="warn" style="margin-top:14px"><b>L’email n’est pas parti</b><span>Réessayez, ou envoyez-le vous-même : il est déjà écrit.</span><a class="btn block" href="${mail}">Ouvrir l’email</a></div>`;
+        }); };
+    } });
+  return true;
 }
 /* Page rechargée pendant que le client était dans TWINT : on lui remontre où en est sa commande (une seule fois, dans les 2 heures) */
 function reprendrePaiement() {
@@ -4473,7 +4516,7 @@ function sendForm(data) {
     return ok;
   });
 }
-const mailtoFor = (subject, data) => 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(data).filter(k => data[k] && k[0] !== '_' && k !== 'articles').map(k => k.replace(/_/g, ' ') + ' : ' + data[k]).join('\n'));
+const mailtoFor = (subject, data) => 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(data).filter(k => data[k] && k[0] !== '_' && k !== 'articles' && !/cliquez_ici/.test(k)).map(k => k.replace(/_/g, ' ') + ' : ' + data[k]).join('\n'));
 function failBox(sel, subject, data, msg) { const el = $(sel); if (!el) return; el.innerHTML = `<div class="warn"><b>${tr('Envoi automatique impossible', 'Automatischer Versand nicht möglich')}</b><span>${msg}</span><a class="btn block" href="${mailtoFor(subject, data)}">${tr('Envoyer par email', 'Per E-Mail senden')}</a></div>`; el.style.display = ''; }
 function store(key, data) { try { const l = JSON.parse(localStorage.getItem(key) || '[]'); l.push(data); localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} }
 
@@ -5559,7 +5602,7 @@ $('#yr').textContent = new Date().getFullYear();
 (function closingFlame() { const host = $('#close-flame'), f = makeFlame(host); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { f.light(300); o.disconnect(); } }), { threshold: .5 }).observe(host.parentElement); })();
 // lien direct vers une fiche : …#p/lav
 heroOut();
-reprendrePaiement();
+ecranEquipe() || reprendrePaiement();
 route(false);
 addEventListener('popstate', () => { if (!/^#p\//.test(location.hash)) { navDepth = Math.max(0, navDepth - 1); route(false, true); } });
 if (/^#p\/\w+/.test(location.hash)) { const k = location.hash.slice(3); if (PP[k]) setTimeout(() => openPage(k, false), 300); }
