@@ -2234,7 +2234,7 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 }
 .ft-top ul{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){.ft-top{column-gap:14px}.ft li a,.ft li button{white-space:normal;text-align:left;hyphens:auto}}
 @media (hover:none){.card:hover{box-shadow:0 0 0 1px rgba(30,21,18,.07)}}
-@media (max-width:1000px){.cfg-view{transition:top .45s var(--ease),transform .45s var(--ease),opacity .3s var(--ease)!important}.cfg-view.fin{transform:translate3d(0,-60%,0);opacity:0;pointer-events:none}}
+@media (max-width:1000px){.cfg-view{transition:top .45s var(--ease),transform .45s var(--ease),opacity .3s var(--ease)!important}.cfg-view.cfg-fini{transform:translate3d(0,-60%,0);opacity:0;pointer-events:none}}
 @media (max-width:700px){.lnav.open{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.hd.ondark ~ .lnav.open{background:#17100D}
   .qz-res .card-media{max-width:210px;margin-bottom:1rem}}
 .bv-safe{font-size:var(--t2);line-height:1.5;color:var(--ink-2);margin:18px 0}.bv-safe b{color:var(--ink)}.sum-liv{font-size:var(--t2);line-height:1.45;color:var(--ink-2);margin:10px 0 0}
@@ -2927,7 +2927,10 @@ window.Candle3D = (function () {
         if (amb === 'coucher') { key.position.set(3.2, 4.2, -3.4); fillL.position.set(-2.5, 3, 5); sunEnv(); if (envSun) scene.environment = envSun; } else { key.position.set(-3.4, 6, 4); fillL.position.set(4, 2, 2); scene.environment = envRoom; } renderer.toneMappingExposure = A.x * (lit ? (amb === 'nuit' ? .78 : .9) : 1); }
       const shadow = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 3.9), new THREE.MeshBasicMaterial({ map:shadowTex(), transparent:true, depthWrite:false })); shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; scene.add(shadow);
       const ao = new THREE.Mesh(new THREE.PlaneGeometry(2.25, 2.25), new THREE.MeshBasicMaterial({ map:contactTex(), transparent:true, depthWrite:false, opacity:.5 })); ao.rotation.x = -Math.PI / 2; ao.position.y = .003; scene.add(ao);
-      const ctr = new OrbitControls(cam, renderer.domElement); ctr.enableDamping = true; ctr.dampingFactor = .08; ctr.enablePan = false; ctr.autoRotate = true; ctr.autoRotateSpeed = 1.6;
+      const ctr = new OrbitControls(cam, renderer.domElement);
+      // la molette fait défiler la page, même au-dessus de la bougie ; zoom : Ctrl + molette, ou deux doigts
+      el.addEventListener('wheel', e => { ctr.enableZoom = e.ctrlKey; }, { capture: true, passive: true }); el.addEventListener('pointerdown', () => { ctr.enableZoom = true; }, { capture: true, passive: true });
+      ctr.enableDamping = true; ctr.dampingFactor = .08; ctr.enablePan = false; ctr.autoRotate = true; ctr.autoRotateSpeed = 1.6;
       ctr.minPolarAngle = .35; ctr.maxPolarAngle = 1.52; ctr.minDistance = 4; ctr.maxDistance = 14;
       ctr.addEventListener('start', () => { ctr.autoRotate = false; clearTimeout(ctr._t); camAnim = null; el.dispatchEvent(new CustomEvent('c3d-grab', { bubbles:true })); });
       ctr.addEventListener('end', () => { clearTimeout(ctr._t); ctr._t = setTimeout(() => { if (!ctr._lock) ctr.autoRotate = true; }, 4000); });
@@ -3917,7 +3920,7 @@ function cfgRender() {
 // téléphone : arrivé au récapitulatif, l’aperçu collé en haut s’efface pour laisser lire
 let cfgFin = null;
 function configurator() {
-  cfgFin = new IntersectionObserver(es => $('.cfg-view').classList.toggle('fin', es[es.length - 1].isIntersecting), { rootMargin: '9999px 0px -45% 0px' });
+  cfgFin = new IntersectionObserver(es => $('.cfg-view').classList.toggle('cfg-fini', es[es.length - 1].isIntersecting), { rootMargin: '9999px 0px -45% 0px' });
   const host = $('#cfg-3d'), opts = $('#cfg-opts'), stage = host.parentElement, lit = $('#cfg-lit');
   cfgRender();
   opts.addEventListener('click', e => {
