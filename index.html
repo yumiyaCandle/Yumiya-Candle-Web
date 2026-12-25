@@ -2237,8 +2237,9 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
   .creer .sec-hd .eyebrow{display:none}.creer .lead{margin-top:.7rem!important}
 }
 .ft-top ul{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){.ft-top{column-gap:14px}.ft li a,.ft li button{white-space:normal;text-align:left;hyphens:auto}}
-/* Nouveautés : les bougies sur leur fond clair */
-.nw-card figure.nw-f{background:var(--tint);display:flex;align-items:flex-end;justify-content:center;gap:2%;padding:0 5% 11%}.nw-card figure.nw-f img{position:static;width:30%;height:auto;max-height:none;object-fit:contain;transition:transform .7s var(--ease)}.nw-card:hover figure.nw-f img:nth-of-type(2){transform:translateY(-6px)}
+/* Boutique : la suite se devine sous les fiches, sur un fond teinté, avec l’invitation à défiler */
+#collection{padding-bottom:58px!important}.st-show{background:linear-gradient(#EFE7F6,#F8F1F6 34%,#fff 78%)}
+.sh-go{display:flex;justify-content:center;height:0;position:relative;z-index:4}.sh-go .ho-go{position:absolute;top:36px;left:50%;transform:translateX(-50%);bottom:auto;margin:0}
 @media (prefers-reduced-motion:reduce){.pn-bar,.bagbar,.cfg-view{transition:none}.ln-bag,.mn-2>div{animation:none!important}}
 </style>
 </head>
@@ -2323,6 +2324,7 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
   </div>
   <div class="shelf" id="grid" role="list" aria-label="Bougies"></div>
   <div class="wrap shelf-nav"><span class="small" id="shelf-count"></span><div class="paddles"><button type="button" class="paddle" id="pad-prev" aria-label="Précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="paddle" id="pad-next" aria-label="Suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="sh-go"><button type="button" class="ho-go" id="sh-go"></button></div>
 </section>
 
 <section class="st-show" id="st-show" data-view="boutique" aria-labelledby="ss-t"></section>
@@ -4671,7 +4673,7 @@ function newsPage() {
     </header>
     <div class="nw-grid">
       ${K.map((k, i) => { const p = PRODUCTS[k]; return `<article class="nw-card rv" data-buy="${k}" style="--dl:${i * .12}s">
-        <figure class="nw-f" style="--tint:${p.tint}">${FIG_IMG[k].map((u, j) => `<img src="${u}" alt="${esc(pick(p.name) + ', ' + pick(p.colors[j].n))}" loading="lazy"/>`).join('')}<span class="nw-tag nw-av">${tr('Disponible', 'Erhältlich', 'Available')}</span></figure>
+        <figure><span class="nw-z"><img src="${p.imgs[0]}" alt="${esc(pick(p.full))}" loading="lazy"/></span><span class="nw-tag nw-av">${tr('Disponible', 'Erhältlich', 'Available')}</span></figure>
         <div class="nw-tx"><h2>${pick(p.name)}</h2><p class="nw-hook">${pick(LAUNCH[k].hook)}</p><p>${pick(p.desc)}</p>
           <div class="nw-dots" role="group" aria-label="${tr('Coloris', 'Farbe', 'Colour')}">${p.colors.map((c, j) => `<button type="button" data-nc="${j}" aria-pressed="false" aria-label="${esc(pick(c.n))}"><i style="background:${c.c[0]}"></i></button>`).join('')}<span>${pick(p.facts[1][1])}</span></div>
           <div class="nw-buy"><b>${chf(p.price)}</b><button type="button" class="btn" data-buy="${k}">${tr('Acheter', 'Kaufen', 'Buy')}</button></div></div></article>`; }).join('')}
@@ -4994,6 +4996,8 @@ function storeShow() {
       ${ks.map((k, i) => { const p = PRODUCTS[k]; return `<div class="ss-it" data-i="${i}"><img src="${img(k)}" alt="${esc(pick(p.full))}"/><div class="ss-lb"><b>${pick(p.name)}</b><span>${chf(p.price)}</span><button type="button" class="btn" data-buy="${k}">${tr('Acheter', 'Kaufen', 'Buy')}</button></div></div>`; }).join('')}
     </div></div>`;
   st_cue(sec.querySelector('.ss-stick'));
+  const sg = $('#sh-go'); sg.innerHTML = SCROLL().replace(/<span>.*?<\/span>/, `<span>${tr('Continuez à défiler', 'Weiter nach unten scrollen', 'Keep scrolling')}</span>`);
+  sg.onclick = () => { const r = run.getBoundingClientRect(); scrollTo({ top: r.top + scrollY + (run.offsetHeight - innerHeight) * .55, behavior: RM.matches ? 'auto' : 'smooth' }); };
   sec.querySelectorAll('.ss-it').forEach(it => { const im = it.querySelector('img'), k = it.querySelector('[data-buy]').dataset.buy; im.setAttribute('role', 'link'); im.tabIndex = 0; const open = () => go('#/acheter/' + k); im.addEventListener('click', open); im.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
   const run = sec.firstElementChild, st = run.firstElementChild, its = [...sec.querySelectorAll('.ss-it')], h = sec.querySelector('.ss-h'), hs = [...h.children], fl = sec.querySelector('.ss-floor'), cue = sec.querySelector('.sc-cue');
   // départs éparpillés (fraction de l’écran) et rotation
