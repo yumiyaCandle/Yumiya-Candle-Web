@@ -1404,10 +1404,6 @@ body[data-view=creer] #creer,body[data-view=journal] #journal,body[data-view=mai
 .hm-range .hw-it.live:hover .hr-halo{opacity:1!important}
 /* Paiement : moyen choisi + confirmation */
 .pay-opt a.sel{box-shadow:inset 0 0 0 2px var(--wine)}
-.pay-ok{margin:16px 0 0;padding:14px 16px;border-radius:var(--r);background:var(--sand);font-size:var(--t3);line-height:1.5}
-.pay-ok[hidden]{display:none}
-.pay-ok input{width:20px;height:20px;margin-top:2px;flex:0 0 auto;accent-color:var(--wine)}
-#co-paid:disabled{opacity:.55;cursor:not-allowed}
 /* Boutique : les bougies se soulèvent au survol et s’ouvrent au clic */
 .ss-it.live img{pointer-events:auto;cursor:pointer;transition:transform .45s var(--ease),filter .45s var(--ease)}
 .ss-it.live img:hover,.ss-it.live img:focus-visible{transform:translateY(-16px) scale(1.06);filter:drop-shadow(0 40px 30px rgba(30,21,18,.25));outline:none}
@@ -2245,9 +2241,9 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 .ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
 .pay span{box-shadow:inset 0 0 0 1px var(--line-2)}.sw-row{min-height:14px}
-.pay-mc{text-align:center;padding:6px 0 4px;margin-top:18px}.pay-mc[hidden]{display:none}.pay-mc>b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--h-m);line-height:1.1}.pay-mc>span{display:block;margin:6px auto 0;max-width:30ch;color:var(--ink-2);font-size:var(--t3);line-height:1.45;text-wrap:balance}
-.pay-fl{position:relative;height:104px;margin-bottom:12px}.pay-fl>i{position:absolute;left:50%;bottom:0;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:#4A3A32}.pay-fl .flame-at{position:absolute;left:50%;top:auto;bottom:14px;width:0;height:0}.pay-fl .glow{width:190px;height:190px;margin:-95px 0 0 -95px}
 .co-steps i{transition:background .5s}.bv-track figure.av{transition:none}
+.pay-q{margin-top:18px;padding:20px 18px 18px;border-radius:var(--r);background:var(--sand);text-align:center}.pay-q[hidden]{display:none}.pay-q>b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--h-m);line-height:1.15}.pay-q>span{display:block;margin:6px 0 16px;color:var(--ink-2);font-size:var(--t3);line-height:1.45;text-wrap:balance}.pay-q .btn+.btn{margin-top:10px}.pay-q strong{white-space:nowrap}
+@media (pointer:coarse){input:not([type=range]),select,textarea{font-size:max(16px,var(--t3))!important}}
 /* Boutique : la suite se devine sous les fiches, sur un fond teinté, avec l’invitation à défiler */
 #collection{padding-bottom:58px!important}.st-show{background:linear-gradient(#EFE7F6,#F8F1F6 34%,#fff 78%)}
 .sh-go{display:flex;justify-content:center;height:0;position:relative;z-index:4}.sh-go .ho-go{position:absolute;top:36px;left:50%;transform:translateX(-50%);bottom:auto;margin:0}
@@ -4417,18 +4413,31 @@ function submitAddress() {
   order._items = cart.slice(); order._sent = false;
   checkoutPay();
 }
-/* Le client part payer : la commande nous est transmise « en attente de paiement » (à vérifier dans TWINT) */
+/* Le site ne peut pas savoir si TWINT a reçu l’argent, et le client ne peut rien déclarer lui-même : la commande reste « en attente de paiement ».
+   Au clic sur TWINT, seule l’équipe reçoit un email (adresse, référence, réponse prête) ; elle confirme au client après avoir vu l’argent dans TWINT. */
+const ATT = 'yumiya_attente';
+const attente = o => { try { o ? localStorage.setItem(ATT, JSON.stringify(o)) : localStorage.removeItem(ATT); } catch (e) {} };
 function sendPending() {
-  if (!order || order._sent) return; order._sent = true;
-  const subj = 'À VÉRIFIER — paiement ' + payMethod + ' — ' + order.reference + ' — ' + order.prenom + ' ' + order.nom + ' — ' + order.montant;
-  const data = Object.assign({}, order, { moyen: payMethod, statut: 'En attente de paiement' }); delete data._items; delete data._sent;
-  sendConfirmation(order, order._items || [], orderTotal);
-  sendForm(Object.assign({ _subject: subj }, data, { _replyto: order.email })).then(ok => {
-    if (!ok) failBox('#pay-warn', subj, data, tr('Votre commande n’a pas pu nous être transmise automatiquement. Envoyez-nous le récapitulatif (déjà rédigé) en un clic.', 'Ihre Bestellung konnte nicht automatisch übermittelt werden. Senden Sie uns die vorbereitete Zusammenfassung mit einem Klick.', 'Your order could not be sent to us automatically. Send us the ready-made summary in one click.'));
-  });
-  cart = []; saveCart(); badge(); renderCart();
+  if (!order) return; const o = order;
+  if (!o._sent) {
+    o._sent = true;
+    const subj = 'EN ATTENTE DE PAIEMENT (à vérifier dans TWINT) — ' + o.reference + ' — ' + o.montant + ' — ' + o.prenom + ' ' + o.nom;
+    const data = Object.assign({}, o, { moyen: payMethod || 'TWINT', statut: 'PAS PAYÉE pour l’instant. Ne rien préparer avant d’avoir vu ' + o.montant + ' avec la référence ' + o.reference + ' dans TWINT.',
+      reponse_si_paye: tr(`Bonjour ${o.prenom}, nous avons bien reçu votre paiement de ${o.montant} (référence ${o.reference}). Votre commande est confirmée : livraison ${eta()}. Merci, l’équipe Yumiya Candle`, `Guten Tag ${o.prenom}, wir haben Ihre Zahlung von ${o.montant} erhalten (Referenz ${o.reference}). Ihre Bestellung ist bestätigt: Lieferung ${eta()}. Danke, Ihr Team von Yumiya Candle`, `Hello ${o.prenom}, we have received your payment of ${o.montant} (reference ${o.reference}). Your order is confirmed: delivery ${eta()}. Thank you, the Yumiya Candle team`) });
+    Object.keys(data).forEach(k => k[0] === '_' && delete data[k]);
+    sendForm(Object.assign({ _subject: subj }, data, { _replyto: o.email })).then(ok => {
+      if (!ok && order === o) failBox('#pay-warn', subj, data, tr('Votre commande n’a pas pu nous être transmise automatiquement. Envoyez-nous le récapitulatif (déjà rédigé) en un clic.', 'Ihre Bestellung konnte nicht automatisch übermittelt werden. Senden Sie uns die vorbereitete Zusammenfassung mit einem Klick.', 'Your order could not be sent to us automatically. Send us the ready-made summary in one click.'));
+    });
+  }
+  attente({ order: o, total: orderTotal, t: Date.now() });
 }
-function checkoutPay() {
+/* Page rechargée pendant que le client était dans TWINT : on lui remontre où en est sa commande (une seule fois, dans les 2 heures) */
+function reprendrePaiement() {
+  let a = null; try { a = JSON.parse(localStorage.getItem(ATT) || 'null'); } catch (e) {}
+  if (!a || !a.order) return; attente(null); if (Date.now() - a.t > 72e5 || !cart.length) return;
+  order = a.order; orderTotal = a.total; checkoutPay(true);
+}
+function checkoutPay(retour) {
   const amt = orderTotal.toFixed(2); payMethod = '';
   Sheet.open({ kind: 'cart', title: tr('Paiement', 'Zahlung'),
     body: `<div class="pane on"><button type="button" class="back" id="co-back">${ICON.back}${tr('Adresse', 'Adresse')}</button><div class="co-steps"><i class="on"></i><i class="on"></i><i></i></div>
@@ -4437,22 +4446,17 @@ function checkoutPay() {
         <a href="${SITE.twint}&amount=${amt}&trxInfo=${encodeURIComponent(order.reference)}" target="_blank" rel="noopener" data-pay="TWINT"><div><b>TWINT</b><span>${tr('Montant et référence déjà remplis', 'Betrag und Referenz bereits ausgefüllt')}</span></div><span>→</span></a>
       </div>
       <div class="ref"><span>${tr('Référence', 'Referenz')}</span><b>${order.reference}</b></div>
-      <div class="pay-mc" id="pay-mc" hidden><div class="pay-fl"><i></i><div class="flame-at" id="pay-flame"></div></div><b>${tr('Merci', 'Danke', 'Thank you')} ${esc(order.prenom)}.</b><span>${tr('Dès que votre paiement arrive, nous nous mettons au travail.', 'Sobald Ihre Zahlung da ist, machen wir uns an die Arbeit.', 'As soon as your payment arrives, we get to work.')}</span></div>
-      <p class="pay-ok" id="pay-ok" hidden>${tr('Nous vérifions chaque paiement nous-mêmes. Votre commande est confirmée et préparée seulement quand nous avons bien reçu', 'Wir prüfen jede Zahlung selbst. Ihre Bestellung wird erst bestätigt und vorbereitet, wenn wir', 'We check every payment ourselves. Your order is confirmed and prepared only once we have received')} <b>${chf(orderTotal)}</b>${tr(' avec la référence', ' mit der Referenz', ' with reference')} <b>${order.reference}</b>${tr('.', ' erhalten haben.', '.')}</p>
+      <div class="pay-q" id="pay-q" hidden><b>${tr('En attente de paiement', 'Zahlung ausstehend', 'Awaiting payment')}</b><span>${tr('Votre commande n’est pas confirmée. Nous la confirmons nous-mêmes par email, seulement après avoir reçu', 'Ihre Bestellung ist nicht bestätigt. Wir bestätigen sie selbst per E-Mail, erst nach Erhalt von', 'Your order is not confirmed. We confirm it ourselves by email, only after receiving')} <strong>${chf(orderTotal)}</strong>${tr(' dans TWINT.', ' in TWINT.', ' in TWINT.')}</span>
+        <button type="button" class="btn block" id="co-keep">${tr('Fermer et garder mon panier', 'Schliessen, Warenkorb behalten', 'Close and keep my bag')}</button><button type="button" class="btn ghost block" id="co-empty">${tr('Vider mon panier', 'Warenkorb leeren', 'Empty my bag')}</button></div>
       <div id="pay-warn" style="display:none;margin-top:14px"></div></div>`,
     foot: `<p class="small" id="pay-foot" style="text-align:center;margin:0">${tr('Payez avec TWINT pour passer commande. Sans paiement, la commande n’existe pas.', 'Bezahlen Sie mit TWINT, um zu bestellen. Ohne Zahlung gibt es keine Bestellung.', 'Pay with TWINT to place your order. Without payment, there is no order.')}</p>`,
     after() {
       $('#co-back').onclick = checkoutAddress;
-      const box = $('#pay-ok');
-      $$('[data-pay]').forEach(a => a.addEventListener('click', () => {
-        payMethod = a.dataset.pay;
-        $$('[data-pay]').forEach(x => x.classList.toggle('sel', x === a));
-        box.hidden = false; sendPending();
-        const mc = $('#pay-mc'); if (mc.hidden) { mc.hidden = false; $$('#sh-body .co-steps i').forEach(i => i.classList.add('on')); const f = makeFlame($('#pay-flame'), { reach: 120 });
-          // la flamme s’allume quand le client revient de TWINT, pas pendant qu’il est ailleurs
-          const feu = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', feu); f.light(350); }; document.addEventListener('visibilitychange', feu); setTimeout(feu, 600); }
-        $('#pay-foot').textContent = tr('Une fois payé, vous pouvez fermer cette fenêtre. Nous vous confirmons la commande par email dès que nous voyons votre paiement.', 'Nach der Zahlung können Sie dieses Fenster schliessen. Wir bestätigen die Bestellung per E-Mail, sobald wir Ihre Zahlung sehen.', 'Once paid, you can close this window. We confirm your order by email as soon as we see your payment.');
-      }));
+      const enAttente = () => { const q = $('#pay-q'), bd = $('#sh-body'); q.hidden = false; requestAnimationFrame(() => { bd.scrollTop = bd.scrollHeight; }); $('#pay-foot').textContent = tr('Déjà payé ? Ne payez pas une deuxième fois : nous vous écrivons dès que nous voyons votre paiement.', 'Schon bezahlt? Bitte nicht nochmals bezahlen: Wir schreiben Ihnen, sobald wir Ihre Zahlung sehen.', 'Already paid? Please do not pay twice: we will write as soon as we see your payment.'); };
+      if (retour) enAttente();
+      $$('[data-pay]').forEach(a => a.addEventListener('click', () => { payMethod = a.dataset.pay; a.classList.add('sel'); sendPending(); enAttente(); }));
+      $('#co-keep').onclick = () => { attente(null); Sheet.close(); };
+      $('#co-empty').onclick = () => { attente(null); cart = []; saveCart(); badge(); renderCart(); Sheet.close(); };
     } });
 }
 function copyAmount() {
@@ -4460,32 +4464,6 @@ function copyAmount() {
   const done = ok => toast(ok ? tr('Montant copié : ', 'Betrag kopiert: ') + chf(orderTotal) : tr('Montant à régler : ', 'Zu zahlender Betrag: ') + chf(orderTotal));
   if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(() => done(true)).catch(() => done(false)); else done(false);
 }
-/* Email de confirmation au client, dans sa langue (EmailJS : appel direct à l’API, sans bibliothèque) */
-let confirmSent = '';
-function sendConfirmation(o, items, total) {
-  const E = SITE.emailjs; if (!E || !E.publicKey || !E.serviceId || !E.templateId || confirmSent === o.reference) return Promise.resolve(false);
-  confirmSent = o.reference;
-  const rows = items.map(i => { const p = prodOf(i.key); return `<tr><td style="padding:10px 0;border-bottom:1px solid #eee">${esc(pick(p.name))}${i.label ? ' <span style="color:#857">· ' + esc(i.label) + '</span>' : ''} × ${i.qty}</td><td style="padding:10px 0;border-bottom:1px solid #eee;text-align:right;white-space:nowrap">${chf(i.price * i.qty)}</td></tr>`; }).join('');
-  const amt = total.toFixed(2), twint = SITE.twint + '&amount=' + amt + '&trxInfo=' + encodeURIComponent(o.reference);
-  const params = {
-    to_email: o.email, to_name: o.prenom, reply_to: SITE.email, reference: o.reference,
-    subject: tr('Votre commande Yumiya Candle ' + o.reference, 'Ihre Bestellung bei Yumiya Candle ' + o.reference, 'Your Yumiya Candle order ' + o.reference),
-    title: tr('Commande reçue, ' + o.prenom, 'Bestellung erhalten, ' + o.prenom, 'Order received, ' + o.prenom),
-    intro: tr('Votre commande est en attente de paiement. Nous vérifions la réception de votre paiement, puis nous vous écrivons pour la confirmer et préparons vos bougies à la main.', 'Ihre Bestellung wartet auf die Zahlung. Wir prüfen den Zahlungseingang, bestätigen sie Ihnen dann per E-Mail und bereiten Ihre Kerzen von Hand vor.', 'Your order is awaiting payment. We check that your payment has arrived, then write to confirm it and prepare your candles by hand.'),
-    items_html: rows, shipping: chf(SITE.shipping), total: chf(total),
-    label_shipping: tr('Livraison (Suisse)', 'Versand (Schweiz)', 'Delivery (Switzerland)'), label_total: 'Total', label_ref: tr('Référence', 'Referenz', 'Reference'),
-    address: `${esc(o.prenom)} ${esc(o.nom)}<br>${esc(o.adresse)}<br>${esc(o.npa)} ${esc(o.ville)}`, label_address: tr('Adresse de livraison', 'Lieferadresse', 'Delivery address'),
-    gift: o.message_cadeau ? `<p style="margin:0 0 6px;color:#857;font-size:13px">${tr('Message cadeau', 'Geschenknachricht', 'Gift message')}</p><p style="margin:0 0 24px;font-style:italic">« ${esc(o.message_cadeau)} »</p>` : '',
-    pay_title: tr('Pas encore payé ?', 'Noch nicht bezahlt?', 'Not paid yet?'),
-    pay_text: tr('Sans paiement, la commande n’est pas envoyée. Réglez ' + chf(total) + ' par TWINT, avec la référence ' + o.reference + '.', 'Ohne Zahlung wird nichts versandt. Bezahlen Sie ' + chf(total) + ' mit TWINT, mit der Referenz ' + o.reference + '.', 'Without payment, nothing is shipped. Pay ' + chf(total) + ' with TWINT, with reference ' + o.reference + '.'),
-    twint_url: twint, sumup_url: '', label_twint: tr('Payer avec TWINT', 'Mit TWINT bezahlen', 'Pay with TWINT'), label_card: tr('Payer par carte', 'Per Karte bezahlen', 'Pay by card'),
-    eta: tr('Livraison prévue ' + eta() + ' après réception du paiement.', 'Voraussichtliche Lieferung ' + eta() + ' nach Zahlungseingang.', 'Expected delivery ' + eta() + ' after payment.'),
-    outro: tr('Une question ? Répondez simplement à cet email.', 'Eine Frage? Antworten Sie einfach auf diese E-Mail.', 'A question? Just reply to this email.')
-  };
-  return fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: E.serviceId, template_id: E.templateId, user_id: E.publicKey, template_params: params }) })
-    .then(r => r.ok).catch(() => false);
-}
-
 /* ═══════════════ ENVOI (Formspree, 2 essais, puis email prérempli) ═══════════════ */
 function sendForm(data) {
   const fd = () => { const f = new FormData(); Object.keys(data).forEach(k => { if (data[k] != null && data[k] !== '') f.append(k, data[k]); }); return f; };
@@ -5581,6 +5559,7 @@ $('#yr').textContent = new Date().getFullYear();
 (function closingFlame() { const host = $('#close-flame'), f = makeFlame(host); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { f.light(300); o.disconnect(); } }), { threshold: .5 }).observe(host.parentElement); })();
 // lien direct vers une fiche : …#p/lav
 heroOut();
+reprendrePaiement();
 route(false);
 addEventListener('popstate', () => { if (!/^#p\//.test(location.hash)) { navDepth = Math.max(0, navDepth - 1); route(false, true); } });
 if (/^#p\/\w+/.test(location.hash)) { const k = location.hash.slice(3); if (PP[k]) setTimeout(() => openPage(k, false), 300); }
