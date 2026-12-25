@@ -2238,6 +2238,8 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 }
 .ft-top ul{grid-template-columns:minmax(0,1fr)}@media (max-width:374px){.ft-top{column-gap:14px}.ft li a,.ft li button{white-space:normal;text-align:left;hyphens:auto}}
 @media (hover:none){.card:hover{box-shadow:0 0 0 1px rgba(30,21,18,.07)}}
+body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
+.ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
 .pay span{box-shadow:inset 0 0 0 1px var(--line-2)}.sw-row{min-height:14px}
 /* Boutique : la suite se devine sous les fiches, sur un fond teinté, avec l’invitation à défiler */
 #collection{padding-bottom:58px!important}.st-show{background:linear-gradient(#EFE7F6,#F8F1F6 34%,#fff 78%)}
@@ -5072,7 +5074,7 @@ function renderBuy(keep) {
   const k = BUY.k, p = PRODUCTS[k], el = $('#acheter'), y = scrollY, wasOn = keep && $('#bv-sum') && $('#bv-sum').classList.contains('on');
   const imgs = buyImgs(k, BUY.color);
   const fig = (s, i) => `<figure class="${isCut(s) ? 'cut' : 'ph'}${i ? '' : ' on'}"><img src="${s}" alt="${esc(pick(p.full))}"/></figure>`;
-  const opt = x => { const q = PRODUCTS[x]; return `<button type="button" role="radio" aria-checked="${x === k}" data-bm="${x}" aria-label="${esc(pick(q.name))}, ${chf(q.price)}"><img src="${x === 'tulip' ? TULIP_IMG.Violet : q.cut}" alt=""/>${pick(q.name)}</button>`; };
+  const opt = x => { const q = PRODUCTS[x]; return `<button type="button" role="radio" aria-checked="${x === k}" data-bm="${x}" aria-label="${esc(pick(q.name))}, ${chf(q.price)}"><img src="${x === k ? imgs[0] : x === 'tulip' ? TULIP_IMG.Violet : q.cut}" alt=""/>${pick(q.name)}</button>`; };
   const step = (n, b, t, body, note = '') => `<div class="bv-step"><h2><b>${b}</b> ${t}</h2>${note}${body}</div>`;
   el.innerHTML = `<div class="wrap bv">
     <button type="button" class="bv-back" id="bv-back">${ICON.back}<span>${tr('Retour', 'Zurück', 'Back')}</span></button>
@@ -5121,7 +5123,10 @@ function renderBuy(keep) {
   $('#bv-add').onclick = e => { addToCart(k, BUY.qty, p.colors ? BUY.color : null); addedBtn(e.currentTarget); };
   // la barre de résumé glisse quand on descend dans la page
   const sum = $('#bv-sum'), top = el.querySelector('.bv-top');
-  new IntersectionObserver(([en]) => sum.classList.toggle('on', !en.isIntersecting && VIEW === 'acheter')).observe(top);
+  // et s’efface devant le pied de page, pour ne rien y cacher
+  let bas = true, pied = false; const show = () => sum.classList.toggle('on', !bas && !pied && VIEW === 'acheter');
+  new IntersectionObserver(([en]) => { bas = en.isIntersecting; show(); }).observe(top);
+  const oF = new IntersectionObserver(([en]) => { if (!sum.isConnected) return oF.disconnect(); pied = en.isIntersecting; show(); }, { rootMargin: '0px 0px -90px 0px' }); oF.observe($('footer'));
 }
 function countTo(el, to) {
   const from = parseFloat(el.textContent) || 0; if (RM.matches) { el.textContent = chf(to); return; }
@@ -5434,7 +5439,7 @@ function homeRange() {
 // 3. Une galerie qui glisse de côté pendant qu’on descend
 function homeGallery() {
   const sec = $('#hm-gal');
-  const items = [['img/p-lav.webp', tr('Lavande', 'Lavendel', 'Lavender'), 'lav'], ['img/p-aut.webp', tr('Automne', 'Herbst', 'Autumn'), 'aut'], ['img/tulipes.webp', tr('Tulipe', 'Tulpe', 'Tulip'), 'tulip'], ['img/soon-ginger.webp', pick(PRODUCTS.ginger.name), 'ginger'], ['img/soon-bear.webp', pick(PRODUCTS.bear.name), 'bear'], ['img/tulipe-rose.webp', tr('Le printemps, toute l’année', 'Frühling, das ganze Jahr', 'Spring, all year long'), '']];
+  const items = [['img/p-lav.webp', tr('Lavande', 'Lavendel', 'Lavender'), 'lav'], ['img/p-aut.webp', tr('Automne', 'Herbst', 'Autumn'), 'aut'], ['img/tulipes.webp', tr('Tulipe', 'Tulpe', 'Tulip'), 'tulip'], ['img/soon-ginger.webp', pick(PRODUCTS.ginger.name), 'ginger'], ['img/soon-bear.webp', pick(PRODUCTS.bear.name), 'bear'], ['img/tulipe-rose.webp', tr('Tulipe rose', 'Tulpe Rosa', 'Pink Tulip'), 'tulip']];
   sec.innerHTML = `<div class="hg-run"><div class="hg-stick">
       <div class="wrap hg-head"><h2 class="hg-h" id="hg-t">${tr('Chez vous,', 'Bei Ihnen,', 'At home,')} <em>${tr('elles prennent vie.', 'erwachen sie zum Leben.', 'they come alive.')}</em></h2></div>
       <div class="hg-track">${items.map(([s, l, k]) => `<figure class="hg-card"><img src="${s}" alt="${esc(l)}" loading="lazy"/><figcaption><b>${l}</b>${k ? `<button type="button" class="hg-buy" data-buy="${k}">${tr('Acheter', 'Kaufen', 'Buy')} ›</button>` : ''}</figcaption></figure>`).join('')}</div>
