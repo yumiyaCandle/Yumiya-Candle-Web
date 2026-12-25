@@ -2245,6 +2245,9 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 .ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
 .pay span{box-shadow:inset 0 0 0 1px var(--line-2)}.sw-row{min-height:14px}
+.pay-mc{text-align:center;padding:6px 0 4px;margin-top:18px}.pay-mc[hidden]{display:none}.pay-mc>b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--h-m);line-height:1.1}.pay-mc>span{display:block;margin:6px auto 0;max-width:30ch;color:var(--ink-2);font-size:var(--t3);line-height:1.45;text-wrap:balance}
+.pay-fl{position:relative;height:104px;margin-bottom:12px}.pay-fl>i{position:absolute;left:50%;bottom:0;width:3px;height:16px;margin-left:-1.5px;border-radius:2px;background:#4A3A32}.pay-fl .flame-at{position:absolute;left:50%;top:auto;bottom:14px;width:0;height:0}.pay-fl .glow{width:190px;height:190px;margin:-95px 0 0 -95px}
+.co-steps i{transition:background .5s}.bv-track figure.av{transition:none}
 /* Boutique : la suite se devine sous les fiches, sur un fond teinté, avec l’invitation à défiler */
 #collection{padding-bottom:58px!important}.st-show{background:linear-gradient(#EFE7F6,#F8F1F6 34%,#fff 78%)}
 .sh-go{display:flex;justify-content:center;height:0;position:relative;z-index:4}.sh-go .ho-go{position:absolute;top:36px;left:50%;transform:translateX(-50%);bottom:auto;margin:0}
@@ -4434,6 +4437,7 @@ function checkoutPay() {
         <a href="${SITE.twint}&amount=${amt}&trxInfo=${encodeURIComponent(order.reference)}" target="_blank" rel="noopener" data-pay="TWINT"><div><b>TWINT</b><span>${tr('Montant et référence déjà remplis', 'Betrag und Referenz bereits ausgefüllt')}</span></div><span>→</span></a>
       </div>
       <div class="ref"><span>${tr('Référence', 'Referenz')}</span><b>${order.reference}</b></div>
+      <div class="pay-mc" id="pay-mc" hidden><div class="pay-fl"><i></i><div class="flame-at" id="pay-flame"></div></div><b>${tr('Merci', 'Danke', 'Thank you')} ${esc(order.prenom)}.</b><span>${tr('Dès que votre paiement arrive, nous nous mettons au travail.', 'Sobald Ihre Zahlung da ist, machen wir uns an die Arbeit.', 'As soon as your payment arrives, we get to work.')}</span></div>
       <p class="pay-ok" id="pay-ok" hidden>${tr('Nous vérifions chaque paiement nous-mêmes. Votre commande est confirmée et préparée seulement quand nous avons bien reçu', 'Wir prüfen jede Zahlung selbst. Ihre Bestellung wird erst bestätigt und vorbereitet, wenn wir', 'We check every payment ourselves. Your order is confirmed and prepared only once we have received')} <b>${chf(orderTotal)}</b>${tr(' avec la référence', ' mit der Referenz', ' with reference')} <b>${order.reference}</b>${tr('.', ' erhalten haben.', '.')}</p>
       <div id="pay-warn" style="display:none;margin-top:14px"></div></div>`,
     foot: `<p class="small" id="pay-foot" style="text-align:center;margin:0">${tr('Payez avec TWINT pour passer commande. Sans paiement, la commande n’existe pas.', 'Bezahlen Sie mit TWINT, um zu bestellen. Ohne Zahlung gibt es keine Bestellung.', 'Pay with TWINT to place your order. Without payment, there is no order.')}</p>`,
@@ -4444,6 +4448,9 @@ function checkoutPay() {
         payMethod = a.dataset.pay;
         $$('[data-pay]').forEach(x => x.classList.toggle('sel', x === a));
         box.hidden = false; sendPending();
+        const mc = $('#pay-mc'); if (mc.hidden) { mc.hidden = false; $$('#sh-body .co-steps i').forEach(i => i.classList.add('on')); const f = makeFlame($('#pay-flame'), { reach: 120 });
+          // la flamme s’allume quand le client revient de TWINT, pas pendant qu’il est ailleurs
+          const feu = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', feu); f.light(350); }; document.addEventListener('visibilitychange', feu); setTimeout(feu, 600); }
         $('#pay-foot').textContent = tr('Une fois payé, vous pouvez fermer cette fenêtre. Nous vous confirmons la commande par email dès que nous voyons votre paiement.', 'Nach der Zahlung können Sie dieses Fenster schliessen. Wir bestätigen die Bestellung per E-Mail, sobald wir Ihre Zahlung sehen.', 'Once paid, you can close this window. We confirm your order by email as soon as we see your payment.');
       }));
     } });
@@ -5132,7 +5139,7 @@ function renderBuy(keep) {
   $('#bv-back').onclick = () => { if (navDepth > 0) history.back(); else go('#/boutique'); };
   // choix
   $$('#acheter [data-bm]').forEach(b => b.onclick = () => { const x = b.dataset.bm; if (x === BUY.k) return; haptic(); BUY = { k: x, color: 0, qty: BUY.qty }; try { history.replaceState(null, '', location.pathname + '#/acheter/' + x); } catch (e) {} ROUTE = location.hash; renderBuy(true); });
-  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { BUY.color = +b.dataset.bc; haptic(); renderBuy(true); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
+  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true); if (av) couler(av); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
   $$('#acheter [data-bq]').forEach(b => b.onclick = () => { BUY.qty = +b.dataset.bq; haptic(); $$('#acheter [data-bq]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     $('#bv-sum .bv-sl span').textContent = `${BUY.qty} × ${chf(p.price)} · ${tr('livraison', 'Versand', 'shipping')} 8.90 CHF`; countTo($('#bv-tot'), p.price * BUY.qty); });
   $('#bv-add').onclick = e => { addToCart(k, BUY.qty, p.colors ? BUY.color : null); addedBtn(e.currentTarget); };
@@ -5142,6 +5149,19 @@ function renderBuy(keep) {
   let bas = true, pied = false; const show = () => sum.classList.toggle('on', !bas && !pied && VIEW === 'acheter');
   new IntersectionObserver(([en]) => { bas = en.isIntersecting; show(); }).observe(top);
   const oF = new IntersectionObserver(([en]) => { if (!sum.isConnected) return oF.disconnect(); pied = en.isIntersecting; show(); }, { rootMargin: '0px 0px -90px 0px' }); oF.observe($('footer'));
+}
+// nouveau coloris : il monte du bas vers le haut, comme de la cire qu’on verse, par-dessus l’ancien
+function couler(av) {
+  const tk = $('#bv-track'), ap = tk && tk.querySelector('figure.on'); if (!ap || RM.matches) return;
+  const im = ap.querySelector('img'), old = av.cloneNode(true); old.className = 'cut on av'; old.style.cssText = ''; old.setAttribute('aria-hidden', 'true'); tk.prepend(old); ap.style.opacity = 0;
+  const bord = (y, k, b) => `polygon(0% ${b}%,` + Array.from({ length: 13 }, (_, i) => `${(i / 12 * 100).toFixed(1)}% ${(y + Math.sin(i / 12 * 6.28 + k) * 1.8).toFixed(2)}%`).join(',') + `,100% ${b}%)`;
+  const go = () => {
+    if (!ap.isConnected) return; ap.style.transition = 'none'; ap.style.opacity = '';
+    const T = { duration: 950, easing: 'cubic-bezier(.45,.05,.25,1)', fill: 'both' }, U = [[102, 0], [76, 1.6], [50, 3.2], [24, 4.8], [-4, 6.4]];
+    const a = ap.animate(U.map(([y, k]) => ({ clipPath: bord(y, k, 100) })), T); old.animate(U.map(([y, k]) => ({ clipPath: bord(y, k, 0) })), T);
+    a.finished.then(() => { a.cancel(); old.remove(); ap.style.transition = ''; }).catch(() => old.remove());
+  };
+  (im.decode ? im.decode() : Promise.resolve()).then(go, go);
 }
 function countTo(el, to) {
   const from = parseFloat(el.textContent) || 0; if (RM.matches) { el.textContent = chf(to); return; }
