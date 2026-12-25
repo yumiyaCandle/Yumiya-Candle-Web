@@ -3860,7 +3860,7 @@ function cfgSummary(plain) {
   return plain ? lines.map(l => l[0] + ' : ' + l[1]).join(' · ') : lines.map(l => `<span><em>${l[0]}</em> — ${esc(l[1])}</span>`).join('<br/>');
 }
 let C3 = null, C3ok = false, cfgT = 0;
-const TULIP_IMG = { 'Violet': 'img/tulip-hq-violet.webp', 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rose.webp' };
+const TULIP_IMG = { 'Violet': 'img/tulip-hq-violet.webp', 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rouge-bleu.webp' };
 function cfgApply() {
   const au = $('#cfg-aura'); if (au && au.dataset.s !== CFG.scent) { const first = !au.dataset.s; au.dataset.s = CFG.scent; au.style.backgroundColor = SC_COL[CFG.scent]; if (!first && !RM.matches) au.animate([{ transform: 'scale(.7)', opacity: .2 }, { transform: 'scale(1.12)', opacity: 1, offset: .55 }, { transform: 'none', opacity: .75 }], { duration: 900, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
   if (!OPT.topping.some(o => o[0] === CFG.topping)) CFG.topping = 'fouettee';
@@ -3967,7 +3967,7 @@ function bspMini() {
 const PP = {
   lav: { amb: 'img/p-lav.webp', hl: ['img/p-lav.webp', 'img/cut-lav.webp', 'img/tulipe-rose.webp', 'img/soon-bear.webp'], burn: 12, weight: 90 },
   aut: { amb: 'img/p-aut.webp', hl: ['img/p-aut.webp', 'img/cut-aut.webp', 'img/tulipes.webp', 'img/soon-ginger.webp'], burn: 12, weight: 90 },
-  tulip: { amb: 'img/tulipes.webp', hl: ['img/tulipes.webp', 'img/tulip-hq-violet.webp', 'img/tulipe-rose.webp', 'img/tulip-hq-corail.webp'], burn: 0, weight: 0, cut: 'img/tulip-hq-violet.webp', looks: { 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rose.webp', 'Violet': 'img/tulip-hq-violet.webp' } },
+  tulip: { amb: 'img/tulipes.webp', hl: ['img/tulipes.webp', 'img/tulip-hq-violet.webp', 'img/tulipe-rose.webp', 'img/tulip-hq-corail.webp'], burn: 0, weight: 0, cut: 'img/tulip-hq-violet.webp', looks: { 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rouge-bleu.webp', 'Violet': 'img/tulip-hq-violet.webp' } },
   ginger: { amb: 'img/soon-ginger.webp', hl: ['img/soon-ginger.webp', 'img/ginger-brown.webp', 'img/ginger-cream.webp', 'img/ginger-grey.webp'], burn: 0, weight: 0, looks: { 'Chocolat': 'img/ginger-brown.webp', 'Crème': 'img/ginger-cream.webp', 'Beige': 'img/ginger-grey.webp' } },
   bear: { amb: 'img/soon-bear.webp', hl: ['img/soon-bear.webp', 'img/bear-pink.webp', 'img/bear-lilac.webp', 'img/bear-blue.webp'], burn: 0, weight: 0, looks: { 'Rose': 'img/bear-pink.webp', 'Lilas': 'img/bear-lilac.webp', 'Bleu': 'img/bear-blue.webp' } }
 };
@@ -5080,7 +5080,7 @@ function renderBuy(keep) {
     <div class="bv-grid">
       <div class="bv-gal"><div class="bv-stage" style="--tint:${p.tint}"><div class="bv-track" id="bv-track">${imgs.map(fig).join('')}</div>
         <button type="button" class="paddle bv-pv" aria-label="${tr('Précédent', 'Zurück', 'Previous')}">${ICON.back}</button><button type="button" class="paddle bv-nx" aria-label="${tr('Suivant', 'Weiter', 'Next')}">${ICON.back}</button></div>
-        <div class="bv-dots" id="bv-dots">${imgs.map((_, i) => `<button type="button" aria-label="${i + 1}"${i ? '' : ' class="on"'}></button>`).join('')}</div>${p.colors && noPhoto(k, BUY.color) ? `<p class="bv-cap">${tr('Photo du coloris', 'Foto der Farbe', 'Photo of the colour')} ${noPhoto(k, BUY.color)}. ${tr('La vôtre sera', 'Ihre Kerze:', 'Yours will be')} ${pick(p.colors[BUY.color].n).toLowerCase()}.</p>` : ''}</div>
+        <div class="bv-dots" id="bv-dots">${imgs.map((_, i) => `<button type="button" aria-label="${i + 1}"${i ? '' : ' class="on"'}></button>`).join('')}</div>${k === 'tulip' && p.colors[BUY.color].n[0] === 'Rouge & Bleu clair' ? `<p class="bv-cap">${tr('Aperçu du coloris, réalisé d’après la photo de la Rose.', 'Farbvorschau, nach dem Foto der Farbe Rosa erstellt.', 'Colour preview, made from the photo of the pink one.')}</p>` : ''}</div>
       <div class="bv-steps">
         ${p.colors ? step(2, tr('Coloris.', 'Farbe.', 'Colour.'), p.fig ? tr('Lequel vous fait craquer ?', 'Welche gefällt Ihnen am besten?', 'Which one do you love?') : tr('Choisissez votre bouquet.', 'Wählen Sie Ihren Strauss.', 'Pick your bouquet.'), `<div class="bv-sw" role="radiogroup">${p.colors.map((c, i) => `<button type="button" role="radio" aria-checked="${i === BUY.color}" data-bc="${i}"><span class="bv-dot">${c.c.map(x => `<i style="background:${x}"></i>`).join('')}</span>${pick(c.n)}</button>`).join('')}</div>`) : ''}
         ${step(p.colors ? 3 : 2, tr('Quantité.', 'Menge.', 'Quantity.'), tr('Combien en voulez-vous ?', 'Wie viele möchten Sie?', 'How many would you like?'), `<div class="bv-qty" role="radiogroup">${[1, 2, 3, 4].map(n => `<button type="button" role="radio" aria-checked="${n === BUY.qty}" data-bq="${n}"><b>${n}</b><small>${chf(p.price * n)}</small></button>`).join('')}</div>`)}
