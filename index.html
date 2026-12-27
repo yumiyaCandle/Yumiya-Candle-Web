@@ -1964,8 +1964,8 @@ body[data-view=panier] .closing{display:none}
 .birth-stick .chap{transition:opacity .4s,visibility .4s}.birth-stick.end .chap{opacity:0;visibility:hidden}
 /* noms sous les icônes de l’en-tête */
 .hd-act .icon-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:48px;height:48px;padding:0 4px;border-radius:12px;position:relative}
-.hd-act .icon-btn svg{width:20px;height:20px}.hd-act .icon-btn em{font-style:normal;font-size:.66rem;line-height:1.2;font-weight:500;letter-spacing:.01em;white-space:nowrap}
-.hd-act .icon-btn b{left:50%;right:auto;top:1px;margin-left:3px;z-index:1}
+.hd-act .icon-btn svg{width:23px;height:23px}
+.hd-act .icon-btn b{left:50%;right:auto;top:4px;margin-left:3px;z-index:1}
 @media (max-width:900px){.hd-act .icon-btn.favb,.hd-act .icon-btn:not(.burger).favb{display:none}.hd-act{gap:0}}
 @media (min-width:901px){.hd-act .icon-btn.burger{display:none}}
 /* champs vérifiés en direct */
@@ -1990,7 +1990,6 @@ body[data-view=panier] .closing{display:none}
 @media (max-width:374px){.brand small{letter-spacing:.06em}.hd-act .icon-btn{min-width:44px;padding:0 2px}}
 /* recherche */
 /* la loupe s’étire en barre de recherche, puis se replie en loupe */
-.hd-act #sr-btn svg{width:23px;height:23px}
 .hd.cherche .hd-bar>*{pointer-events:none}.hd.cherche #sr-btn{visibility:hidden}@media (min-width:901px){.hd.cherche .hd-bar>.brand{pointer-events:auto}}
 .sx{position:fixed;z-index:52;margin:0;height:46px;color:var(--ink)}
 /* la barre est faite de trois morceaux : deux bouts ronds qui glissent, un milieu qui s’étire. Rien n’est redessiné, l’écran ne fait que déplacer. */
@@ -2321,9 +2320,9 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
     <div class="hd-act">
       <div class="lang desk" role="group" aria-label="Langue / Sprache / Language"><button type="button" data-lang="fr" aria-pressed="true"><span>FR</span></button><button type="button" data-lang="de" aria-pressed="false"><span>DE</span></button><button type="button" data-lang="en" aria-pressed="false"><span>EN</span></button></div>
       <button type="button" class="icon-btn" id="sr-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button type="button" class="icon-btn favb" id="fav-btn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><em>Favoris</em><b id="fav-n">0</b></button>
-      <button type="button" class="icon-btn bag" id="bag-btn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><em>Panier</em><b id="bag-n">0</b></button>
-      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><em>Menu</em></button>
+      <button type="button" class="icon-btn favb" id="fav-btn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><b id="fav-n">0</b></button>
+      <button type="button" class="icon-btn bag" id="bag-btn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><b id="bag-n">0</b></button>
+      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -3368,7 +3367,7 @@ function applyLang() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   $('#bag-btn').setAttribute('aria-label', tr('Panier', 'Warenkorb'));
   $('#fav-btn').setAttribute('aria-label', tr('Mes favoris', 'Meine Favoriten'));
-  $('#sr-btn').setAttribute('aria-label', tr('Chercher', 'Suchen', 'Search')); $('#sr-btn').setAttribute('aria-expanded', 'false'); $('#fav-btn em').textContent = tr('Favoris', 'Favoriten', 'Saved'); $('#bag-btn em').textContent = tr('Panier', 'Warenkorb', 'Bag');
+  $('#sr-btn').setAttribute('aria-label', tr('Chercher', 'Suchen', 'Search')); $('#sr-btn').setAttribute('aria-expanded', 'false'); $('#fav-btn').setAttribute('aria-label', tr('Favoris', 'Favoriten', 'Saved')); $('#bag-btn').setAttribute('aria-label', tr('Panier', 'Warenkorb', 'Bag'));
   $('#sh-x').setAttribute('aria-label', tr('Fermer', 'Schliessen'));
 }
 function setLang(l) { try { localStorage.setItem('yumiya_lang', l); } catch (e) {} location.reload(); }
