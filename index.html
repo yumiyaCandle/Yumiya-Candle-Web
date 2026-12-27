@@ -1962,6 +1962,47 @@ body[data-view=panier] .closing{display:none}
 .birth-stick.end .birth-bar{background:rgba(58,28,36,.14)}.birth-stick.end .birth-bar i{background:var(--lav)}.birth-stick.end .chap li,.birth-stick.end .chap li.on{color:var(--ink)}
 @media (min-width:901px){.fin-g{box-sizing:border-box;width:100%;max-width:none;padding:120px var(--gut) 40px clamp(420px,34vw,620px);gap:26px clamp(16px,2vw,48px)}.fin-g button{width:clamp(125px,14.5vw,170px)}}
 .birth-stick .chap{transition:opacity .4s,visibility .4s}.birth-stick.end .chap{opacity:0;visibility:hidden}
+/* noms sous les icônes de l’en-tête */
+.hd-act .icon-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:auto;min-width:48px;height:48px;padding:0 4px;border-radius:12px;position:relative}
+.hd-act .icon-btn svg{width:20px;height:20px}.hd-act .icon-btn em{font-style:normal;font-size:.66rem;line-height:1.2;font-weight:500;letter-spacing:.01em;white-space:nowrap}
+.hd-act .icon-btn b{left:50%;right:auto;top:1px;margin-left:3px;z-index:1}
+@media (max-width:900px){.hd-act .icon-btn.favb,.hd-act .icon-btn:not(.burger).favb{display:none}.hd-act{gap:0}}
+@media (min-width:901px){.hd-act .icon-btn.burger{display:none}}
+/* champs vérifiés en direct */
+.fld.ok input,.light-form .fld.ok input,.nw .fld.ok input{box-shadow:inset 0 0 0 1.5px #3E8A5C;padding-right:44px}
+.fld.ok::after{content:'';position:absolute;right:14px;top:19px;width:20px;height:20px;border-radius:50%;background:#3E8A5C url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.4l2.7 2.6L14 7.4'/%3E%3C/svg%3E");animation:fldOk .35s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+@keyframes fldOk{from{transform:scale(0)}}
+.fld-tip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:var(--t1);color:var(--ink-2)}
+.fld-tip button{min-height:36px;padding:0 12px;border-radius:999px;font-size:var(--t2);font-weight:600;color:var(--lav-h);background:var(--lav-50)}
+.co-ville input{transition:background .8s}.co-ville.flash input{background:#DDEFE3!important;transition:none}
+.co-note{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0;font-size:var(--t2);color:var(--ink-2)}.co-note button{min-height:36px;font-weight:600;color:var(--lav-h);text-decoration:underline;text-underline-offset:3px}
+.news{flex-wrap:wrap}.news-m{flex:1 0 100%;margin:0;font-size:var(--t1);color:#B3261E}.news-m:empty{display:none}.news-m button{color:inherit;font-weight:600;text-decoration:underline;min-height:36px}
+.nw-form .fld .msg{color:#B3261E}
+/* vus récemment */
+.vus{margin-top:clamp(40px,6vw,72px);padding-top:28px;border-top:1px solid var(--line)}.vus h2{font-family:var(--serif);font-weight:400;font-size:var(--t7);margin:0 0 18px}
+.vus-l{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,170px);gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--gut)*-1);padding:2px var(--gut)}.vus-l::-webkit-scrollbar{display:none}
+.vus-l button{text-align:left}.vus-l span{display:block;position:relative;aspect-ratio:1;border-radius:var(--r);background:var(--tint);overflow:hidden}.vus .vus-l img{position:absolute;inset:11% 9%;width:82%;height:78%;max-width:none;margin:0;opacity:1;border-radius:0;object-fit:contain;transition:transform .5s var(--ease)}.vus-l button:hover img{transform:scale(1.05)}
+.vus-l b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--t5);line-height:1.15;margin-top:8px}.vus-l small{font-size:var(--t2);color:var(--ink-2)}
+#sh-body .vus-l{margin:0 0 8px;padding:2px 0}#sh-body .vus{margin:0;padding:6px 0 0;border:0}#sh-body .vus h2{font-size:var(--t6);margin-bottom:12px}.empty .vus-l{justify-content:center}
+@media (max-width:900px){#sr-r{min-height:66svh}}
+@media (max-width:480px){.hd .hd-bar{padding-left:14px!important;padding-right:8px!important;gap:6px}.brand{gap:8px;letter-spacing:.1em}.brand img{width:38px;height:38px}.brand small{font-size:.5rem;letter-spacing:.14em}}
+@media (max-width:340px){.hd .brand>span{display:none}}
+.nav a{white-space:nowrap}@media (min-width:901px) and (max-width:1023px){.hd .nav{gap:0}.hd .nav a{padding-inline:.5rem}.hd-act .icon-btn{min-width:44px;padding:0 2px}.lang button{padding-inline:.35rem}.hd-bar{gap:.4rem}.brand small{letter-spacing:.1em}}
+@media (max-width:374px){.brand small{letter-spacing:.06em}.hd-act .icon-btn{min-width:44px;padding:0 2px}}
+/* recherche */
+.sr-f{position:sticky;top:0;z-index:2;background:var(--paper);padding:2px 0 12px}.sr-f input{width:100%;height:54px;padding:0 16px 0 46px;border-radius:999px;font-size:1rem;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A52A8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") 15px 50%/21px no-repeat;box-shadow:inset 0 0 0 1px var(--line-2);appearance:none;-webkit-appearance:none}.sr-f input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--lav)}
+.sr-h{margin:16px 0 8px;font-size:var(--t2);color:var(--ink-2)}.sr-h b{color:var(--ink)}
+.sr-l{list-style:none;margin:0;padding:0}.sr-l button{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}
+.sr-l i{display:grid;place-items:center;width:58px;height:58px;border-radius:var(--r);background:var(--tint,var(--lav-50));color:var(--lav-h);overflow:hidden}.sr-l i{position:relative}.sr-l i img,.mini-l .ci-img img{position:absolute;inset:9%;width:82%!important;height:82%!important;max-width:none;margin:0;transform:none;object-fit:contain}.mini-l .ci-img{position:relative}.sr-l i svg{width:22px;height:22px}
+.sr-l b{display:block;font-weight:600;font-size:var(--t4);line-height:1.3}.sr-l small{font-size:var(--t2);color:var(--ink-2)}.sr-l em{font-style:normal;font-size:var(--t3);white-space:nowrap}
+.sr-c{display:flex;flex-wrap:wrap;gap:8px}.sr-c button{min-height:44px;padding:0 16px;border-radius:999px;font-size:var(--t3);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2)}
+/* total complet dès le début */
+.mini-t{flex-direction:column;gap:5px}.mini-t div{display:flex;justify-content:space-between;color:var(--ink-2);font-size:var(--t2)}.mini-t .tt{color:var(--ink);font-size:var(--t4)}
+.bv-tot span{white-space:nowrap}
+@media (max-width:480px){.bv-sum-in img{display:none}.bv-tot{margin-left:0;align-items:flex-start;flex:1;min-width:0}}
+.cf-bar{display:none}@media (max-width:900px){.cf-bar{position:fixed;z-index:44;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:#FBF8F4;border-top:1px solid var(--line);transform:translate3d(0,110%,0);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}.cf-bar.on{transform:none;visibility:visible}.cf-bar span{font-size:var(--t1);color:var(--ink-3)}.cf-bar b{display:block;font-size:var(--t4);color:var(--ink);font-variant-numeric:tabular-nums}body:has(.cf-bar.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}}
+/* un seul bouton plein par écran : ici, c’est « Ajouter au panier » ou « Acheter » */
+body:is([data-view=boutique],[data-view=creer],[data-view=nouveautes]) .lnav .ln-cta{background:none;color:var(--lav-h);box-shadow:inset 0 0 0 1.5px var(--lav)}
 /* ordinateur : les 5 bougies sur une seule ligne, à droite du texte, plus grandes sur un grand écran */
 @media (min-width:1200px){.fin-g{flex-wrap:nowrap}.fin-g button{flex:0 1 240px;width:auto;min-width:0}.fin-g img{height:clamp(110px,22svh,300px)}}
 @media (max-width:900px){.fin{padding:calc(var(--hd-h) + 102px) 0 128px;box-sizing:border-box}.fin-g{gap:clamp(8px,2.6svh,30px) 12px;padding:0 12px}.fin-g img{height:clamp(60px,16svh,170px)}.fin-g b{margin-top:6px;font-size:var(--t4)}}
@@ -2269,9 +2310,10 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
     </nav>
     <div class="hd-act">
       <div class="lang desk" role="group" aria-label="Langue / Sprache / Language"><button type="button" data-lang="fr" aria-pressed="true"><span>FR</span></button><button type="button" data-lang="de" aria-pressed="false"><span>DE</span></button><button type="button" data-lang="en" aria-pressed="false"><span>EN</span></button></div>
-      <button type="button" class="icon-btn favb" id="fav-btn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><b id="fav-n">0</b></button>
-      <button type="button" class="icon-btn bag" id="bag-btn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><b id="bag-n">0</b></button>
-      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+      <button type="button" class="icon-btn" id="sr-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><em>Chercher</em></button>
+      <button type="button" class="icon-btn favb" id="fav-btn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><em>Favoris</em><b id="fav-n">0</b></button>
+      <button type="button" class="icon-btn bag" id="bag-btn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><em>Panier</em><b id="bag-n">0</b></button>
+      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg><em>Menu</em></button>
     </div>
   </div>
 </header>
@@ -2478,7 +2520,7 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
       <div>
         <h4 data-t="ft.news">La lettre Yumiya</h4>
         <p style="color:var(--cream);font-family:var(--serif);font-size:1.6rem;line-height:1.15;max-width:18ch" data-t="ft.newsT">Nouvelles collections et coulisses de l’atelier.</p>
-        <form class="news" id="news" novalidate><label class="sr" for="news-email">Email</label><input id="news-email" type="email" placeholder="Votre email" autocomplete="email" inputmode="email" data-t-ph="ft.ph"/><button class="btn light" type="submit" data-t="ft.sub">S’inscrire</button></form>
+        <form class="news" id="news" novalidate><label class="sr" for="news-email">Email</label><input id="news-email" type="email" placeholder="Votre email" autocomplete="email" inputmode="email" data-t-ph="ft.ph"/><button class="btn light" type="submit" data-t="ft.sub">S’inscrire</button><p class="news-m" id="news-m" role="status"></p></form>
       </div>
       <div><h4 data-t="ft.shop">Boutique</h4><ul><li><a href="#collection" data-t="ft.all">Toutes les bougies</a></li><li><a href="#sur-mesure" data-t="nav.bespoke">Sur mesure</a></li><li><button type="button" data-quiz data-t="ft.quiz">Trouver ma bougie</button></li><li><a href="#/nouveautes" data-t="nav.new">Nouveautés</a></li></ul></div>
       <div><h4 data-t="ft.house">La maison</h4><ul><li><a href="#atelier" data-t="nav.atelier">L’atelier</a></li><li><a href="#journal" data-t="nav.jr">Journal</a></li><li><a href="#maison" data-t="nav.mai">La maison</a></li><li><a href="#questions" data-t="nav.faq">Questions</a></li><li><button type="button" data-legal="legal" data-t="ft.legal">Mentions légales</button></li><li><button type="button" data-legal="cgv" data-t="ft.cgv">Conditions de vente</button></li></ul></div>
@@ -3316,6 +3358,7 @@ function applyLang() {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   $('#bag-btn').setAttribute('aria-label', tr('Panier', 'Warenkorb'));
   $('#fav-btn').setAttribute('aria-label', tr('Mes favoris', 'Meine Favoriten'));
+  $('#sr-btn em').textContent = tr('Chercher', 'Suchen', 'Search'); $('#fav-btn em').textContent = tr('Favoris', 'Favoriten', 'Saved'); $('#bag-btn em').textContent = tr('Panier', 'Warenkorb', 'Bag');
   $('#sh-x').setAttribute('aria-label', tr('Fermer', 'Schliessen'));
 }
 function setLang(l) { try { localStorage.setItem('yumiya_lang', l); } catch (e) {} location.reload(); }
@@ -3827,6 +3870,8 @@ function bbPlace() {
   bb.classList.toggle('mini-b', wide); bb.classList.toggle('cede', hit);
 }
 addEventListener('scroll', () => { clearTimeout(bbT); bbT = setTimeout(() => { bbPlace(); bbT = setTimeout(bbPlace, 600); }, 140); }, { passive: true });
+let cfgIO = null, cfgBas = false;
+function cfBar() { const b = $('#cf-bar'); if (!b) return; const n = cartN(), l = b.querySelector('i'), p = b.querySelector('b'); l.textContent = n ? tr('Livraison déjà comptée', 'Versand schon gezählt', 'Delivery already counted') : tr('Avec livraison', 'Mit Versand', 'With delivery'); p.textContent = chf(cfgPrice() + (n ? 0 : SITE.shipping)); b.classList.toggle('on', cfgBas && VIEW === 'creer'); }
 function bagbar() {
   lnBag();
   const bb = $('#bagbar'); if (!bb) return; const n = cartN();
@@ -3898,7 +3943,7 @@ function cfgApply() {
     }
   }
   if (C3) C3.autoRotate(true);
-  clearTimeout(cfgT); cfgT = setTimeout(() => { if (C3) C3.set(cfgSpec()); }, 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const tg = $('#cfg-tag'), pr = chf(cfgPrice()); if (!tg.firstChild) tg.innerHTML = '<b></b><span></span>'; tg.firstChild.textContent = lbl('type', CFG.type); roll(tg.lastChild, pr); const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
+  clearTimeout(cfgT); cfgT = setTimeout(() => { if (C3) C3.set(cfgSpec()); }, 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const tg = $('#cfg-tag'), pr = chf(cfgPrice()); if (!tg.firstChild) tg.innerHTML = '<b></b><span></span>'; tg.firstChild.textContent = lbl('type', CFG.type); roll(tg.lastChild, pr); cfBar(); const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
 function cfgRender() {
   const tiles = (k, multi) => `<div class="tiles" role="${multi ? 'group' : 'radiogroup'}">${OPT[k].map(([v, n, sub]) => { const on = multi ? CFG[k].includes(v) : CFG[k] === v; return `<button type="button" class="tile" data-k="${k}" data-v="${v}" ${multi ? `aria-pressed="${on}"` : `role="radio" aria-checked="${on}"`}>${pick(n)}${sub ? `<small>${pick(sub)}</small>` : ''}</button>`; }).join('')}</div>`;
   const TP = { lav: 'img/cut-lav.webp', aut: 'img/cut-aut.webp', gourmande: 'img/verre-couches.webp', tulipe: 'img/tulip-hq-violet.webp' };
@@ -3918,11 +3963,13 @@ function cfgRender() {
   }
   html += g(tr('Senteur', 'Duft', 'Scent'), scents());
   html += `<div class="cfg-sum" id="cfg-sum"></div><button type="button" class="btn block" id="cfg-add">${tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag')}</button><button type="button" class="btn ghost block" id="cfg-send" style="margin-top:-8px">${tr('Une autre idée ? Demander un devis', 'Andere Idee? Offerte anfragen', 'Another idea? Ask for a quote')}</button><p class="small" style="text-align:center;margin-top:-14px">${tr('Fabriquée à la main après votre commande · livraison 8.90 CHF partout en Suisse.', 'Nach Ihrer Bestellung von Hand gefertigt · Versand 8.90 CHF in der ganzen Schweiz.', 'Handmade after your order · delivery 8.90 CHF across Switzerland.')}</p>`;
-  $('#cfg-opts').innerHTML = html; cfgApply(); if (cfgFin) { cfgFin.disconnect(); cfgFin.observe($('#cfg-sum')); }
+  $('#cfg-opts').innerHTML = html; cfgApply(); if (cfgFin) { cfgFin.disconnect(); cfgFin.observe($('#cfg-sum')); } if (cfgIO) { cfgIO.disconnect(); cfgIO.observe($('#cfg-add')); }
 }
 // téléphone : arrivé au récapitulatif, l’aperçu collé en haut s’efface pour laisser lire
 let cfgFin = null;
 function configurator() {
+  if (!$('#cf-bar')) { $('#creer').insertAdjacentHTML('beforeend', `<div class="cf-bar" id="cf-bar"><span><i style="font-style:normal"></i><b></b></span><button type="button" class="btn">${tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag')}</button></div>`); $('#cf-bar button').onclick = () => $('#cfg-add').click(); }
+  cfgIO = new IntersectionObserver(es => { const e = es[es.length - 1]; cfgBas = !e.isIntersecting && e.boundingClientRect.top > 0; cfBar(); }); if ($('#cfg-add')) cfgIO.observe($('#cfg-add'));
   cfgFin = new IntersectionObserver(es => $('.cfg-view').classList.toggle('cfg-fini', es[es.length - 1].isIntersecting), { rootMargin: '9999px 0px -45% 0px' });
   const host = $('#cfg-3d'), opts = $('#cfg-opts'), stage = host.parentElement, lit = $('#cfg-lit');
   cfgRender();
@@ -4241,7 +4288,7 @@ try { cart = JSON.parse(localStorage.getItem('yumiya_cart') || '[]').filter(i =>
 const saveCart = () => { try { localStorage.setItem('yumiya_cart', JSON.stringify(cart)); } catch (e) {} };
 const cartN = () => cart.reduce((s, i) => s + i.qty, 0);
 const cartSub = () => cart.reduce((s, i) => s + i.price * i.qty, 0);
-function badge(bump) { bagbar(); const b = $('#bag-n'), n = cartN(); b.textContent = n; b.classList.toggle('on', n > 0); if (bump) { $('#hd').classList.remove('hide'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
+function badge(bump) { bagbar(); bvMaj(); cfBar(); const b = $('#bag-n'), n = cartN(); b.textContent = n; b.classList.toggle('on', n > 0); if (bump) { $('#hd').classList.remove('hide'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } }
 /* Le bouton devient une barre qui se remplit, puis dit « Ajouté ». La bougie est déjà dans le panier : ce n’est qu’un retour visuel. */
 function addedBtn(b) {
   if (!b || b.classList.contains('mb')) return;
@@ -4288,7 +4335,7 @@ function roll(el, txt) {
 }
 const thumb = (it, p) => { const cn = (it.name.split(' — ')[1] || '').trim(), tc = it.key === 'tulip' ? TULIP_IMG[cn] : FIG_IMG[it.key] && FIG_IMG[it.key][p.colors.findIndex(c => c.n[0] === cn)]; return tc ? `<img src="${tc}" alt=""/>` : `<img src="${p.cut}" alt="" style="${p.wide ? 'width:90%;height:auto' : ''}"/>`; };
 function itemsHtml() {
-  if (!cart.length) return `<div class="empty"><img src="img/logo.webp" alt=""/><div class="h3">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</div><p class="small">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><a class="btn" href="#collection" data-close>${tr('Découvrir la collection', 'Kollektion entdecken', 'Discover the collection')}</a><div class="emp-l">${['lav', 'ginger', 'tulip'].filter(k => PRODUCTS[k].active).map(k => { const p = PRODUCTS[k]; return `<button type="button" data-buy="${k}"><span style="--tint:${p.tint}"><img src="${k === 'tulip' ? TULIP_IMG.Violet : p.cut}" alt=""/></span><b>${pick(p.name)}</b><small>${chf(p.price)}</small></button>`; }).join('')}</div></div>`;
+  if (!cart.length) return `<div class="empty"><img src="img/logo.webp" alt=""/><div class="h3">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</div><p class="small">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><a class="btn" href="#collection" data-close>${tr('Découvrir la collection', 'Kollektion entdecken', 'Discover the collection')}</a>${VUS.length ? vusHtml() : `<div class="emp-l">${['lav', 'ginger', 'tulip'].filter(k => PRODUCTS[k].active).map(k => { const p = PRODUCTS[k]; return `<button type="button" data-buy="${k}"><span style="--tint:${p.tint}"><img src="${k === 'tulip' ? TULIP_IMG.Violet : p.cut}" alt=""/></span><b>${pick(p.name)}</b><small>${chf(p.price)}</small></button>`; }).join('')}</div>`}</div>`;
   return cart.map((it, i) => { const p = prodOf(it.key); return `<div class="ci-wrap"><div class="ci-del" aria-hidden="true">${tr('Retirer', 'Entfernen')}</div><div class="ci" data-i="${i}" data-nm="${esc(it.name)}"><div class="ci-img" style="--tint:${p.tint}">${thumb(it, p)}</div><div>
     <div class="ci-top"><div><div class="ci-name">${PRODUCTS[it.key] ? `<a href="#/acheter/${it.key}" draggable="false">${pick(p.name)}</a>` : pick(p.name)}</div><div class="ci-var">${esc(it.label || pick(p.line))}</div></div><div><span class="ci-pr">${chf(it.price * it.qty)}</span></div></div>
     <div class="ci-bot"><div class="stepper"><button type="button" data-q="${i}" data-d="-1" aria-label="${tr('Moins', 'Weniger')}">−</button><span>${it.qty}</span><button type="button" data-q="${i}" data-d="1" aria-label="${tr('Plus', 'Mehr')}">+</button></div><button type="button" class="ci-rm" data-rm="${i}">${tr('Retirer', 'Entfernen')}</button></div></div></div></div>`; }).join('');
@@ -4315,7 +4362,7 @@ function miniHtml() {
   const n = cartN(), X = `<button type="button" class="mini-x" data-mini="x" aria-label="${tr('Fermer', 'Schliessen', 'Close')}">×</button>`;
   $('#mini').innerHTML = cart.length ? `<div class="mini-h"><b id="mini-t">${tr('Dans votre panier', 'In Ihrem Warenkorb', 'In your bag')}</b>${X}</div>
     <ul class="mini-l">${cart.map((it, i) => { const p = prodOf(it.key); return `<li style="--i:${Math.min(i, 5)}"><div class="ci-img" style="--tint:${p.tint}">${thumb(it, p)}</div><div><b>${pick(p.name)}</b><span>${esc(it.label || pick(p.line))} · × ${it.qty}</span></div><em>${chf(it.price * it.qty)}</em></li>`; }).join('')}</ul>
-    <div class="mini-t"><span>${tr('Sous-total', 'Zwischensumme')}</span><b>${chf(cartSub())}</b></div>
+    <div class="mini-t"><div><span>${tr('Sous-total', 'Zwischensumme')}</span><span>${chf(cartSub())}</span></div><div><span>${tr('Livraison (Suisse)', 'Versand (Schweiz)')}</span><span>${chf(SITE.shipping)}</span></div><div class="tt"><b>Total</b><b>${chf(cartSub() + SITE.shipping)}</b></div></div>
     <button type="button" class="btn block" data-mini="go">${tr('Aller au panier', 'Zum Warenkorb', 'Go to bag')}</button><button type="button" class="btn ghost block" data-mini="x">${tr('Continuer mes achats', 'Weiter einkaufen', 'Keep shopping')}</button>`
     : `<div class="mini-h"><b id="mini-t">${tr('Votre panier est vide', 'Ihr Warenkorb ist leer')}</b>${X}</div><p class="mini-e">${tr('Laissez-vous tenter par nos créations.', 'Lassen Sie sich von unseren Kreationen verführen.')}</p><button type="button" class="btn block" data-mini="shop">${tr('Découvrir la boutique', 'Zum Shop')}</button>`;
 }
@@ -4379,14 +4426,15 @@ function removeLine(i, row) {
 
 /* ═══════════════ COMMANDE : adresse → paiement TWINT / carte → confirmation ═══════════════ */
 let order = null, orderTotal = 0, payMethod = '';
-const fld = (id, lab, o = {}) => `<div class="fld ${o.full ? 'full' : ''}"><label for="${id}">${lab}</label>${o.area ? `<textarea id="${id}" style="height:96px"></textarea>` : `<input id="${id}" ${o.attrs || ''}/>`}${o.err ? `<div class="msg">${o.err}</div>` : ''}</div>`;
+const fld = (id, lab, o = {}) => `<div class="fld ${o.full ? 'full' : ''}"><label for="${id}">${lab}</label>${o.area ? `<textarea id="${id}" style="height:96px"></textarea>` : `<input id="${id}" ${o.attrs || ''}/>`}${o.err ? `<div class="msg" id="${id}-m" role="status" data-d="${esc(o.err)}">${o.err}</div>` : ''}</div>`;
+const ADR = [['o-fn', 'prenom'], ['o-ln', 'nom'], ['o-ad', 'adresse'], ['o-npa', 'npa'], ['o-city', 'ville'], ['o-em', 'email'], ['o-ph', 'telephone']];
 function checkoutAddress() {
   if (!cart.length) return;
   orderTotal = Math.round((cartSub() + SITE.shipping) * 100) / 100;
   const req = tr('Ce champ est nécessaire.', 'Dieses Feld ist erforderlich.');
   Sheet.open({ kind: 'cart', title: tr('Livraison', 'Lieferung'),
     body: `<div class="pane on"><button type="button" class="back" id="co-back">${ICON.back}${tr('Panier', 'Warenkorb')}</button><div class="co-steps"><i class="on"></i><i></i><i></i></div>
-      <form class="form light-form" id="co-form" novalidate>
+      <form class="form light-form" id="co-form" novalidate><p class="co-note" id="co-note"><span>${tr('Livraison en Suisse', 'Lieferung in der Schweiz', 'Delivery in Switzerland')} · ${eta()}</span></p>
       ${fld('o-fn', tr('Prénom', 'Vorname', 'First name'), { attrs: 'autocomplete="given-name"', err: tr('Indiquez votre prénom.', 'Bitte Vornamen angeben.', 'Enter your first name.') })}${fld('o-ln', tr('Nom', 'Nachname', 'Last name'), { attrs: 'autocomplete="family-name"', err: tr('Indiquez votre nom.', 'Bitte Nachnamen angeben.', 'Enter your last name.') })}
       ${fld('o-ad', tr('Rue et numéro', 'Strasse und Nummer'), { full: 1, attrs: 'autocomplete="street-address"', err: tr('Indiquez la rue et le numéro.', 'Bitte Strasse und Nummer angeben.', 'Enter street and number.') })}
       ${fld('o-npa', tr('NPA', 'PLZ', 'Postcode'), { attrs: 'autocomplete="postal-code" inputmode="numeric" maxlength="4"', err: tr('4 chiffres', '4 Ziffern') })}${fld('o-city', tr('Localité', 'Ort'), { attrs: 'autocomplete="address-level2"', err: tr('Indiquez la localité.', 'Bitte Ort angeben.', 'Enter your town.') })}
@@ -4397,17 +4445,68 @@ function checkoutAddress() {
     after() {
       $('#co-back').onclick = () => Sheet.close();
       $('#co-next').onclick = submitAddress;
-      $('#co-form').addEventListener('input', e => { const f = e.target.closest('.fld.err'); if (f) f.classList.remove('err'); });
-      if (order) [['o-fn', 'prenom'], ['o-ln', 'nom'], ['o-ad', 'adresse'], ['o-npa', 'npa'], ['o-city', 'ville'], ['o-em', 'email'], ['o-ph', 'telephone']].forEach(([id, k]) => $('#' + id).value = order[k] || '');
+      let av = order; if (!av) try { av = JSON.parse(localStorage.getItem('yumiya_adresse') || 'null'); } catch (e) {}
+      if (av) {
+        ADR.forEach(([id, k]) => { const el = $('#' + id); el.value = av[k] || ''; if (el.value) verif(el); });
+        $('#co-note').innerHTML = `<span>${tr('Rempli avec votre dernière adresse.', 'Mit Ihrer letzten Adresse ausgefüllt.', 'Filled in with your last address.')}</span><button type="button" id="co-eff">${tr('Effacer', 'Löschen', 'Clear')}</button>`;
+        $('#co-eff').onclick = () => { try { localStorage.removeItem('yumiya_adresse'); } catch (e) {} order = null; ADR.forEach(([id]) => { const el = $('#' + id); el.value = ''; etat(el, null); }); $('#co-note').remove(); $('#o-fn').focus(); };
+      }
+      npaAuto();
     } });
 }
 function check(rules) {
   let ok = true, first = null;
-  rules.forEach(([id, fn]) => { const el = $('#' + id), good = fn(el.value.trim()); el.closest('.fld').classList.toggle('err', !good); if (!good) { ok = false; first = first || el; } });
+  rules.forEach(([id, fn]) => { const el = $('#' + id), good = !!fn(el.value.trim()); if (!good && el.value.trim() && VERIF[id]) verif(el); etat(el, good, good ? '' : motif(id, el.value.trim())); if (!good) { ok = false; first = first || el; } });
   if (first) first.focus();
   return ok;
 }
-const EMAIL = x => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x);
+const EMAIL = x => /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(x);
+/* ─── Vérification en direct : chaque champ dit tout de suite s’il est bon, dès qu’on le quitte (jamais pendant la première frappe) ─── */
+const long = n => x => x.length > n, TEL = x => x.replace(/\D/g, '').length >= 9;
+const VERIF = { 'o-fn': long(0), 'o-ln': long(0), 'o-ad': long(3), 'o-npa': x => /^\d{4}$/.test(x), 'o-city': long(1), 'o-em': EMAIL, 'o-ph': TEL, 'ct-name': long(1), 'ct-email': EMAIL, 'nw-email': EMAIL };
+function motif(id, x) { // ce qui manque, en clair
+  if (!x) return '';
+  if (VERIF[id] === EMAIL) return !x.includes('@') ? tr('Il manque le @.', 'Das @ fehlt.', 'The @ is missing.') : /\s/.test(x) ? tr('Il y a un espace en trop.', 'Ein Leerzeichen ist zu viel.', 'There is an extra space.') : /@$/.test(x) ? tr('Il manque la fin, après le @.', 'Nach dem @ fehlt der Rest.', 'The part after the @ is missing.') : /^@/.test(x) ? tr('Il manque le début, avant le @.', 'Vor dem @ fehlt der Anfang.', 'The part before the @ is missing.') : tr('Il manque la fin : .ch, .com…', 'Das Ende fehlt: .ch, .com …', 'The ending is missing: .ch, .com…');
+  if (id === 'o-ph') return tr('Il manque des chiffres.', 'Es fehlen Ziffern.', 'Some digits are missing.');
+  return '';
+}
+function etat(el, good, txt) {
+  const f = el.closest('.fld'); if (!f) return; const m = f.querySelector('.msg');
+  f.classList.toggle('ok', good === true && el.tagName === 'INPUT'); f.classList.toggle('err', good === false);
+  if (good === false) { el.setAttribute('aria-invalid', 'true'); if (m) el.setAttribute('aria-describedby', m.id); } else el.removeAttribute('aria-invalid');
+  if (m) m.textContent = good === false && txt || m.dataset.d || '';
+}
+function verif(el) {
+  const fn = VERIF[el.id], x = el.value.trim(); if (!fn) return;
+  if (!x) { etat(el, null); return; }
+  const good = !!fn(x); etat(el, good, motif(el.id, x));
+  if (fn === EMAIL) emailTip(el, good && x);
+}
+// « gmial.com » → « Vouliez-vous dire … ? » : une proposition, jamais un blocage
+const MAILS = ['gmail.com', 'hotmail.com', 'outlook.com', 'bluewin.ch', 'icloud.com', 'yahoo.com'], VRAIS = /^(mail|email|gmx|ymail|hotmail|yahoo|outlook)\./;
+const emailFix = x => { const [a, d] = x.toLowerCase().split('@'); if (!d || MAILS.includes(d) || VRAIS.test(d)) return ''; const m = MAILS.find(q => ecart(d, q) === 1); return m ? x.split('@')[0] + '@' + m : ''; };
+function emailTip(el, x) {
+  const f = el.closest('.fld'); let t = f.querySelector('.fld-tip'); const fix = x && emailFix(x); if (!fix) { if (t) t.remove(); return; }
+  if (!t) { f.insertAdjacentHTML('beforeend', '<div class="fld-tip" role="status"></div>'); t = f.querySelector('.fld-tip'); }
+  t.innerHTML = `<span>${tr('Vouliez-vous dire', 'Meinten Sie', 'Did you mean')}</span><button type="button">${esc(fix)}</button>`; t.querySelector('button').onclick = () => { el.value = fix; verif(el); };
+}
+document.addEventListener('focusout', e => { if (e.target.id in VERIF) verif(e.target); });
+document.addEventListener('input', e => { const el = e.target, f = el.closest && el.closest('.fld'); if (!f) return;
+  if (!(el.id in VERIF)) { f.classList.remove('err'); return; }
+  const good = VERIF[el.id](el.value.trim()); if (f.classList.contains('err')) verif(el); else if (el.id === 'o-npa' && good) etat(el, true); else if (!good) etat(el, null); });
+/* ─── NPA → localité : liste des codes postaux suisses gardée sur le site, rien n’est envoyé ailleurs ─── */
+let NPA = null; const npaLire = () => NPA = NPA || fetch('lib/npa.json').then(r => r.ok ? r.json() : {}).catch(() => { NPA = null; return {}; });
+function npaAuto() {
+  const n = $('#o-npa'), c = $('#o-city'), f = c.closest('.fld'); let auto = ''; f.classList.add('co-ville'); npaLire();
+  const poser = v => { c.value = auto = v; verif(c); f.classList.add('flash'); void c.offsetWidth; requestAnimationFrame(() => f.classList.remove('flash')); };
+  n.addEventListener('input', () => { const x = n.value.trim(), tip = $('#npa-tip'); if (tip) tip.remove(); if (!/^\d{4}$/.test(x)) return;
+    npaLire().then(L => { if (!n.isConnected || n.value.trim() !== x) return; const V = L[x] ? L[x].split('|') : []; const o = $('#npa-tip'); if (o) o.remove();
+      const dit = h => c.closest('.form').querySelector('#o-city').closest('.fld').insertAdjacentHTML('beforeend', `<div class="fld-tip" id="npa-tip" role="status">${h}</div>`);
+      if (!V.length) { if (Object.keys(L).length) dit(`<span>${tr('Ce NPA nous est inconnu. Vérifiez-le.', 'Diese PLZ kennen wir nicht. Bitte prüfen.', 'We don’t know this postcode. Please check it.')}</span>`); return; }
+      if (c.value && c.value !== auto && V.includes(c.value.trim())) return;
+      if (!c.value || c.value === auto) { if (V.length === 1) poser(V[0]); else { c.value = auto = ''; etat(c, null); } }
+      if (V.length > 1) { dit(V.map(v => `<button type="button">${esc(v)}</button>`).join('')); $$('#npa-tip button').forEach(b => b.onclick = () => { poser(b.textContent); $('#npa-tip').remove(); }); } }); });
+}
 function submitAddress() {
   const v = id => $('#' + id).value.trim();
   if (!check([['o-fn', x => x.length > 0], ['o-ln', x => x.length > 0], ['o-ad', x => x.length > 3], ['o-npa', x => /^\d{4}$/.test(x)], ['o-city', x => x.length > 1], ['o-em', EMAIL], ['o-ph', x => x.replace(/\D/g, '').length >= 9]])) return;
@@ -4416,7 +4515,7 @@ function submitAddress() {
   order = { reference: ref, prenom: v('o-fn'), nom: v('o-ln'), email: v('o-em'), telephone: v('o-ph'), adresse: v('o-ad'), npa: v('o-npa'), ville: v('o-city'),
     commande: lignes.join(' | '), message_cadeau: v('o-note'), montant: chf(orderTotal), langue: LANG.toUpperCase(), date: new Date().toLocaleString('fr-CH'),
     articles: JSON.stringify(cart.map(i => ({ key: i.key, nom: i.name, qte: i.qty, prix: i.price }))), statut: 'Nouvelle' };
-  store('yumiya_orders', order);
+  try { localStorage.setItem('yumiya_adresse', JSON.stringify(Object.fromEntries(ADR.map(([, k]) => [k, order[k]])))); } catch (e) {}
   order._items = cart.slice(); order._sent = false;
   checkoutPay();
 }
@@ -4524,7 +4623,7 @@ function sendForm(data) {
 }
 const mailtoFor = (subject, data) => 'mailto:' + SITE.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(Object.keys(data).filter(k => data[k] && k[0] !== '_' && k !== 'articles' && !/cliquez_ici/.test(k)).map(k => k.replace(/_/g, ' ') + ' : ' + data[k]).join('\n'));
 function failBox(sel, subject, data, msg) { const el = $(sel); if (!el) return; el.innerHTML = `<div class="warn"><b>${tr('Envoi automatique impossible', 'Automatischer Versand nicht möglich')}</b><span>${msg}</span><a class="btn block" href="${mailtoFor(subject, data)}">${tr('Envoyer par email', 'Per E-Mail senden')}</a></div>`; el.style.display = ''; }
-function store(key, data) { try { const l = JSON.parse(localStorage.getItem(key) || '[]'); l.push(data); localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} }
+function garder(key, data) { try { const l = JSON.parse(localStorage.getItem(key) || '[]'); l.push(data); localStorage.setItem(key, JSON.stringify(l)); } catch (e) {} }
 
 /* ═══════════════ FORMULAIRES ═══════════════ */
 function forms() {
@@ -4533,7 +4632,6 @@ function forms() {
     if (!check([['cm-name', x => x.length > 1], ['cm-email', EMAIL], ['cm-occasion', x => x.length > 0], ['cm-vision', x => x.length > 5]])) return;
     const b = $('#cm-btn'), lbl = b.textContent; b.disabled = true; b.textContent = tr('Envoi…', 'Senden…');
     const data = { prenom: v('cm-name'), email: v('cm-email'), occasion: v('cm-occasion'), senteur: v('cm-scent'), quantite: v('cm-qty'), couleurs: v('cm-colors'), vision: v('cm-vision'), creation_3d: v('cm-3d'), langue: LANG.toUpperCase(), date: new Date().toLocaleString('fr-CH') };
-    store('yumiya_custom_requests', data);
     const subj = 'Nouvelle demande sur mesure — Yumiya Candle';
     sendForm(Object.assign({ _subject: subj, type: 'Demande personnalisée' }, data, { _replyto: data.email })).then(ok => {
       b.disabled = false; b.textContent = lbl;
@@ -4544,13 +4642,13 @@ function forms() {
   if ($('#cm-form')) $('#cm-form').addEventListener('input', e => { const f = e.target.closest('.fld.err'); if (f) f.classList.remove('err'); });
   $('#news').addEventListener('submit', e => {
     e.preventDefault(); const el = $('#news-email'), v = el.value.trim();
-    if (!EMAIL(v)) { el.classList.add('err'); el.focus(); return; }
-    store('yumiya_newsletter', { email: v, date: new Date().toLocaleString('fr-CH') });
+    if (!EMAIL(v)) { nwErr(true); el.focus(); return; }
     sendWelcome(v, '', tr('Toutes les futures créations', 'Alle künftigen Kreationen', 'Every future creation'));
     sendForm({ _subject: 'Alerte nouveautés — ' + v, type: 'Alerte nouveautés (lettre Yumiya)', email: v, collections: 'Toutes les futures créations', langue: LANG.toUpperCase(), _replyto: v });
     $('#news').innerHTML = `<span style="color:var(--cream)">${tr('Merci, votre inscription est confirmée.', 'Danke, Ihre Anmeldung ist bestätigt.')}</span>`;
   });
-  $('#news-email').addEventListener('input', e => e.target.classList.remove('err'));
+  const ne = $('#news-email'), nwErr = dit => { const v = ne.value.trim(), bad = dit || v ? !EMAIL(v) : false; ne.classList.toggle('err', bad); $('#news-m').textContent = bad ? motif('nw-email', v) || tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.', 'Please enter a valid email.') : ''; };
+  ne.addEventListener('focusout', () => nwErr()); ne.addEventListener('input', () => ne.classList.contains('err') && nwErr());
 }
 
 /* ═══════════════ QUIZ ═══════════════ */
@@ -4596,6 +4694,75 @@ function openFavs() {
       : `<div class="empty"><div class="h3">${tr('Aucun favori pour l’instant', 'Noch keine Favoriten')}</div><p class="small">${tr('Touchez le cœur d’une bougie pour la retrouver ici.', 'Tippen Sie auf das Herz einer Kerze, um sie hier wiederzufinden.')}</p><a class="btn" href="#collection" data-close>${tr('Découvrir la boutique', 'Zum Shop')}</a></div>` });
 }
 
+/* ═══════════════ VUS RÉCEMMENT : gardé sur l’appareil seulement ═══════════════ */
+const prodImg = (k, c) => FIG_IMG[k] ? FIG_IMG[k][c || 0] : k === 'tulip' ? TULIP_IMG[PRODUCTS.tulip.colors[c == null ? 3 : c].n[0]] : PRODUCTS[k].cut;
+let VUS = []; try { VUS = JSON.parse(localStorage.getItem('yumiya_vus') || '[]').filter(v => v && PRODUCTS[v.k] && PRODUCTS[v.k].active); } catch (e) {}
+function vu(k, c) { VUS = [{ k, c: c || 0 }].concat(VUS.filter(v => v.k !== k)).slice(0, 5); try { localStorage.setItem('yumiya_vus', JSON.stringify(VUS)); } catch (e) {} }
+function vusHtml(sauf) {
+  const l = VUS.filter(v => v.k !== sauf); if (!l.length) return '';
+  return `<div class="vus"><h2>${tr('Vus récemment', 'Zuletzt angesehen', 'Recently viewed')}</h2><div class="vus-l">${l.map(({ k, c }) => { const p = PRODUCTS[k], cc = p.colors && p.colors[c] ? c : 0; return `<button type="button" data-vu="${k}" data-c="${cc}"><span style="--tint:${p.tint}"><img src="${prodImg(k, p.colors ? cc : null)}" alt=""/></span><b>${pick(p.name)}</b><small>${p.colors ? pick(p.colors[cc].n) + ' · ' : ''}${chf(p.price)}</small></button>`; }).join('')}</div></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-vu]'); if (!b) return; const f = () => goBuy(b.dataset.vu, +b.dataset.c); if (Sheet.isOpen) { Sheet.close(); setTimeout(f, 380); } else f(); });
+
+/* ═══════════════ RECHERCHE qui pardonne les fautes ═══════════════ */
+const plat = x => String(x).replace(/<[^>]+>/g, ' ').toLowerCase().replace(/œ/g, 'oe').replace(/ß/g, 'ss').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// nombre de fautes entre deux mots (lettre en trop, oubliée, changée ou inversée)
+function ecart(a, b) {
+  const n = b.length; let p2 = [], p = Array.from({ length: n + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= n; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; }
+  return p[n];
+}
+const IC = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+let SR = null;
+function srIndex() {
+  if (SR) return SR; SR = [];
+  const plus = { lav: 'violet mauve lila violett purple calme detente relax sommeil', aut: 'orange apfel pomme apple feuille halloween citrouille herbst', tulip: 'fleur fleurs flower blumen bouquet printemps fruhling maman mere muttertag', ginger: 'noel biscuit bonhomme weihnachten christmas fete keks cookie', bear: 'ours nounours teddy bar bebe naissance baby geburt valentin amour love liebe coeur' };
+  Object.keys(PRODUCTS).filter(k => PRODUCTS[k].active).forEach(k => { const p = PRODUCTS[k];
+    SR.push({ k, t: pick(p.name), s: pick(p.line) + ' · ' + pick(p.mood), pr: p.price, forts: plat([].concat(p.name, p.full).join(' ')), w: plat([].concat(p.line, p.mood, p.notes, ...(p.colors || []).map(c => c.n), ...p.facts.map(f => f[1]), plus[k], 'bougie bougies kerze candle cadeau geschenk gift boutique soja').join(' ')) }); });
+  const page = (t, s, w, go, d) => SR.push({ t, s, forts: plat(t), w: plat(w), go, d });
+  page(tr('Créer ma bougie', 'Eigene Kerze gestalten', 'Create my candle'), tr('Choisissez les couleurs, en 3D', 'Farben wählen, in 3D', 'Pick the colours, in 3D'), 'creer personnaliser personnalise couleur couleurs 3d configurateur gestalten farbe create custom colour', () => go('#/creer'), '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>');
+  page(tr('Sur mesure', 'Nach Mass', 'Made to order'), tr('Mariage, naissance, entreprise', 'Hochzeit, Geburt, Firma', 'Weddings, births, companies'), 'sur mesure devis mariage naissance anniversaire evenement entreprise hochzeit geburt firma offerte wedding company quote', () => goTo('#sur-mesure'), '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13"/>');
+  page(tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle'), tr('Trois questions, une idée', 'Drei Fragen, eine Idee', 'Three questions, one idea'), 'quiz aide idee choisir conseil hilfe help choose', () => openQuiz(true), '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>');
+  page(tr('Nous écrire', 'Schreiben Sie uns', 'Write to us'), tr('Une question, un problème', 'Eine Frage, ein Problem', 'A question, a problem'), 'contact email mail message ecrire instagram adresse telephone kontakt probleme aide', () => openContact(), '<path d="M4 6h16v12H4zM4 7l8 6 8-6"/>');
+  page(tr('L’atelier', 'Das Atelier', 'The workshop'), tr('Comment naît une bougie', 'So entsteht eine Kerze', 'How a candle is made'), 'atelier fabrication film cire main werkstatt herstellung workshop making wax', () => go('#/atelier'), '<path d="M9 9h6v11H9zM12 9V6"/>');
+  page(tr('Notre histoire', 'Unsere Geschichte', 'Our story'), tr('Cinq élèves, une maison', 'Fünf Lernende, ein Haus', 'Five students, one house'), 'histoire maison equipe eleves ecole qui neuveville geschichte schule team story school', () => go('#/maison'), '<path d="M4 11l8-7 8 7v9H4z"/>');
+  FAQ.forEach((x, i) => page(pick(x[0]), tr('Question fréquente', 'Häufige Frage', 'Frequent question'), [].concat(...x).join(' ') + [' composition allergie', ' duree heures', ' prix port envoi poste delai livrer', ' payer carte', ' retour rembourser echange', ' entretien meche allumer'][i], () => { goTo('#questions'); setTimeout(() => { const b = $$('#faq .q button')[i]; if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }, 900); }, '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6c.2-3 5-2.900 4.800 0-.1 1.700-2.400 1.900-2.400 3.700M12 16.300v.1"/>'));
+  JOURNAL.forEach((a, i) => page(String(pick(a.t)).replace(/<[^>]+>/g, ''), 'Journal', pick(a.tag) + ' journal article conseil', () => openArticle(i), '<path d="M6 4h12v16H6zM9 8h6M9 12h6"/>'));
+  SR.forEach(o => { o.fw = o.forts.split(' '); o.fw = o.fw.concat(o.fw.slice(1).map((x, i) => o.fw[i] + x)); o.ww = [...new Set(o.w.split(' '))]; });
+  return SR;
+}
+const VIDES = new Set('de du des la le les un une en et a au aux pour mon ma mes je veux avec est ce que the der die das ein eine fur und mit my for'.split(' '));
+function chercher(q) {
+  let T = plat(q).split(' ').filter(Boolean); const U = T.filter(x => !VIDES.has(x)); if (U.length) T = U; if (!T.length) return { l: [], mot: '' };
+  // 1 mot tapé contre 1 mot du site : 3 = pareil, 2 = début, moins = avec faute
+  const note = (t, w) => { if (w === t) return 3; if (t.length > 1 && w.startsWith(t)) return 2.2; if (t.length < 4 || w.length < 4) return 0; const max = t.length > 7 ? 2 : 1; let d = ecart(t, w); if (w.length > t.length + 1) d = Math.min(d, ecart(t, w.slice(0, t.length)) + .5); return d <= max + .5 ? 1.6 - d * .3 : 0; };
+  let mot = ''; const l = srIndex().map(o => { let s = 0, exact = true; const vus = [];
+    for (const t of T) { let m = 0, mw = ''; o.fw.forEach(w => { const n = note(t, w) * 2; if (n > m) { m = n; mw = w; } }); o.ww.forEach(w => { const n = note(t, w); if (n > m) { m = n; mw = w; } }); if (!m) return null; if (!mw.startsWith(t)) exact = false; vus.push(mw); s += m; }
+    let c = null; if (o.k && PRODUCTS[o.k].colors) PRODUCTS[o.k].colors.forEach((x, i) => { if (T.some(t => x.n.some(n => plat(n).split(' ').some(w => w === t || t.length > 3 && w.startsWith(t.replace(/s$/, '')))))) c = c == null ? i : c; });
+    return { o, s: s + (o.k ? .5 : 0), exact, vus, c }; }).filter(Boolean).sort((a, b) => b.s - a.s);
+  const best = l.length ? l[0].s : 0, ok = l.filter(x => x.s >= best * .45 && (l[0].exact ? x.exact : true)).slice(0, 8);
+  if (ok.length && !ok[0].exact) mot = ok[0].vus.join(' ');
+  return { l: ok, mot };
+}
+function openSearch() {
+  const idees = [tr('Cadeau', 'Geschenk', 'Gift'), tr('Noël', 'Weihnachten', 'Christmas'), tr('Vanille', 'Vanille', 'Vanilla'), tr('Ourson', 'Rosenbär', 'Rose Bear'), tr('Livraison', 'Lieferung', 'Delivery')];
+  let R = [];
+  const lignes = l => { R = l; return `<ul class="sr-l">${l.map(({ o, c }, i) => `<li><button type="button" data-sr="${i}"><i${o.k ? ` style="--tint:${PRODUCTS[o.k].tint}"` : ''}>${o.k ? `<img src="${prodImg(o.k, c)}" alt=""/>` : IC(o.d)}</i><span><b>${esc(o.t)}${c != null ? ' · ' + pick(PRODUCTS[o.k].colors[c].n) : ''}</b><small>${o.s}</small></span>${o.pr ? `<em>${chf(o.pr)}</em>` : '<em aria-hidden="true">→</em>'}</button></li>`).join('')}</ul>`; };
+  const vide = () => vusHtml() + `<p class="sr-h">${tr('Quelques idées', 'Ein paar Ideen', 'A few ideas')}</p><div class="sr-c">${idees.map(x => `<button type="button" data-id>${x}</button>`).join('')}</div>`;
+  Sheet.open({ kind: 'search', title: tr('Chercher', 'Suchen', 'Search'),
+    body: `<form class="sr-f" role="search"><input type="search" id="sr-q" aria-label="${tr('Chercher', 'Suchen', 'Search')}" placeholder="${tr('Une bougie, une senteur, une question', 'Eine Kerze, ein Duft, eine Frage', 'A candle, a scent, a question')}" autocomplete="off" autocorrect="off" enterkeyhint="search" autofocus/></form><div id="sr-r" aria-live="polite">${vide()}</div>`,
+    after() {
+      const q = $('#sr-q'), out = $('#sr-r');
+      const maj = () => { const v = q.value.trim(); if (!v) { out.innerHTML = vide(); return; } const { l, mot } = chercher(v);
+        out.innerHTML = l.length ? (mot ? `<p class="sr-h">${tr('Résultats pour', 'Ergebnisse für', 'Results for')} « <b>${esc(l[0].o.k && l[0].vus.every(w => l[0].o.fw.includes(w)) ? l[0].o.t : mot)}</b> »</p>` : '') + lignes(l)
+          : `<p class="sr-h">${tr('Rien trouvé pour', 'Nichts gefunden für', 'Nothing found for')} « <b>${esc(v)}</b> ». ${tr('Voici toutes nos bougies :', 'Hier sind alle unsere Kerzen:', 'Here are all our candles:')}</p>` + lignes(srIndex().filter(o => o.k).map(o => ({ o, c: null }))); };
+      q.addEventListener('input', maj); $('.sr-f').addEventListener('submit', e => { e.preventDefault(); q.blur(); });
+      out.addEventListener('click', e => { const id = e.target.closest('[data-id]'); if (id) { q.value = id.textContent; maj(); return; }
+        const b = e.target.closest('[data-sr]'); if (!b) return; const { o, c } = R[+b.dataset.sr]; Sheet.close(); setTimeout(() => o.k ? goBuy(o.k, c || 0) : o.go(), 380); });
+      q.focus({ preventScroll: true });
+    } });
+}
+
 /* ═══════════════ JOURNAL ═══════════════ */
 function journal() {
   $('#jgrid').innerHTML = JOURNAL.map((a, i) => `<button type="button" class="jcard rv" style="--dl:${(i * .07).toFixed(2)}s" data-art="${i}"><div class="jm"><img src="${a.img}" alt="" loading="lazy"/></div><div class="jt">0${i + 1} · ${pick(a.tag)}</div><h3>${pick(a.t)}</h3><span class="jr">${tr('Lire l’article', 'Artikel lesen')} → <small>${readMin(a)} min</small></span></button>`).join('');
@@ -4626,7 +4793,6 @@ function openContact(pre = {}) {
       <div id="ct-ok" class="done" style="display:none"><div class="ck">${ICON.check}</div><div class="h3">${tr('Merci, message envoyé.', 'Danke, Nachricht gesendet.')}</div><p class="pd-desc">${tr('Nous vous répondons très vite.', 'Wir antworten Ihnen sehr bald.')}</p></div>`,
     foot: `<button type="button" class="btn block" id="ct-btn">${tr('Envoyer le message', 'Nachricht senden')}</button>`,
     after() {
-      $('#ct-form').addEventListener('input', e => { const f = e.target.closest('.fld.err'); if (f) f.classList.remove('err'); });
       if (pre.custom) { const sel = $('#ct-subject'); sel.selectedIndex = Math.max(0, [...sel.options].findIndex(o => /mesure|Mass|order/i.test(o.text))); }
       if (pre.msg) $('#ct-msg').value = pre.msg;
       $('#ct-btn').onclick = () => {
@@ -4634,7 +4800,6 @@ function openContact(pre = {}) {
         if (!check([['ct-name', x => x.length > 1], ['ct-email', EMAIL], ['ct-msg', x => x.length > 3]])) return;
         const b = $('#ct-btn'), lbl = b.textContent; b.disabled = true; b.textContent = tr('Envoi…', 'Senden…');
         const data = { nom: v('ct-name'), email: v('ct-email'), sujet: v('ct-subject'), message: v('ct-msg'), langue: LANG.toUpperCase(), date: new Date().toLocaleString('fr-CH') };
-        store('yumiya_contact_orders', data);
         const subj = 'Message (contact) — ' + data.sujet + ' — Yumiya Candle';
         sendForm(Object.assign({ _subject: subj, type: 'Message' }, data, { _replyto: data.email })).then(ok => {
           b.disabled = false; b.textContent = lbl;
@@ -4736,7 +4901,7 @@ function newsPage() {
         <div class="nw-fh"><h2>${tr('Et la prochaine ?', 'Und die nächste?', 'And the next one?')}</h2><p>${tr('Laissez votre email : nous vous écrivons à chaque nouvelle création, jamais plus.', 'Hinterlassen Sie Ihre E-Mail: Wir schreiben Ihnen bei jeder neuen Kreation, nie mehr.', 'Leave your email and we will write to you for each new creation, never more.')}</p></div>
         <div class="nw-row">
           <div class="fld"><input id="nw-name" autocomplete="given-name" placeholder=" "/><label for="nw-name">${tr('Prénom (facultatif)', 'Vorname (optional)', 'First name (optional)')}</label></div>
-          <div class="fld"><input id="nw-email" type="email" inputmode="email" autocomplete="email" required placeholder=" "/><label for="nw-email">Email</label></div>
+          <div class="fld"><input id="nw-email" type="email" inputmode="email" autocomplete="email" required placeholder=" "/><label for="nw-email">Email</label><div class="msg" id="nw-email-m" role="status"></div></div>
         </div>
         <button class="btn light block" type="submit" id="nw-btn">${tr('M’avertir des sorties', 'Mich benachrichtigen', 'Notify me')}</button>
         <p class="nw-msg" id="nw-msg" role="status"></p>
@@ -4760,12 +4925,11 @@ function newsPage() {
     cd.querySelector('.nw-buy .btn').addEventListener('click', e => { if (c < 0) return; e.preventDefault(); e.stopPropagation(); goBuy(k, c); }); });
   const stp = sec.querySelector('.nw-steps'); new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { stp.classList.add('go'); o.disconnect(); } }, { threshold: .35 }).observe(stp);
   const f = $('#nw-form'), em = $('#nw-email'), msg = $('#nw-msg'), btn = $('#nw-btn');
-  em.addEventListener('input', () => em.closest('.fld').classList.remove('err'));
   f.addEventListener('submit', e => {
     e.preventDefault(); const v = em.value.trim(), name = $('#nw-name').value.trim();
-    if (!EMAIL(v)) { em.closest('.fld').classList.add('err'); msg.textContent = tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.', 'Please enter a valid email.'); em.focus(); return; }
+    if (!EMAIL(v)) { etat(em, false, motif('nw-email', v) || tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.', 'Please enter a valid email.')); em.focus(); return; }
     const data = { prenom: name, email: v, collections: all, langue: LANG.toUpperCase(), date: new Date().toLocaleString('fr-CH') };
-    store('yumiya_alerts', data);
+    garder('yumiya_alerts', { prenom: name, email: v });
     btn.disabled = true; msg.textContent = tr('Envoi…', 'Senden…', 'Sending…');
     // 1) la personne est ajoutée à la liste Brevo « Alertes nouveautés » (pour l’envoi groupé le jour de la sortie)
     const brevo = brevoAdd(v, name, data.collections);
@@ -4804,6 +4968,7 @@ const LEGAL = {
     [['Activité', 'Tätigkeit'], ['Fabrication artisanale et vente en ligne de bougies, en Suisse. Yumiya Candle est une entreprise d’élèves de l’École Supérieure de Commerce de La Neuveville.', 'Handwerkliche Herstellung und Online-Verkauf von Kerzen in der Schweiz. Yumiya Candle ist ein Schülerunternehmen der Handelsmittelschule La Neuveville.']],
     [['Propriété intellectuelle', 'Geistiges Eigentum'], ['Les textes, photographies, logo et éléments graphiques de ce site sont la propriété de Yumiya Candle. Toute reproduction sans autorisation écrite préalable est interdite.', 'Texte, Fotos, Logo und grafische Elemente dieser Website sind Eigentum von Yumiya Candle. Jede Vervielfältigung ohne vorherige schriftliche Genehmigung ist untersagt.']],
     [['Données personnelles', 'Personendaten'], ['Les informations transmises via nos formulaires (nom, adresse, email, téléphone) servent uniquement au traitement de votre commande ou de votre demande, et à vous prévenir des nouveautés si vous vous inscrivez. Elles nous parviennent par les services Formspree et EmailJS, qui peuvent les traiter hors de Suisse. Elles ne sont jamais revendues. Vous pouvez demander leur suppression à tout moment par email.', 'Die über unsere Formulare übermittelten Angaben (Name, Adresse, E-Mail, Telefon) dienen ausschliesslich der Bearbeitung Ihrer Bestellung oder Anfrage und, falls Sie sich anmelden, der Information über Neuheiten. Sie erreichen uns über die Dienste Formspree und EmailJS, die sie auch ausserhalb der Schweiz bearbeiten können. Sie werden nie weiterverkauft. Sie können jederzeit per E-Mail deren Löschung verlangen.']],
+    [['Sur votre appareil', 'Auf Ihrem Gerät', 'On your device'], ['Votre panier, vos favoris, les bougies vues récemment et votre dernière adresse de livraison sont gardés dans votre navigateur, pour vous faire gagner du temps. Vous pouvez effacer l’adresse au moment de commander.', 'Ihr Warenkorb, Ihre Favoriten, zuletzt angesehene Kerzen und Ihre letzte Lieferadresse werden in Ihrem Browser gespeichert, damit es schneller geht. Die Adresse können Sie beim Bestellen löschen.', 'Your bag, your saved candles, recently viewed candles and your last delivery address are kept in your browser to save you time. You can clear the address when ordering.']],
     [['Responsabilité', 'Haftung'], ['Nous apportons le plus grand soin aux informations publiées sur ce site, sans pouvoir garantir qu’elles soient exemptes d’erreurs. Les couleurs des produits peuvent légèrement varier selon l’écran.', 'Wir pflegen die Angaben auf dieser Website mit grösster Sorgfalt, können aber keine Fehlerfreiheit garantieren. Die Farben der Produkte können je nach Bildschirm leicht abweichen.']]
   ]],
   cgv: [['Conditions de vente', 'Verkaufsbedingungen'], [
@@ -5117,7 +5282,12 @@ function buyImgs(k, c) {
   return { lav: ['img/cut-lav.webp', 'img/p-lav.webp'], aut: ['img/cut-aut.webp', 'img/p-aut.webp'] }[k];
 }
 const isCut = s => /cut-|tulip-hq|ginger-|bear-/.test(s);
+/* Le vrai prix dès le début : livraison comprise. Si le panier n’est pas vide, elle y est déjà comptée une fois. */
+function bvTot() { const s = PRODUCTS[BUY.k].price * BUY.qty; return cartN() ? [tr('Livraison déjà comptée', 'Versand schon gezählt', 'Delivery already counted'), s] : [tr('Avec livraison', 'Mit Versand', 'With delivery'), s + SITE.shipping]; }
+const bvLg = () => `${BUY.qty} × ${chf(PRODUCTS[BUY.k].price)}` + (cartN() ? '' : ` + ${tr('livraison', 'Versand', 'delivery')} ${chf(SITE.shipping)}`);
+function bvMaj() { const l = $('#bv-tl'); if (!l || VIEW !== 'acheter') return; const [t, v] = bvTot(); l.textContent = t; $('#bv-tot').textContent = chf(v); $('#bv-sum .bv-sl span').textContent = bvLg(); }
 function renderBuy(keep) {
+  vu(BUY.k, BUY.color);
   const k = BUY.k, p = PRODUCTS[k], el = $('#acheter'), y = scrollY, wasOn = keep && $('#bv-sum') && $('#bv-sum').classList.contains('on');
   const imgs = buyImgs(k, BUY.color);
   const fig = (s, i) => `<figure class="${isCut(s) ? 'cut' : 'ph'}${i ? '' : ' on'}"><img src="${s}" alt="${esc(pick(p.full))}"/></figure>`;
@@ -5142,11 +5312,11 @@ function renderBuy(keep) {
         <p class="bv-safe"><b>${tr('En toute sécurité.', 'Sicher geniessen.', 'Burn it safely.')}</b> ${tr('Ne laissez jamais une bougie allumée sans surveillance. Gardez-la loin des enfants, des animaux et de tout ce qui peut brûler.', 'Lassen Sie eine brennende Kerze nie unbeaufsichtigt. Halten Sie sie fern von Kindern, Tieren und allem, was brennen kann.', 'Never leave a burning candle unattended. Keep it away from children, pets and anything that can catch fire.')}${k === 'tulip' || k === 'bear' ? '' : ' ' + tr('Elle a l’air gourmande, mais elle ne se mange pas.', 'Sie sieht lecker aus, ist aber nicht essbar.', 'It looks delicious, but it is not edible.')}</p>
         ${PP[k] ? `<button type="button" class="link" data-page="${k}">${tr('Découvrir ' + pick(p.name) + ' en détail', pick(p.name) + ' im Detail entdecken', 'Explore ' + pick(p.name) + ' in detail')} ›</button>` : ''}
       </div>
-    </div></div>
+    </div>${vusHtml(k)}</div>
     <div class="bv-sum${wasOn ? ' on' : ''}" id="bv-sum"><div class="bv-sum-in">
       <img id="bv-sim" src="${imgs[0]}" alt=""/>
-      <div class="bv-sl"><b>${pick(p.name)}${p.colors ? ' · ' + pick(p.colors[BUY.color].n) : ''}</b><span>${BUY.qty} × ${chf(p.price)} · ${tr('livraison', 'Versand', 'shipping')} 8.90 CHF</span></div>
-      <div class="bv-tot"><span>${tr('Total', 'Total', 'Total')}</span><b id="bv-tot">${chf(p.price * BUY.qty)}</b></div>
+      <div class="bv-sl"><b>${pick(p.name)}${p.colors ? ' · ' + pick(p.colors[BUY.color].n) : ''}</b><span>${bvLg()}</span></div>
+      <div class="bv-tot"><span id="bv-tl">${bvTot()[0]}</span><b id="bv-tot">${chf(bvTot()[1])}</b></div>
       <button type="button" class="btn" id="bv-add">${tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag')}</button>
     </div></div>`;
   if (keep) scrollTo(0, y);
@@ -5168,13 +5338,12 @@ function renderBuy(keep) {
   $$('#acheter [data-bm]').forEach(b => b.onclick = () => { const x = b.dataset.bm; if (x === BUY.k) return; haptic(); BUY = { k: x, color: 0, qty: BUY.qty }; try { history.replaceState(null, '', location.pathname + '#/acheter/' + x); } catch (e) {} ROUTE = location.hash; renderBuy(true); });
   $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true); if (av) couler(av); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
   $$('#acheter [data-bq]').forEach(b => b.onclick = () => { BUY.qty = +b.dataset.bq; haptic(); $$('#acheter [data-bq]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
-    $('#bv-sum .bv-sl span').textContent = `${BUY.qty} × ${chf(p.price)} · ${tr('livraison', 'Versand', 'shipping')} 8.90 CHF`; countTo($('#bv-tot'), p.price * BUY.qty); });
+    $('#bv-sum .bv-sl span').textContent = bvLg(); countTo($('#bv-tot'), bvTot()[1]); });
   $('#bv-add').onclick = e => { addToCart(k, BUY.qty, p.colors ? BUY.color : null); addedBtn(e.currentTarget); };
-  // la barre de résumé glisse quand on descend dans la page
-  const sum = $('#bv-sum'), top = el.querySelector('.bv-top');
-  // et s’efface devant le pied de page, pour ne rien y cacher
-  let bas = true, pied = false; const show = () => sum.classList.toggle('on', !bas && !pied && VIEW === 'acheter');
-  new IntersectionObserver(([en]) => { bas = en.isIntersecting; show(); }).observe(top);
+  // la barre d’achat est là dès le début ; elle s’efface seulement
+  const sum = $('#bv-sum');
+  // devant le pied de page, pour ne rien y cacher
+  let pied = false; const show = () => sum.classList.toggle('on', !pied && VIEW === 'acheter');
   const oF = new IntersectionObserver(([en]) => { if (!sum.isConnected) return oF.disconnect(); pied = en.isIntersecting; show(); }, { rootMargin: '0px 0px -90px 0px' }); oF.observe($('footer'));
 }
 // nouveau coloris : il monte du bas vers le haut, comme de la cire qu’on verse, par-dessus l’ancien
@@ -5599,6 +5768,7 @@ configurator();
 bentoFlame();
 favUpd();
 $('#fav-btn').addEventListener('click', openFavs);
+$('#sr-btn').addEventListener('click', openSearch);
 $('#story-open').addEventListener('click', openStory);
 addEventListener('scroll', () => requestAnimationFrame(bagbar), { passive: true });
 $('#bagbar').addEventListener('click', openCart);
