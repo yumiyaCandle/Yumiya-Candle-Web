@@ -2238,7 +2238,18 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .mnav{padding-bottom:18px}.mnav a,.mnav button{padding:.78rem 0;font-size:var(--t7);line-height:1.1}
 .mn-2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.mn-2 h3{font:600 var(--t1)/1.3 var(--sans);color:var(--ink-3);margin:0 0 4px}
 .mn-2 a,.mn-2 button{display:flex;align-items:center;min-height:42px;width:100%;text-align:left;font-size:var(--t4);color:var(--ink)}.mn-2 a[aria-current]{color:var(--lav)}.mn-2 a:hover,.mn-2 button:hover{color:var(--lav)}
-.mn-2>div{animation:mnIn .5s var(--ease) .14s both}
+/* ouverture en rond depuis les deux traits */
+.menu{position:fixed;inset:0;z-index:59;background:#EDE3F6;color:var(--ink);clip-path:circle(0px at var(--mx) var(--my));transition:clip-path .5s cubic-bezier(.5,0,.2,1)}.menu[hidden]{display:none}
+.menu.on{clip-path:circle(var(--mr) at var(--mx) var(--my));transition:clip-path .66s cubic-bezier(.45,0,.15,1)}.menu.vite{opacity:0;clip-path:none;transition:opacity .16s}
+.mn-in{position:absolute;inset:calc(var(--hd-h) + 4px) 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:10px 22px calc(18px + env(safe-area-inset-bottom))}
+.mn-g{display:grid}.mn-g a{display:block;padding:4px 0;font:400 clamp(2.1rem,min(11vw,6.4svh),3.4rem)/1.14 var(--serif);letter-spacing:-.02em;color:var(--ink)}.menu a[aria-current]{color:var(--lav)}.mn-g a:active{color:var(--lav)}
+.mn-g a,.mn-v{opacity:0;transform:translate3d(0,26px,0);transition:opacity .2s,transform .4s var(--ease)}
+.menu.on :is(.mn-g a,.mn-v){opacity:1;transform:none;transition:opacity .42s calc(.15s + var(--i)*.045s),transform .62s cubic-bezier(.2,.8,.2,1) calc(.15s + var(--i)*.045s)}
+.menu .mn-2 :is(a,button){min-height:40px}.menu .mn-2 h3{color:#5F4F6B}
+.mn-p{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px;flex:none}.mn-p a{position:relative;aspect-ratio:1;border-radius:14px}.mn-p a:active{transform:scale(.95)}.mn-p img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
+.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:var(--ink)}
+#menu-btn path{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,.9,.2,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.menu,.menu.on{clip-path:none;transition:opacity .2s}.menu:not(.on){opacity:0}.menu.on :is(.mn-g a,.mn-v),.mn-g a,.mn-v,#menu-btn path{transition:none;transform:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Boutique : toute la gamme d’un coup d’œil, des fiches strictement alignées */
 .store-hd{padding-bottom:14px}.st-h{font-size:var(--h-xl);max-width:20ch}.st-top{align-items:flex-end}
@@ -2300,7 +2311,7 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 /* Boutique : la suite se devine sous les fiches, sur un fond teinté, avec l’invitation à défiler */
 #collection{padding-bottom:58px!important}.st-show{background:linear-gradient(#EFE7F6,#F8F1F6 34%,#fff 78%)}
 .sh-go{display:flex;justify-content:center;height:0;position:relative;z-index:4}.sh-go .ho-go{position:absolute;top:36px;left:50%;transform:translateX(-50%);bottom:auto;margin:0}
-@media (prefers-reduced-motion:reduce){.pn-bar,.bagbar,.cfg-view{transition:none}.ln-bag,.mn-2>div{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.pn-bar,.bagbar,.cfg-view{transition:none}.ln-bag{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2322,7 +2333,7 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
       <button type="button" class="icon-btn" id="sr-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
       <button type="button" class="icon-btn favb" id="fav-btn" aria-label="Favoris"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg><b id="fav-n">0</b></button>
       <button type="button" class="icon-btn bag" id="bag-btn" aria-label="Panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke-linecap="round"/></svg><b id="bag-n">0</b></button>
-      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+      <button type="button" class="icon-btn burger" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 9h16"/><path d="M4 15h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -5003,17 +5014,52 @@ function bentoFlame() {
 }
 
 /* ═══════════════ MENU & TEXTES LÉGAUX ═══════════════ */
-function openMenu() {
-  Sheet.open({ kind: 'menu', title: 'Menu',
-    body: (() => { const at = { acheter: 'boutique' }[VIEW] || VIEW, cur = h => h === '#/' + (at === 'home' ? '' : at) ? ' aria-current="page"' : '';
-      const big = [['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/creer', tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')]];
-      const sm = [['#/atelier', tr('L’atelier', 'Das Atelier', 'The workshop')], ['#/maison', tr('Notre histoire', 'Unsere Geschichte', 'Our story')], ['#/journal', 'Journal'], ['#questions', tr('Questions', 'Fragen')]];
-      return `<nav class="mnav" aria-label="Menu">${big.map(([h, t]) => `<a href="${h}" data-close${cur(h)}>${t}<span>→</span></a>`).join('')}</nav>
-      <div class="mn-2"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}" data-close${cur(h)}>${t}</a>`).join('')}</div>
-        <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-quiz>${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-favs>${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure" data-close>${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-contact>${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
-      <div class="lang" style="display:inline-flex;margin-top:1.4rem" role="group" aria-label="Langue / Sprache / Language"><button type="button" data-lang="fr" aria-pressed="${LANG === 'fr'}"><span>Français</span></button><button type="button" data-lang="de" aria-pressed="${LANG === 'de'}"><span>Deutsch</span></button><button type="button" data-lang="en" aria-pressed="${LANG === 'en'}"><span>English</span></button></div>`; })(),
-    after() { $$('#sh-body [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); } });
-}
+// le menu s’ouvre en rond depuis les deux traits, qui deviennent une croix
+const Menu = (() => {
+  const hd = $('#hd'), btn = $('#menu-btn'); let el = null, on = false, pushed = false, t1 = 0, t2 = 0;
+  const html = () => { const at = { acheter: 'boutique' }[VIEW] || VIEW, cur = h => h === '#/' + (at === 'home' ? '' : at) ? ' aria-current="page"' : '';
+    const big = [['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/creer', tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')]];
+    const sm = [['#/atelier', tr('L’atelier', 'Das Atelier', 'The workshop')], ['#/maison', tr('Notre histoire', 'Unsere Geschichte', 'Our story')], ['#/journal', 'Journal'], ['#questions', tr('Questions', 'Fragen')]];
+    return `<div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a href="${h}" style="--i:${n}"${cur(h)}>${t}</a>`).join('')}</nav>
+      <div class="mn-2 mn-v" style="--i:4"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
+        <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-m="quiz">${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-m="favs">${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure">${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-m="contact">${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
+      <div class="mn-p mn-v" style="--i:6">${SHOP_ORDER().map(k => `<a href="#/acheter/${k}" aria-label="${esc(pick(PRODUCTS[k].full))}" style="background:${PRODUCTS[k].tint}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : PRODUCTS[k].cut}" alt=""/></a>`).join('')}</div>
+      <div class="mn-b mn-v" style="--i:7"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div></div>`; };
+  const rond = () => { const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px'); el.style.setProperty('--mr', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 'px'); };
+  const verrou = v => { document.body.style.overflow = v ? 'hidden' : ''; document.body.classList.toggle('locked', v); $('#page').inert = v; $('#lnav').inert = v; btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v ? tr('Fermer le menu', 'Menü schliessen', 'Close menu') : 'Menu'); };
+  function open() {
+    if (on) return; on = true; clearTimeout(t1); clearTimeout(t2); closeMini(); $('#toast').classList.remove('on');
+    if (!el) { el = document.createElement('div'); el.className = 'menu'; el.id = 'menu'; hd.after(el); btn.setAttribute('aria-controls', 'menu'); el.addEventListener('click', clic); }
+    if (el.hidden || !el.innerHTML) { el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); }
+    el.hidden = false; el.inert = false; el.classList.remove('vite'); hd.classList.remove('hide'); rond(); el.offsetWidth;
+    hd.classList.add('menu-on'); el.classList.add('on'); verrou(true); setTimeout(bagbar, 0);
+    try { history.pushState({ menu: 1 }, ''); pushed = true; } catch (e) {}
+  }
+  function close(o = {}) {
+    if (!on) return; on = false; verrou(false); el.inert = true; el.classList.toggle('vite', !!o.vite); rond(); el.classList.remove('on'); setTimeout(bagbar, 0);
+    t1 = setTimeout(() => hd.classList.remove('menu-on'), o.vite || RM.matches ? 0 : 230);
+    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); }, 560);
+    if (pushed && !o.garde) { pushed = false; history.back(); }
+  }
+  // l’adresse du menu ouvert est remplacée par celle de la page choisie : « retour » ne passe jamais par un menu vide
+  const prend = () => { const p = pushed; pushed = false; return p; };
+  function clic(e) {
+    const m = e.target.closest('[data-m]'), a = e.target.closest('a[href]'); if (!m && !a) return; e.preventDefault(); e.stopPropagation();
+    if (m) { close(); setTimeout(() => m.dataset.m === 'quiz' ? openQuiz(true) : m.dataset.m === 'favs' ? openFavs() : openContact({ custom: false }), 300); return; }
+    const h = a.getAttribute('href'), cible = h.startsWith('#/') ? null : $(h), vue = cible && cible.closest('[data-view]');
+    if (h.startsWith('#/') ? !a.hasAttribute('aria-current') || VIEW === 'acheter' : vue && vue.dataset.view !== VIEW) { close({ garde: true }); goTo(h); }
+    else { close(); setTimeout(() => goTo(h), 260); }
+  }
+  btn.addEventListener('click', () => on ? close() : open());
+  // la loupe et le panier restent utilisables : le menu s’efface d’abord
+  hd.querySelector('#sr-btn').addEventListener('click', () => { if (on) close({ vite: true }); }, true);
+  ['#bag-btn', '.brand'].forEach(q => { const b = hd.querySelector(q); b.addEventListener('click', e => { if (!on) return; e.preventDefault(); e.stopImmediatePropagation(); close({ vite: true }); setTimeout(() => b.click(), 180); }, true); });
+  addEventListener('popstate', () => { if (on) { pushed = false; close({ garde: true }); } });
+  addEventListener('keydown', e => { if (on && e.key === 'Escape') { close(); btn.focus({ preventScroll: true }); } });
+  addEventListener('resize', () => { if (on) innerWidth > 900 ? close({ vite: true }) : rond(); });
+  return { open, close, prend, get isOpen() { return on; }, get bouge() { return !!el && !el.hidden; } };
+})();
+const openMenu = () => Menu.open();
 const LEGAL = {
   legal: [['Mentions légales', 'Impressum'], [
     [['Éditeur du site', 'Herausgeber'], ['Yumiya Candle<br/>Route de Neuchâtel 7, 2520 La Neuveville, Suisse<br/>Email : <a href="mailto:yumiyacandle@outlook.com">yumiyacandle@outlook.com</a><br/>Instagram : @yumiya.candle', 'Yumiya Candle<br/>Route de Neuchâtel 7, 2520 La Neuveville, Schweiz<br/>E-Mail: <a href="mailto:yumiyacandle@outlook.com">yumiyacandle@outlook.com</a><br/>Instagram: @yumiya.candle']],
@@ -5081,7 +5127,6 @@ function goTo(h) {
   if (vs && vs.dataset.view !== VIEW) { go('#/' + (vs.dataset.view === 'home' ? '' : vs.dataset.view)); setTimeout(() => goTo(h), 90); return; }
   const el = h === '#top' ? document.body : $(h); if (!el) return; const y = h === '#top' ? 0 : el.getBoundingClientRect().top + scrollY - ($('#lnav').hidden ? (h === '#collection' ? 96 : 0) : 100); scrollTo({ top: y, behavior: RM.matches ? 'auto' : 'smooth' }); }
 $('#bag-btn').addEventListener('click', () => VIEW === 'panier' ? scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }) : $('#mini').classList.contains('on') ? closeMini() : openMini());
-$('#menu-btn').addEventListener('click', openMenu);
 
 /* ═══════════════ ONGLETS : une page par rubrique (#/boutique, #/acheter/lav…) ═══════════════ */
 let VIEW = '', ROUTE = '', navUpd = () => {}, BUY = { k: '', color: 0, qty: 1 };
@@ -5091,8 +5136,8 @@ const POS = {}; let navDepth = 0;
 function go(h) {
   if (h === '#/') h = '';
   POS[location.hash || '#/'] = scrollY;
-  if (h !== location.hash) { try { history.pushState(null, '', location.pathname + h); navDepth++; } catch (e) {} }
-  if (document.startViewTransition && !RM.matches) { const t = document.startViewTransition(() => route(false)); t.ready.catch(() => {}); t.finished.catch(() => {}); } else route(true);
+  if (h !== location.hash) { try { history[Menu.prend() ? 'replaceState' : 'pushState'](null, '', location.pathname + h); navDepth++; } catch (e) {} }
+  if (Menu.bouge) route(false); else if (document.startViewTransition && !RM.matches) { const t = document.startViewTransition(() => route(false)); t.ready.catch(() => {}); t.finished.catch(() => {}); } else route(true);
 }
 function route(anim, restore) {
   const m = location.hash.match(/^#\/([\w-]*)(?:\/(\w+))?/);
