@@ -2239,17 +2239,18 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .mn-2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.mn-2 h3{font:600 var(--t1)/1.3 var(--sans);color:var(--ink-3);margin:0 0 4px}
 .mn-2 a,.mn-2 button{display:flex;align-items:center;min-height:42px;width:100%;text-align:left;font-size:var(--t4);color:var(--ink)}.mn-2 a[aria-current]{color:var(--lav)}.mn-2 a:hover,.mn-2 button:hover{color:var(--lav)}
 /* ouverture en rond depuis les deux traits */
-.menu{position:fixed;inset:0;z-index:59;background:#EDE3F6;color:var(--ink);clip-path:circle(0px at var(--mx) var(--my));transition:clip-path .5s cubic-bezier(.5,0,.2,1)}.menu[hidden]{display:none}
-.menu.on{clip-path:circle(var(--mr) at var(--mx) var(--my));transition:clip-path .66s cubic-bezier(.45,0,.15,1)}.menu.vite{opacity:0;clip-path:none;transition:opacity .16s}
+.menu{position:fixed;inset:0;z-index:59;overflow:hidden;color:var(--ink)}.menu[hidden],.hd-fond[hidden]{display:none}.hd-fond{position:fixed;top:0;left:0;right:0;z-index:40}
+.mn-c{position:absolute;border-radius:50%;background:#EDE3F6;transform:scale(0);will-change:transform;transition:transform .52s cubic-bezier(.42,0,.28,1) .05s}.menu.on .mn-c{transform:scale(2);transition:transform .64s cubic-bezier(.4,.02,.12,1)}
+.menu.vite{opacity:0;transition:opacity .16s}
 .mn-in{position:absolute;inset:calc(var(--hd-h) + 4px) 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:10px 22px calc(18px + env(safe-area-inset-bottom))}
 .mn-g{display:grid}.mn-g a{display:block;padding:4px 0;font:400 clamp(2.1rem,min(11vw,6.4svh),3.4rem)/1.14 var(--serif);letter-spacing:-.02em;color:var(--ink)}.menu a[aria-current]{color:var(--lav)}.mn-g a:active{color:var(--lav)}
-.mn-g a,.mn-v{opacity:0;transform:translate3d(0,26px,0);transition:opacity .2s,transform .4s var(--ease)}
+.mn-g a,.mn-v{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .11s linear calc((7 - var(--i))*.008s),transform .2s ease-in}
 .menu.on :is(.mn-g a,.mn-v){opacity:1;transform:none;transition:opacity .42s calc(.15s + var(--i)*.045s),transform .62s cubic-bezier(.2,.8,.2,1) calc(.15s + var(--i)*.045s)}
 .menu .mn-2 :is(a,button){min-height:40px}.menu .mn-2 h3{color:#5F4F6B}
 .mn-p{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px;flex:none}.mn-p a{position:relative;aspect-ratio:1;border-radius:14px}.mn-p a:active{transform:scale(.95)}.mn-p img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
-.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;color:var(--ink)}
-#menu-btn path{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.3,.9,.2,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
-@media (prefers-reduced-motion:reduce){.menu,.menu.on{clip-path:none;transition:opacity .2s}.menu:not(.on){opacity:0}.menu.on :is(.mn-g a,.mn-v),.mn-g a,.mn-v,#menu-btn path{transition:none;transform:none}}
+.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}.hd.menu-on .brand{transition:color .2s}.hd.menu-on .hd-act{transition:color .15s .2s}.hd.menu-enc .hd-bar.hd-bar.hd-bar{color:var(--ink)}
+#menu-btn path{transform-origin:12px 12px;transition:transform .46s cubic-bezier(.4,0,.12,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.mn-c.mn-c.mn-c{transform:scale(2);transition:none}.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.on :is(.mn-g a,.mn-v),.mn-g a,.mn-v,#menu-btn path{transition:none;transform:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Boutique : toute la gamme d’un coup d’œil, des fiches strictement alignées */
 .store-hd{padding-bottom:14px}.st-h{font-size:var(--h-xl);max-width:20ch}.st-top{align-items:flex-end}
@@ -5022,35 +5023,41 @@ const Menu = (() => {
   const html = () => { const at = { acheter: 'boutique' }[VIEW] || VIEW, cur = h => h === '#/' + (at === 'home' ? '' : at) ? ' aria-current="page"' : '';
     const big = [['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/creer', tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')]];
     const sm = [['#/atelier', tr('L’atelier', 'Das Atelier', 'The workshop')], ['#/maison', tr('Notre histoire', 'Unsere Geschichte', 'Our story')], ['#/journal', 'Journal'], ['#questions', tr('Questions', 'Fragen')]];
-    return `<div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a href="${h}" style="--i:${n}"${cur(h)}>${t}</a>`).join('')}</nav>
+    return `<i class="mn-c"></i><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a href="${h}" style="--i:${n}"${cur(h)}>${t}</a>`).join('')}</nav>
       <div class="mn-2 mn-v" style="--i:4"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
         <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-m="quiz">${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-m="favs">${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure">${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-m="contact">${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
       <div class="mn-p mn-v" style="--i:6">${SHOP_ORDER().map(k => `<a href="#/acheter/${k}" aria-label="${esc(pick(PRODUCTS[k].full))}" style="background:${PRODUCTS[k].tint}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : PRODUCTS[k].cut}" alt=""/></a>`).join('')}</div>
       <div class="mn-b mn-v" style="--i:7"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div></div>`; };
-  const rond = () => { const b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; el.style.setProperty('--mx', x + 'px'); el.style.setProperty('--my', y + 'px'); el.style.setProperty('--mr', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 'px'); };
-  const verrou = v => { document.body.style.overflow = v ? 'hidden' : ''; document.body.classList.toggle('locked', v); $('#page').inert = v; $('#lnav').inert = v; btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v ? tr('Fermer le menu', 'Menü schliessen', 'Close menu') : 'Menu'); };
+  // le rond est un vrai disque qu’on agrandit : l’écran ne fait que le mettre à l’échelle, rien n’est redessiné
+  const rond = () => { const c = el.querySelector('.mn-c'), b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 8; c.style.cssText = `width:${R}px;height:${R}px;left:${x - R / 2}px;top:${y - R / 2}px`; };
+  // pendant que le menu est là, le fond de l’en-tête reste dessous : le rond le découvre comme le reste de la page
+  const bar = hd.querySelector('.hd-bar'), fond = document.createElement('div'); fond.className = 'hd-fond'; fond.hidden = true; hd.before(fond);
+  const verrou = v => { document.body.style.overflow = v ? 'hidden' : ''; document.body.classList.toggle('locked', v); $('#page').inert = v; $('#lnav').inert = v; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-label', v ? tr('Fermer le menu', 'Menü schliessen', 'Close menu') : 'Menu'); };
   function open() {
     if (on) return; on = true; clearTimeout(t1); clearTimeout(t2); closeMini(); $('#toast').classList.remove('on');
     if (!el) { el = document.createElement('div'); el.className = 'menu'; el.id = 'menu'; hd.after(el); btn.setAttribute('aria-controls', 'menu'); el.addEventListener('click', clic); }
     if (el.hidden || !el.innerHTML) { el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); }
     el.hidden = false; el.inert = false; el.classList.remove('vite'); hd.classList.remove('hide'); rond(); el.offsetWidth;
-    hd.classList.add('menu-on'); el.classList.add('on'); verrou(true); setTimeout(bagbar, 0);
-    try { history.pushState({ menu: 1 }, ''); pushed = true; } catch (e) {}
+    if (!hd.classList.contains('menu-on')) { const c = getComputedStyle(bar); fond.style.cssText = `background:${c.backgroundColor};box-shadow:${c.boxShadow};height:${bar.offsetHeight}px`; fond.hidden = false; }
+    hd.classList.add('menu-on', 'menu-enc'); el.classList.add('on'); verrou(true); setTimeout(bagbar, 0);
+    if (!pushed) try { history.pushState({ menu: 1 }, ''); pushed = true; } catch (e) {}
   }
   function close(o = {}) {
-    if (!on) return; on = false; verrou(false); el.inert = true; el.classList.toggle('vite', !!o.vite); rond(); el.classList.remove('on'); setTimeout(bagbar, 0);
-    t1 = setTimeout(() => hd.classList.remove('menu-on'), o.vite || RM.matches ? 0 : 230);
-    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); }, 560);
-    if (pushed && !o.garde) { pushed = false; history.back(); }
+    if (!on) return; on = false; el.inert = true; btn.setAttribute('aria-expanded', 'false'); el.classList.toggle('vite', !!o.vite); el.classList.remove('on');
+    // fermeture simple : tout le travail (déverrouiller la page, historique) attend la fin du mouvement
+    const recule = () => { if (pushed && !o.garde) { pushed = false; history.back(); } };
+    if (o.vite || o.tot || o.garde) { verrou(false); recule(); }
+    t1 = setTimeout(() => hd.classList.remove('menu-enc'), o.vite || RM.matches ? 0 : 240);
+    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); hd.classList.remove('menu-on'); fond.hidden = true; if (!(o.vite || o.tot || o.garde)) { verrou(false); recule(); } setTimeout(bagbar, 0); }, o.vite || RM.matches ? 180 : 590);
   }
   // l’adresse du menu ouvert est remplacée par celle de la page choisie : « retour » ne passe jamais par un menu vide
   const prend = () => { const p = pushed; pushed = false; return p; };
   function clic(e) {
     const m = e.target.closest('[data-m]'), a = e.target.closest('a[href]'); if (!m && !a) return; e.preventDefault(); e.stopPropagation();
-    if (m) { close(); setTimeout(() => m.dataset.m === 'quiz' ? openQuiz(true) : m.dataset.m === 'favs' ? openFavs() : openContact({ custom: false }), 300); return; }
+    if (m) { close({ tot: true }); setTimeout(() => m.dataset.m === 'quiz' ? openQuiz(true) : m.dataset.m === 'favs' ? openFavs() : openContact({ custom: false }), 300); return; }
     const h = a.getAttribute('href'), cible = h.startsWith('#/') ? null : $(h), vue = cible && cible.closest('[data-view]');
     if (h.startsWith('#/') ? !a.hasAttribute('aria-current') || VIEW === 'acheter' : vue && vue.dataset.view !== VIEW) { close({ garde: true }); goTo(h); }
-    else { close(); setTimeout(() => goTo(h), 260); }
+    else { close({ tot: true }); setTimeout(() => goTo(h), 260); }
   }
   btn.addEventListener('click', () => on ? close() : open());
   // la loupe et le panier restent utilisables : le menu s’efface d’abord
@@ -5134,7 +5141,7 @@ $('#bag-btn').addEventListener('click', () => VIEW === 'panier' ? scrollTo({ top
 let VIEW = '', ROUTE = '', navUpd = () => {}, BUY = { k: '', color: 0, qty: 1 };
 const VIEWS = ['home', 'boutique', 'nouveautes', 'atelier', 'creer', 'journal', 'maison', 'acheter', 'panier', 'introuvable'];
 const TITLE0 = document.title;
-const POS = {}; let navDepth = 0;
+const POS = {}; let navDepth = 0, ICI = location.hash;
 function go(h) {
   if (h === '#/') h = '';
   POS[location.hash || '#/'] = scrollY;
@@ -5145,7 +5152,7 @@ function route(anim, restore) {
   const m = location.hash.match(/^#\/([\w-]*)(?:\/(\w+))?/);
   let v = m && VIEWS.includes(m[1]) ? m[1] : m && m[1] ? 'introuvable' : 'home', arg = m && m[2];
   if (v === 'acheter' && !PRODUCTS[arg]) arg = 'lav';
-  ROUTE = m ? location.hash : '';
+  ROUTE = m ? location.hash : ''; ICI = location.hash;
   const newBuy = v === 'acheter' && (VIEW !== 'acheter' || arg !== BUY.k);
   closeMini();
   if (newBuy) { BUY = { k: arg, color: BUY_C, qty: 1 }; BUY_C = 0; renderBuy(); }
@@ -5879,7 +5886,7 @@ $('#yr').textContent = new Date().getFullYear();
 heroOut();
 ecranEquipe() || reprendrePaiement();
 route(false);
-addEventListener('popstate', () => { if (!/^#p\//.test(location.hash)) { navDepth = Math.max(0, navDepth - 1); route(false, true); } });
+addEventListener('popstate', () => { if (location.hash === ICI) return; /* on a seulement fermé le menu ou une fenêtre : la page ne bouge pas */ if (!/^#p\//.test(location.hash)) { navDepth = Math.max(0, navDepth - 1); route(false, true); } });
 if (/^#p\/\w+/.test(location.hash)) { const k = location.hash.slice(3); if (PP[k]) setTimeout(() => openPage(k, false), 300); }
 
 </script>
