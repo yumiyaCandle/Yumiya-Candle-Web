@@ -1991,15 +1991,16 @@ body[data-view=panier] .closing{display:none}
 /* recherche */
 /* la loupe s’étire en barre de recherche, puis se replie en loupe */
 .hd-act #sr-btn svg{width:23px;height:23px}
-.hd-bar>*{transition:opacity .28s var(--ease)}
-.hd.cherche .hd-bar>*{opacity:0;pointer-events:none}.hd.cherche #sr-btn{visibility:hidden}@media (min-width:901px){.hd.cherche .hd-bar>.brand{opacity:1;pointer-events:auto}}
-.sx{position:fixed;z-index:52;margin:0;height:46px;border-radius:23px;background:#fff;color:var(--ink);will-change:clip-path}.sx[hidden],.sx-p[hidden],.sx-s[hidden]{display:none}
-.sx::after{content:'';position:absolute;inset:0;border-radius:23px;box-shadow:inset 0 0 0 2px var(--lav);pointer-events:none}
-.sx>svg{position:absolute;left:13px;top:11px;width:23px;height:23px;pointer-events:none}
-.sx input{width:100%;height:46px;padding:0 52px 0 46px;border:0;background:none;font-size:1rem;color:inherit;appearance:none;-webkit-appearance:none}.sx input:focus{outline:none}.sx input::-webkit-search-cancel-button{display:none}.sx input::placeholder{color:var(--ink-3);opacity:1}
+.hd.cherche .hd-bar>*{pointer-events:none}.hd.cherche #sr-btn{visibility:hidden}@media (min-width:901px){.hd.cherche .hd-bar>.brand{pointer-events:auto}}
+.sx{position:fixed;z-index:52;margin:0;height:46px;color:var(--ink)}
+/* la barre est faite de trois morceaux : deux bouts ronds qui glissent, un milieu qui s’étire. Rien n’est redessiné, l’écran ne fait que déplacer. */
+.sx i{position:absolute;top:0;height:46px;background:#fff;box-sizing:border-box;border:2px solid var(--lav);pointer-events:none;will-change:transform,opacity}
+.sx .xa{left:0;width:23px;border-right:0;border-radius:23px 0 0 23px}.sx .xb{right:0;width:23px;border-left:0;border-radius:0 23px 23px 0}.sx .xm{left:22.5px;right:22.5px;border-width:2px 0;transform-origin:0 0}
+.sx>svg{position:absolute;left:13px;top:11.5px;width:23px;height:23px;pointer-events:none;will-change:transform}
+.sx input{position:absolute;inset:0;width:100%;height:46px;padding:0 52px 0 46px;border:0;background:none;font-size:1rem;color:inherit;appearance:none;-webkit-appearance:none;will-change:transform,opacity}.sx input:focus{outline:none}.sx input::-webkit-search-cancel-button{display:none}.sx input::placeholder{color:var(--ink-3);opacity:1}
 .sx button{position:absolute;right:1px;top:1px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink-2)}.sx button svg{width:20px;height:20px}
 .sx-s{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(58,34,52,.34);touch-action:none}
-.sx-p{position:fixed;z-index:51;overflow:auto;overscroll-behavior:contain;padding:14px 18px 18px;border-radius:var(--r-l);background:var(--paper);color:var(--ink);box-shadow:0 30px 70px -20px rgba(58,34,52,.45)}.sx-p .sr-h:first-child{margin-top:2px}.sx-p li:last-child button{border-bottom:0}
+.sx-p{box-sizing:border-box;transform-origin:50% 0;will-change:transform,opacity;position:fixed;z-index:51;overflow:auto;overscroll-behavior:contain;padding:14px 18px 18px;border-radius:var(--r-l);background:var(--paper);color:var(--ink);box-shadow:0 30px 70px -20px rgba(58,34,52,.45)}.sx-p .sr-h:first-child{margin-top:2px}.sx-p li:last-child button{border-bottom:0}
 .sr-h{margin:16px 0 8px;font-size:var(--t2);color:var(--ink-2)}.sr-h b{color:var(--ink)}
 .sr-l{list-style:none;margin:0;padding:0}.sr-l button{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;text-align:left;border-bottom:1px solid var(--line)}
 .sr-l i{display:grid;place-items:center;width:58px;height:58px;border-radius:var(--r);background:var(--tint,var(--lav-50));color:var(--lav-h);overflow:hidden}.sr-l i{position:relative}.sr-l i img,.mini-l .ci-img img{position:absolute;inset:9%;width:82%!important;height:82%!important;max-width:none;margin:0;transform:none;object-fit:contain}.mini-l .ci-img{position:relative}.sr-l i svg{width:22px;height:22px}
@@ -4760,35 +4761,53 @@ function openSearch() {
   const vide = () => vusHtml() + `<p class="sr-h">${tr('Quelques idées', 'Ein paar Ideen', 'A few ideas')}</p><div class="sr-c">${idees.map(x => `<button type="button" data-id>${x}</button>`).join('')}</div>`;
   const hd = $('#hd'), btn = $('#sr-btn'), nom = tr('Chercher', 'Suchen', 'Search');
   document.body.insertAdjacentHTML('beforeend', `<div class="sx-s" id="sx-s"></div><div class="sx-p" id="sr-r" aria-live="polite">${vide()}</div>
-    <form class="sx" id="sx" role="search">${IC('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}<input type="search" id="sr-q" aria-label="${nom}" placeholder="${tr('Bougie, senteur, question…', 'Kerze, Duft, Frage …', 'Candle, scent, question…')}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"/><button type="button" id="sx-x" aria-label="${tr('Fermer la recherche', 'Suche schliessen', 'Close search')}">${IC('<path d="M6 6l12 12M18 6L6 18"/>')}</button></form>`);
+    <form class="sx" id="sx" role="search"><i class="xm"></i><i class="xa"></i><i class="xb"></i>${IC('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>')}<input type="search" id="sr-q" aria-label="${nom}" placeholder="${tr('Bougie, senteur, question…', 'Kerze, Duft, Frage …', 'Candle, scent, question…')}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"/><button type="button" id="sx-x" aria-label="${tr('Fermer la recherche', 'Suche schliessen', 'Close search')}">${IC('<path d="M6 6l12 12M18 6L6 18"/>')}</button></form>`);
   const f = $('#sx'), sc = $('#sx-s'), out = $('#sr-r'), q = $('#sr-q'), x = $('#sx-x'), loupe = f.querySelector('svg'), vv = window.visualViewport;
   let ouvert = true;
   // la barre occupe la place des onglets et des icônes (tout l’en-tête sur téléphone)
-  const placer = () => { const h = hd.querySelector('.hd-bar').getBoundingClientRect(), nav = hd.querySelector('.nav'), act = hd.querySelector('.hd-act').getBoundingClientRect(), g = nav.offsetParent ? nav.getBoundingClientRect().left : 12, d = nav.offsetParent ? act.right : innerWidth - 12;
-    f.style.left = g + 'px'; f.style.width = d - g + 'px'; f.style.top = h.top + (h.height - 46) / 2 + 'px'; sc.style.top = h.bottom + 'px';
-    const w = Math.min(d - g, 620); out.style.left = d - w + 'px'; out.style.width = w + 'px'; out.style.top = h.bottom + 8 + 'px'; out.style.maxHeight = Math.max(150, (vv ? vv.height + vv.offsetTop : innerHeight) - h.bottom - 20) + 'px'; };
-  placer(); addEventListener('resize', placer); if (vv) { vv.addEventListener('resize', placer); vv.addEventListener('scroll', placer); }
-  // d’où part la barre : la loupe, à sa place exacte
-  const depart = () => { const b = btn.getBoundingClientRect(), r = f.getBoundingClientRect(), cx = b.left + b.width / 2; return { clip: `inset(1px ${Math.max(0, r.right - cx - 22)}px 1px ${Math.max(0, cx - r.left - 22)}px round 22px)`, x: cx - r.left - 24.5 }; };
-  const plein = 'inset(0px 0px 0px 0px round 23px)', D = RM.matches ? 0 : 1, EZ = 'cubic-bezier(.32,.72,.1,1)';
-  const jouer = (sens, dep) => { const T = { duration: (sens > 0 ? 460 : 360) * D, easing: EZ, fill: 'both' }, o = a => sens > 0 ? a : a.slice().reverse();
-    q.animate(o([{ transform: `translateX(${dep.x}px)` }, { transform: 'none' }]), T); q.animate(o([{ opacity: 0 }, { opacity: 1 }]), { ...T, easing: 'linear', duration: T.duration * .7 });
-    x.animate(o([{ opacity: 0, transform: 'scale(.4) rotate(-90deg)' }, { opacity: 1, transform: 'none' }]), T);
-    loupe.animate(o([{ transform: `translateX(${dep.x}px)` }, { transform: 'none' }]), T);
-    sc.animate(o([{ opacity: 0 }, { opacity: 1 }]), T);
-    out.animate(o([{ opacity: 0, transform: 'translateY(-14px) scale(.98)' }, { opacity: 1, transform: 'none' }]), sens > 0 ? { ...T, duration: 300 * D, delay: 110 * D } : { ...T, duration: 180 * D });
-    return f.animate(o([{ clipPath: dep.clip }, { clipPath: plein }]), T); };
-  const dep = depart(); hd.classList.remove('hide'); hd.classList.add('cherche'); btn.setAttribute('aria-expanded', 'true');
-  q.focus({ preventScroll: true }); jouer(1, dep);
-  const fermer = suite => { if (!ouvert) return; ouvert = false; q.blur(); removeEventListener('resize', placer); removeEventListener('hashchange', auto); removeEventListener('keydown', touche); if (vv) { vv.removeEventListener('resize', placer); vv.removeEventListener('scroll', placer); }
-    sc.style.pointerEvents = out.style.pointerEvents = 'none'; const fin = () => { [f, sc, out].forEach(e => e.remove()); hd.classList.remove('cherche'); btn.setAttribute('aria-expanded', 'false'); if (!suite) btn.focus({ preventScroll: true }); };
-    const a = jouer(-1, depart()); setTimeout(() => hd.classList.remove('cherche'), 190 * D); a.finished.then(fin, fin); if (suite) setTimeout(suite, 120 * D); };
+  const haut = () => { out.style.maxHeight = Math.max(150, (vv ? vv.height + vv.offsetTop : innerHeight) - parseFloat(out.style.top) - 12) + 'px'; };
+  let W = 0, l0 = 0, r0 = 0, dx = 0;
+  const placer = () => { const h = hd.querySelector('.hd-bar').getBoundingClientRect(), nav = hd.querySelector('.nav'), act = hd.querySelector('.hd-act').getBoundingClientRect(), g = nav.offsetParent ? nav.getBoundingClientRect().left : 12, d = nav.offsetParent ? act.right : innerWidth - 12, b = btn.getBoundingClientRect(), cx = b.left + b.width / 2;
+    W = d - g; f.style.left = g + 'px'; f.style.width = W + 'px'; f.style.top = h.top + (h.height - 46) / 2 + 'px'; sc.style.top = h.bottom + 'px';
+    const w = Math.min(W, 620); out.style.left = d - w + 'px'; out.style.width = w + 'px'; out.style.top = h.bottom + 8 + 'px'; haut();
+    l0 = Math.max(0, cx - g - 23); r0 = Math.max(0, d - cx - 23); dx = cx - g - 24.5; };
+  hd.classList.remove('hide'); placer();
+  // tout suit un seul nombre : 0 = la loupe, 1 = la barre. On peut donc faire demi-tour au milieu, sans saut.
+  const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1), brand = hd.querySelector('.brand'), large = !!hd.querySelector('.nav').offsetParent;
+  const pieces = [
+    [f.querySelector('.xa'), p => ({ transform: `translateX(${l0 * (1 - p)}px)`, opacity: part(p, 0, .1) })],
+    [f.querySelector('.xb'), p => ({ transform: `translateX(${-r0 * (1 - p)}px)`, opacity: part(p, 0, .1) })],
+    [f.querySelector('.xm'), p => ({ transform: `translateX(${l0 * (1 - p)}px) scaleX(${(W - 45 - (l0 + r0) * (1 - p)) / (W - 45)})`, opacity: part(p, 0, .1) })],
+    [loupe, p => ({ transform: `translateX(${dx * (1 - p)}px)` })],
+    [q, p => ({ transform: `translateX(${dx * (1 - p)}px)`, opacity: part(p, .5, .95) })],
+    [x, p => ({ transform: `translateX(${-r0 * (1 - p)}px) scale(${.6 + .4 * part(p, .4, 1)})`, opacity: part(p, .45, .9) })],
+    [sc, p => ({ opacity: clamp(p, 0, 1) })],
+    [out, p => ({ transform: `translateY(${-10 * (1 - part(p, .3, 1))}px) scale(${.96 + .04 * part(p, .3, 1)})`, opacity: part(p, .35, .85) })],
+    [hd.querySelector('.hd-act'), p => ({ opacity: 1 - part(p, 0, .3) })],
+    large ? [hd.querySelector('.nav'), p => ({ opacity: 1 - part(p, .1, .6) })] : [brand, p => ({ opacity: 1 - part(p, .15, .6), transform: `translateX(${-14 * part(p, 0, 1)}px)` })]
+  ];
+  // ressort : part vite, arrive en douceur, avec un tout petit élan à l’ouverture
+  const ressort = (z, resp) => { const w = 6.283 / resp, T = resp * (z < 1 ? 1.7 : 1.25), wd = w * Math.sqrt(Math.max(1e-6, 1 - z * z)), v = []; for (let i = 0; i <= 40; i++) { const t = T * i / 40; v.push(z < 1 ? 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)) : 1 - Math.exp(-w * t) * (1 + w * t)); } v[40] = 1; const e = `linear(${v.map(n => n.toFixed(4)).join(',')})`;
+    return { duration: T * 1000, easing: window.CSS && CSS.supports('transition-timing-function', e) ? e : 'cubic-bezier(.22,1,.3,1)' }; };
+  const ou = () => { const m = new DOMMatrixReadOnly(getComputedStyle(loupe).transform); return dx ? 1 - m.m41 / dx : 0; };
+  let anims = [], pos = 0;
+  const aller = but => { const de = anims.length ? ou() : pos; const t = RM.matches ? { duration: 0 } : but ? ressort(.86, .42) : ressort(1, .34);
+    const neuf = pieces.map(([el, st]) => el.animate(Array.from({ length: 13 }, (_, i) => st(de + (but - de) * i / 12)), { ...t, fill: 'both' })); anims.forEach(a => a.cancel()); anims = neuf; return neuf[3]; };
+  hd.classList.add('cherche'); btn.setAttribute('aria-expanded', 'true');
+  q.focus({ preventScroll: true }); aller(1);
+  const taille = () => { placer(); if (ouvert) { pos = 1; const a = anims; anims = []; a.forEach(z => z.cancel()); anims = pieces.map(([el, st]) => el.animate([st(1), st(1)], { duration: 0, fill: 'both' })); } };
+  addEventListener('resize', tourne); let w0 = innerWidth; function tourne() { if (innerWidth !== w0) { w0 = innerWidth; taille(); } else haut(); }
+  if (vv) { vv.addEventListener('resize', haut); vv.addEventListener('scroll', haut); }
+  const fermer = suite => { if (!ouvert) return; ouvert = false; q.blur(); removeEventListener('resize', tourne); removeEventListener('hashchange', auto); removeEventListener('keydown', touche); if (vv) { vv.removeEventListener('resize', haut); vv.removeEventListener('scroll', haut); }
+    sc.style.pointerEvents = out.style.pointerEvents = f.style.pointerEvents = 'none'; const fin = () => { [f, sc, out].forEach(e => e.remove()); hd.classList.remove('cherche'); anims.forEach(a => a.cancel()); btn.setAttribute('aria-expanded', 'false'); if (!suite) btn.focus({ preventScroll: true }); };
+    aller(0).finished.then(fin, fin); if (suite) setTimeout(suite, RM.matches ? 0 : 300); };
   const auto = () => fermer(() => {}), touche = e => { if (e.key === 'Escape') { e.preventDefault(); fermer(); } };
   addEventListener('hashchange', auto); addEventListener('keydown', touche);
   x.onclick = () => fermer(); sc.addEventListener('click', () => fermer());
   [sc, f].forEach(e => ['wheel', 'touchmove'].forEach(t => e.addEventListener(t, ev => ev.preventDefault(), { passive: false })));
   f.addEventListener('submit', e => { e.preventDefault(); q.blur(); });
-  const maj = () => { const v = q.value.trim(); out.scrollTop = 0; if (!v) { out.innerHTML = vide(); return; } const { l, mot } = chercher(v);
+  let ha = null; const maj = () => { const h1 = out.offsetHeight; if (ha) ha.cancel(); ecrire(); const h2 = out.offsetHeight; if (!RM.matches && Math.abs(h2 - h1) > 4) ha = out.animate([{ height: h1 + 'px', overflow: 'hidden' }, { height: h2 + 'px', overflow: 'hidden' }], { duration: 300, easing: 'cubic-bezier(.3,.8,.2,1)' }); };
+  const ecrire = () => { const v = q.value.trim(); out.scrollTop = 0; if (!v) { out.innerHTML = vide(); return; } const { l, mot } = chercher(v);
     out.innerHTML = l.length ? (mot ? `<p class="sr-h">${tr('Résultats pour', 'Ergebnisse für', 'Results for')} « <b>${esc(l[0].o.k && l[0].vus.every(w => l[0].o.fw.includes(w)) ? l[0].o.t : mot)}</b> »</p>` : '') + lignes(l)
       : `<p class="sr-h">${tr('Rien trouvé pour', 'Nichts gefunden für', 'Nothing found for')} « <b>${esc(v)}</b> ». ${tr('Voici toutes nos bougies :', 'Hier sind alle unsere Kerzen:', 'Here are all our candles:')}</p>` + lignes(srIndex().filter(o => o.k).map(o => ({ o, c: null }))); };
   q.addEventListener('input', maj);
