@@ -3904,7 +3904,11 @@ function compare() {
     <button type="button" class="btn" data-open="${k}">${tr('Choisir', 'Auswählen')}</button>
     <dl class="cmp-rows">${rows(p).map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`; };
   $('#cmp').innerHTML = sel.map((k, c) => `<div class="cmp-col"><div class="cmp-sel"><label class="sr" for="cmp-s${c}">${tr('Bougie à comparer', 'Kerze zum Vergleichen')} ${c + 1}</label><select id="cmp-s${c}">${keys.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${pick(PRODUCTS[x].name)}</option>`).join('')}</select></div><div class="cmp-body" id="cmp-b${c}">${body(k)}</div></div>`).join('');
-  [0, 1].forEach(c => $('#cmp-s' + c).addEventListener('change', e => { const b = $('#cmp-b' + c); b.innerHTML = body(e.target.value); b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); }));
+  [0, 1].forEach(c => $('#cmp-s' + c).addEventListener('change', e => { const b = $('#cmp-b' + c); b.innerHTML = body(e.target.value); b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap'); face(); }));
+  // chaque ligne reste en face de sa voisine, même si un texte est plus long
+  const face = () => { const R = [0, 1].map(c => [...$$('#cmp-b' + c + ' .cmp-rows div')]); R.flat().forEach(d => { d.style.minHeight = ''; });
+    R[0].map((d, i) => Math.max(d.offsetHeight, R[1][i].offsetHeight)).forEach((h, i) => { if (h) R.forEach(l => { l[i].style.minHeight = h + 'px'; }); }); };
+  new ResizeObserver(face).observe($('#cmp')); if (document.fonts) document.fonts.ready.then(face);
 }
 
 /* Pastille panier flottante (comme l’app Apple Store) */
@@ -4493,7 +4497,7 @@ function checkoutAddress() {
       ${fld('o-fn', tr('Prénom', 'Vorname', 'First name'), { attrs: 'autocomplete="given-name"', err: tr('Indiquez votre prénom.', 'Bitte Vornamen angeben.', 'Enter your first name.') })}${fld('o-ln', tr('Nom', 'Nachname', 'Last name'), { attrs: 'autocomplete="family-name"', err: tr('Indiquez votre nom.', 'Bitte Nachnamen angeben.', 'Enter your last name.') })}
       ${fld('o-ad', tr('Rue et numéro', 'Strasse und Nummer'), { full: 1, attrs: 'autocomplete="street-address"', err: tr('Indiquez la rue et le numéro.', 'Bitte Strasse und Nummer angeben.', 'Enter street and number.') })}
       ${fld('o-npa', tr('NPA', 'PLZ', 'Postcode'), { attrs: 'autocomplete="postal-code" inputmode="numeric" maxlength="4"', err: tr('4 chiffres', '4 Ziffern') })}${fld('o-city', tr('Localité', 'Ort'), { attrs: 'autocomplete="address-level2"', err: tr('Indiquez la localité.', 'Bitte Ort angeben.', 'Enter your town.') })}
-      ${fld('o-em', 'Email', { attrs: 'type="email" autocomplete="email" inputmode="email"', err: tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.') })}${fld('o-ph', tr('Téléphone', 'Telefon'), { attrs: 'type="tel" autocomplete="tel" inputmode="tel"', err: tr('Numéro incomplet.', 'Nummer unvollständig.') })}
+      ${fld('o-em', tr('Email', 'E-Mail', 'Email'), { attrs: 'type="email" autocomplete="email" inputmode="email"', err: tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.') })}${fld('o-ph', tr('Téléphone', 'Telefon'), { attrs: 'type="tel" autocomplete="tel" inputmode="tel"', err: tr('Numéro incomplet.', 'Nummer unvollständig.') })}
       ${fld('o-note', tr('Message cadeau (facultatif)', 'Geschenknachricht (optional)'), { full: 1, area: 1 })}
       </form><div id="co-warn" style="display:none;margin-top:14px"></div></div>`,
     foot: `<div class="sum"><div class="tot"><span>Total<small>${tr('dont livraison', 'inkl. Versand', 'incl. delivery')} ${chf(SITE.shipping)}</small></span><span>${chf(orderTotal)}</span></div></div>` + `<button type="button" class="btn block" style="margin-top:14px" id="co-next">${tr('Continuer vers le paiement', 'Weiter zur Zahlung')}</button>`,
@@ -4771,7 +4775,7 @@ const IC = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 let SR = null;
 function srIndex() {
   if (SR) return SR; SR = [];
-  const plus = { lav: 'violet mauve lila violett purple calme detente relax sommeil', aut: 'orange apfel pomme apple feuille halloween citrouille herbst', tulip: 'fleur fleurs flower blumen bouquet printemps fruhling maman mere muttertag', ginger: 'noel biscuit bonhomme weihnachten christmas fete keks cookie', bear: 'ours nounours teddy bar bebe naissance baby geburt valentin amour love liebe coeur' };
+  const plus = { lav: 'violet mauve lila violett purple calme detente relax sommeil', aut: 'orange apfel pomme apple feuille halloween citrouille herbst', tulip: 'fleur fleurs flower blumen bouquet printemps fruhling maman mere meres fete muttertag mother mothers day s', ginger: 'noel biscuit bonhomme weihnachten christmas fete keks cookie', bear: 'ours nounours teddy bar bebe naissance baby geburt saint valentin valentine valentinstag amour love liebe coeur' };
   Object.keys(PRODUCTS).filter(k => PRODUCTS[k].active).forEach(k => { const p = PRODUCTS[k];
     SR.push({ k, t: pick(p.name), s: pick(p.line) + ' · ' + pick(p.mood), pr: p.price, forts: plat([].concat(p.name, p.full).join(' ')), w: plat([].concat(p.line, p.mood, p.notes, ...(p.colors || []).map(c => c.n), ...p.facts.map(f => f[1]), plus[k], 'bougie bougies kerze candle cadeau geschenk gift boutique soja').join(' ')) }); });
   const page = (t, s, w, go, d) => SR.push({ t, s, forts: plat(t), w: plat(w), go, d });
@@ -4800,7 +4804,10 @@ function chercher(q) {
   return { l: ok, mot };
 }
 function openSearch() {
-  const idees = [tr('Cadeau', 'Geschenk', 'Gift'), tr('Noël', 'Weihnachten', 'Christmas'), tr('Vanille', 'Vanille', 'Vanilla'), tr('Ourson', 'Rosenbär', 'Rose Bear'), tr('Livraison', 'Lieferung', 'Delivery')];
+  // l’idée suit le moment de l’année
+  const saison = () => { const d = new Date(), j = (d.getMonth() + 1) * 100 + d.getDate();
+    return j >= 1101 && j <= 1225 ? tr('Noël', 'Weihnachten', 'Christmas') : j > 1225 || j <= 214 ? tr('Saint-Valentin', 'Valentinstag', 'Valentine') : j >= 401 && j <= 515 ? tr('Fête des mères', 'Muttertag', 'Mother’s Day') : tr('Fleurs', 'Blumen', 'Flowers'); };
+  const idees = [tr('Cadeau', 'Geschenk', 'Gift'), saison(), tr('Vanille', 'Vanille', 'Vanilla'), tr('Ourson', 'Rosenbär', 'Rose Bear'), tr('Livraison', 'Lieferung', 'Delivery')];
   let R = [];
   const lignes = l => { R = l; return `<ul class="sr-l">${l.map(({ o, c }, i) => `<li><button type="button" data-sr="${i}"><i${o.k ? ` style="--tint:${PRODUCTS[o.k].tint}"` : ''}>${o.k ? `<img src="${prodImg(o.k, c)}" alt=""/>` : IC(o.d)}</i><span><b>${esc(o.t)}${c != null ? ' · ' + pick(PRODUCTS[o.k].colors[c].n) : ''}</b><small>${o.s}</small></span>${o.pr ? `<em>${chf(o.pr)}</em>` : '<em aria-hidden="true">→</em>'}</button></li>`).join('')}</ul>`; };
   const vide = () => vusHtml() + `<p class="sr-h">${tr('Quelques idées', 'Ein paar Ideen', 'A few ideas')}</p><div class="sr-c">${idees.map(x => `<button type="button" data-id>${x}</button>`).join('')}</div>`;
@@ -4885,9 +4892,9 @@ function openContact(pre = {}) {
   const req = tr('Ce champ est nécessaire.', 'Dieses Feld ist erforderlich.');
   Sheet.open({ kind: 'contact', title: tr('Nous écrire', 'Schreiben Sie uns'),
     body: `<p class="pd-desc" style="margin-bottom:1.2rem">${tr('Une question sur une bougie, une commande ou un projet ? Nous répondons rapidement.', 'Eine Frage zu einer Kerze, einer Bestellung oder einem Projekt? Wir antworten schnell.')}</p>
-      <form class="form light-form" id="ct-form" novalidate>${fld('ct-name', tr('Nom', 'Name'), { attrs: 'autocomplete="name"', err: req })}${fld('ct-email', 'Email', { attrs: 'type="email" autocomplete="email" inputmode="email"', err: tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.') })}
+      <form class="form light-form" id="ct-form" novalidate>${fld('ct-name', tr('Nom', 'Name'), { attrs: 'autocomplete="name"', err: req })}${fld('ct-email', tr('Email', 'E-Mail', 'Email'), { attrs: 'type="email" autocomplete="email" inputmode="email"', err: tr('Indiquez un email valide.', 'Bitte gültige E-Mail angeben.') })}
       <div class="fld full"><label for="ct-subject">${tr('Sujet', 'Betreff')}</label><select id="ct-subject"><option>${tr('Question sur un produit', 'Frage zu einem Produkt')}</option><option>${tr('Ma commande', 'Meine Bestellung')}</option><option>${tr('Création sur mesure', 'Kreation nach Mass')}</option><option>${tr('Autre', 'Anderes')}</option></select></div>
-      ${fld('ct-msg', 'Message', { full: 1, area: 1, err: req })}</form><div id="ct-warn" style="display:none;margin-top:14px"></div>
+      ${fld('ct-msg', tr('Message', 'Nachricht', 'Message'), { full: 1, area: 1, err: req })}</form><div id="ct-warn" style="display:none;margin-top:14px"></div>
       <div id="ct-ok" class="done" style="display:none"><div class="ck">${ICON.check}</div><div class="h3">${tr('Merci, message envoyé.', 'Danke, Nachricht gesendet.')}</div><p class="pd-desc">${tr('Nous vous répondons très vite.', 'Wir antworten Ihnen sehr bald.')}</p></div>`,
     foot: `<button type="button" class="btn block" id="ct-btn">${tr('Envoyer le message', 'Nachricht senden')}</button>`,
     after() {
