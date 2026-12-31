@@ -154,6 +154,8 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .flame .core{animation:core 1.7s ease-in-out infinite alternate;transform-origin:50% 90%}
 @keyframes sway{0%{transform:rotate(-1.6deg) scaleY(.98)}35%{transform:rotate(1.2deg) scaleY(1.03)}70%{transform:rotate(-.6deg) scaleY(.99)}100%{transform:rotate(1.8deg) scaleY(1.04)}}
 @keyframes flick{to{opacity:.94}}
+/* rien ne bouge hors de l’écran, ni sous le menu */
+.flame.dort :is(svg,.core,.glow),body.locked #page :is(.flame svg,.flame .core,.flame .glow,.embers i,.ho-go svg,.ds-go svg){animation-play-state:paused!important}
 @keyframes core{to{transform:scale(.9,1.06)}}
 @keyframes glow{0%{transform:scale(.94);opacity:calc(var(--fs,0)*.85)}100%{transform:scale(1.06);opacity:var(--fs,0)}}
 .smoke{position:absolute;left:0;bottom:4px;width:40px;height:160px;margin-left:-20px;pointer-events:none;overflow:visible}
@@ -2242,40 +2244,36 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .menu{position:fixed;inset:0;z-index:59;overflow:hidden;color:var(--ink)}.menu[hidden],.hd-fond[hidden]{display:none}.hd-fond{position:fixed;top:0;left:0;right:0;z-index:40}
 .menu.vite{opacity:0;transition:opacity .16s}
 .mn-in{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}.mn-g{flex:none}
-.mn-l{position:relative;display:block;z-index:calc(6 - var(--i));background:var(--c);color:var(--ink);transform:translate3d(0,calc(var(--dy,120vh)*-1),0);will-change:transform;transition:transform .5s cubic-bezier(.5,0,.72,.5) calc((4 - var(--i))*.03s)}
-.mn-l::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:130vh;background:var(--c)}
-.menu.on .mn-l{transform:none;transition:transform .74s cubic-bezier(.25,.8,.25,1) calc(.2s + (4 - var(--i))*.085s)}
-.mn-w{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:44px;pointer-events:none;overflow:visible;transform-origin:0 0;transform:scaleY(1.75);transition:transform .34s cubic-bezier(.4,0,.8,.6)}.menu.on .mn-w{transform:none;transition:transform 1.05s cubic-bezier(.3,1.65,.45,1) calc(.42s + (4 - var(--i))*.085s)}
+.mn-l{position:relative;display:block;z-index:calc(6 - var(--i));background:var(--c);color:var(--ink);transform:translate3d(0,calc(var(--dy,120vh)*-1),0);will-change:transform;transition:transform .48s cubic-bezier(.42,0,.5,1) calc((4 - var(--i))*.018s)}
+.mn-l::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:130vh;background:var(--c);will-change:transform}
+.menu{--coule:cubic-bezier(.32,.72,0,1)}.menu.on .mn-l{transform:none;transition:transform .68s var(--coule) calc((4 - var(--i))*.034s)}
+.mn-w{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:44px;pointer-events:none;overflow:visible;transform-origin:0 0;transform:scaleY(1.9);will-change:transform;transition:transform .4s cubic-bezier(.42,0,.6,1)}.menu.on .mn-w{transform:none;transition:transform 1s var(--coule) calc(.06s + (4 - var(--i))*.034s)}
 .mn-w .c{fill:var(--c)}.mn-w .o{fill:#3B2233;opacity:.07;transform:translateY(5px)}.mn-w .o2{opacity:.12;transform:translateY(2px)}.mn-w .g{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.75}.mn-w .b{fill:none;stroke:#fff;stroke-width:1.4;opacity:.45;transform:translateY(-3px)}
 .mn-g .mn-l{height:clamp(86px,13.8svh,148px);display:flex;align-items:center;padding:16px 22px 0}.mn-g .mn-l:first-child{height:calc(var(--hd-h) + clamp(78px,12.4svh,136px));padding-top:var(--hd-h)}
 .mn-t{position:relative;font:400 clamp(1.9rem,min(9.4vw,5.6svh),3.2rem)/1.1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
 .mn-g .mn-l::after{content:"";position:absolute;inset:0;background:#3B2233;opacity:0;transition:opacity .25s;pointer-events:none}.mn-g .mn-l:active::after{opacity:.07;transition:none}.mn-g .mn-l:focus-visible{outline:none}.mn-g .mn-l:focus-visible .mn-t{outline:2px solid var(--ink);outline-offset:6px;border-radius:6px}
-/* ouverture : un filet de cire coule des deux traits, puis les couches remplissent l’écran une à une */
-.mn-s{position:absolute;top:calc(var(--hd-h)/2 + 6px);bottom:0;width:44px;margin-left:-22px;overflow:hidden;visibility:hidden}.mn-s i{position:absolute;left:16px;top:0;width:12px;height:100%;background:linear-gradient(90deg,#B795DC,#D9C6F0 35%,#CDB6E8 60%,#B08CD8);transform:translate3d(0,-104%,0)}.mn-s i::after{content:"";position:absolute;left:-5px;bottom:-6px;width:22px;height:30px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 34% 58%,#F4ECFC 0 12%,#CDB6E8 46%,#B08CD8)}
-.menu.on .mn-s{visibility:visible}.menu.on .mn-s i{transform:none;transition:transform .34s cubic-bezier(.5,0,.85,.7)}
-@keyframes mn-al{0%,100%{opacity:0;transform:scale(.2)}22%,60%{opacity:1;transform:none}}
-.menu.on .mn-g .mn-l:not([aria-current]):not(.pris) .mn-f{animation:mn-al 1s ease-in-out calc(.85s + var(--i)*.13s) 1 backwards}.menu.on .mn-g .mn-l:not([aria-current]) .mn-f::after{animation-play-state:running}
 .mn-g .mn-l{background-image:linear-gradient(transparent 12%,rgba(255,255,255,.17) 52%,transparent 94%)}
-/* les bougies : le pied pris dans la cire, posées avec un petit rebond */
+/* les bougies : le pied pris dans la cire */
 .mn-i{position:absolute;right:20px;bottom:-5px;height:calc(100% - 17px);display:flex;gap:10px;align-items:flex-end}.mn-l:first-child .mn-i{height:calc(100% - var(--hd-h) - 8px)}.mn-i>span{position:relative;display:block;height:100%;transform-origin:50% 100%}.mn-i img{height:100%;width:auto;display:block;position:relative}.mn-i>span::before{content:"";position:absolute;left:-9%;right:-14%;bottom:-1px;height:13px;border-radius:50%;background:radial-gradient(closest-side,rgba(59,34,51,.34),transparent)}
-.menu.neuf .mn-i>span{transform:translate3d(0,-34px,0) rotate(-5deg)}.menu.on .mn-i>span{transition:transform .8s cubic-bezier(.3,1.6,.5,1) calc(.5s + (4 - var(--i))*.085s)}.menu.on .mn-i>span+span{transition-delay:calc(.58s + (4 - var(--i))*.085s)}
+.menu.neuf .mn-i>span{transform:translate3d(0,-16px,0)}.menu.on .mn-i>span{transition:transform .85s var(--coule) calc(.1s + (4 - var(--i))*.034s)}
+.menu.menu.on .mn-g .mn-l:first-child :is(.mn-t,.mn-i){transition-delay:.38s}.menu.menu.on .mn-g .mn-l:nth-child(2) :is(.mn-t,.mn-i){transition-delay:.31s}
 /* la page où l’on est : une petite flamme */
-.mn-f{position:absolute;width:9px;height:17px;margin:-15px 0 0 -4.5px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .2s,transform .35s cubic-bezier(.3,1.7,.5,1)}.mn-f::before{content:"";position:absolute;inset:-13px -17px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,66,.55),transparent)}.mn-f::after{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 80%,#FFF8E0 0 24%,#FFCB5E 52%,#F08A2C 92%);transform-origin:50% 100%;animation:mn-f 1.9s ease-in-out infinite alternate paused}
-.menu.on [aria-current] .mn-f{opacity:1;transform:none;transition-delay:calc(1.15s + (4 - var(--i))*.085s)}.menu .mn-l:active .mn-f,.menu .mn-l.pris .mn-f{opacity:1;transform:none;transition-delay:0s}.menu.on :is([aria-current],:active,.pris) .mn-f::after{animation-play-state:running}
+.mn-f{position:absolute;width:9px;height:17px;margin:-15px 0 0 -4.5px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .3s,transform .5s var(--coule)}.mn-f::before{content:"";position:absolute;inset:-13px -17px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,66,.55),transparent)}.mn-f::after{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 80%,#FFF8E0 0 24%,#FFCB5E 52%,#F08A2C 92%);transform-origin:50% 100%;animation:mn-f 1.9s ease-in-out infinite alternate paused}
+.menu.on [aria-current] .mn-f{opacity:1;transform:none;transition-delay:.42s}.menu .mn-l:active .mn-f,.menu .mn-l.pris .mn-f{opacity:1;transform:none;transition-delay:0s}.menu.on :is([aria-current],:active,.pris) .mn-f::after{animation-play-state:running}
 .mn-t small{display:block;font:500 .78rem/1.3 var(--sans);letter-spacing:0;color:#5B4338;margin-top:1px}
 /* la couche choisie coule sur tout l’écran, puis découvre sa page en remontant */
-.mn-y{position:absolute;left:0;right:0;bottom:0;height:130vh;background:var(--c);visibility:hidden}.mn-g .mn-l.pris{z-index:7;background-image:none}.pris .mn-y{visibility:visible;transform:translate3d(0,var(--fy),0);transition:transform .35s cubic-bezier(.4,.05,.4,1)}.pris>.mn-w:not(.mn-y *){opacity:0}
+.mn-y{position:absolute;left:0;right:0;bottom:0;height:130vh;background:var(--c);visibility:hidden;will-change:transform}.mn-g .mn-l.pris{z-index:7;background-image:none}.pris .mn-y{visibility:visible;transform:translate3d(0,var(--fy),0);transition:transform .42s cubic-bezier(.4,.3,.15,1)}.pris>.mn-w:not(.mn-y *){opacity:0}
 .menu.coule :is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:0;transition:opacity .2s}.menu.coule .pris :is(.mn-t,.mn-i){transition:opacity .2s .12s}.menu.coule .mn-y .mn-w{transform:scaleY(1.5);transition:transform .3s}
 @keyframes mn-f{0%{transform:scale(1,1) rotate(-2deg)}35%{transform:scale(.93,1.08) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.96,1.05) rotate(2.5deg)}}
-.mn-l.mn-z{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:34px 22px calc(10px + env(safe-area-inset-bottom))}.menu.on .mn-z .mn-w{transform:scaleY(0);transition:transform .3s .6s}
+.mn-l.mn-z{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:34px 22px calc(10px + env(safe-area-inset-bottom))}.menu.on .mn-z .mn-w{transform:scaleY(0);transition:transform .3s .4s}
 .menu .mn-2 :is(a,button){min-height:clamp(36px,5.7svh,46px);line-height:1.2}.menu .mn-2 h3{color:#5F4F6B}.menu .mn-2 a[aria-current]{color:var(--lav)}@media (max-width:374px){.menu .mn-2{gap:0 14px}.menu .mn-2 :is(a,button){font-size:.95rem}}
 /* pendant le mouvement, seule la cire bouge : les textes s’effacent avant de croiser le logo */
-:is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:0;transition:opacity .16s}.menu.on :is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:1;transition:opacity .34s calc(.56s + (4 - var(--i))*.085s)}
+:is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:0;transition:opacity .16s}.menu.on :is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:1;transition:opacity .32s ease-out calc(.17s + (4 - var(--i))*.034s)}
 /* petit écran : quand on fait défiler le menu, le haut garde sa couche */
 .mn-h{position:absolute;top:0;left:0;right:0;height:var(--hd-h);background:var(--c);z-index:8;visibility:hidden}.menu.on.def .mn-h{visibility:visible}
-.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:none}.hd.menu-on :is(.brand,.hd-act){transition:color .12s}.hd.menu-enc :is(.brand,.hd-act){transition-delay:.2s}.hd.menu-enc .hd-bar.hd-bar.hd-bar{color:var(--ink)}
+.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;transition:none}.hd.menu-on :is(.brand,.hd-act){transition:color .12s}.hd.menu-enc :is(.brand,.hd-act){transition-delay:.04s}.hd.menu-enc .hd-bar.hd-bar.hd-bar{color:var(--ink)}
 #menu-btn path{transform-origin:12px 12px;transition:transform .46s cubic-bezier(.4,0,.12,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
-@media (prefers-reduced-motion:reduce){.menu.menu .mn-s{display:none}.menu.menu .mn-g .mn-l .mn-f{animation:none}.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.menu :is(.mn-l,.mn-w,.mn-i>span,.mn-t,.mn-i,.mn-2,.mn-b){transition:none;transform:none;opacity:1}.menu.menu .mn-z .mn-w{opacity:0}#menu-btn path{transition:none}.mn-f.mn-f::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.menu :is(.mn-l,.mn-w,.mn-i>span,.mn-t,.mn-i,.mn-2,.mn-b){transition:none;transform:none;opacity:1}.menu.menu .mn-z .mn-w{opacity:0}#menu-btn path{transition:none}.mn-f.mn-f::after{animation:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Boutique : toute la gamme d’un coup d’œil, des fiches strictement alignées */
 .store-hd{padding-bottom:14px}.st-h{font-size:var(--h-xl);max-width:20ch}.st-top{align-items:flex-end}
@@ -3461,9 +3459,9 @@ const Air = (() => {
     raf = 0; let busy = false;
     const sNow = performance.now(), dts = Math.max(16, sNow - lastS); sv = sv * .85 + ((scrollY - lastY) / dts * 1000) * .15; lastY = scrollY; lastS = sNow;
     pvx *= .9;
-    list.forEach(f => {
-      if (!f.el.isConnected) return;
-      const r = f.host.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+    // on mesure tout, puis on écrit tout : la page n’est calculée qu’une fois par image
+    list.map(f => [f, f.el.isConnected && f.host.getBoundingClientRect()]).forEach(([f, r]) => {
+      if (!r || (!r.top && !r.left && !r.width) || r.bottom < -200 || r.top > innerHeight + 200) return;
       const dx = r.left - px, dy = r.top - 20 - py, d = Math.hypot(dx, dy), R0 = f.reach;
       let target = 0;
       if (d < R0) target = Math.sign(dx || 1) * (1 - d / R0) * 16;
@@ -3474,8 +3472,9 @@ const Air = (() => {
       const k = 180, c = 9, dt = 1 / 60;
       f.lv += (-k * (f.l - target) - c * f.lv) * dt; f.l += f.lv * dt;
       f.sv2 += (-k * (f.s - stT) - c * f.sv2) * dt; f.s += f.sv2 * dt;
-      f.el.style.setProperty('--lean', f.l.toFixed(2) + 'deg'); f.el.style.setProperty('--st', f.s.toFixed(3));
-      if (Math.abs(f.l - target) > .05 || Math.abs(f.lv) > .05 || Math.abs(f.s - stT) > .002 || target !== 0 || Math.abs(sv) > 5) busy = true;
+      // au repos, la boucle s’arrête vraiment
+      if (Math.abs(f.l - target) > .05 || Math.abs(f.lv) > .05 || Math.abs(f.s - stT) > .002 || Math.abs(sv) > 5) busy = true;
+      const w = f.l.toFixed(2) + 'deg|' + f.s.toFixed(3); if (w !== f.w) { f.w = w; f.el.style.setProperty('--lean', f.l.toFixed(2) + 'deg'); f.el.style.setProperty('--st', f.s.toFixed(3)); }
     });
     if (busy) kick();
   }
@@ -3491,6 +3490,7 @@ function makeFlame(host, { onLevel, embers, reach = 240 } = {}) {
   host.innerHTML = FLAME_SVG + (embers ? `<div class="embers" aria-hidden="true">${Array.from({ length: 7 }, (_, i) => `<i style="--x:${(Math.random() * 44 - 22).toFixed(0)}px;--d:${(i * .55 + Math.random() * .4).toFixed(2)}s;--t:${(3 + Math.random() * 1.6).toFixed(2)}s"></i>`).join('')}</div>` : '');
   const el = host.querySelector('.flame'), smoke = host.querySelector('.smoke'), em = host.querySelector('.embers');
   Air.add(host, el, reach);
+  new IntersectionObserver(es => el.classList.toggle('dort', !es[es.length - 1].isIntersecting), { rootMargin: '80px' }).observe(host);
   let s = 0, a = null, on = false;
   const set = x => { s = x; const v = Math.max(0, x).toFixed(3); el.style.setProperty('--fs', v); if (em) em.style.setProperty('--fs', Math.min(1, v)); onLevel && onLevel(Math.max(0, Math.min(1.2, x))); };
   set(0);
@@ -5058,12 +5058,12 @@ const Menu = (() => {
       // chaque goutte : un col étroit, puis un bout rond et plus lourd
       G.forEach(([f, l, w], k) => { const x = f * W, b = k % 2 ? 5 : 7, h = w / 2, y = b + l; va(x - w * 1.1, b); d += `C${n(x - w * .6)} ${b} ${n(x - h * .8)} ${n(b + l * .1)} ${n(x - h * .78)} ${n(b + l * .5)}S${n(x - h)} ${n(y - h * .7)} ${n(x - h)} ${n(y - h * .1)}C${n(x - h)} ${n(y + h * .85)} ${n(x + h)} ${n(y + h * .85)} ${n(x + h)} ${n(y - h * .1)}S${n(x + h * .78)} ${n(b + l * .75)} ${n(x + h * .78)} ${n(b + l * .5)}C${n(x + h * .8)} ${n(b + l * .1)} ${n(x + w * .6)} ${b} ${n(x + w * 1.1)} ${b}`; px = x + w * 1.1; py = b; if (l > 9) g += `M${n(x - h * .42)} ${n(b + l * .45)}V${n(y - h * .1)}`; }); va(Math.max(W, px + 8), 6);
       const c = d.slice(6), a = d + 'V0Z'; return `<svg class="mn-w" viewBox="0 0 ${W} 44" preserveAspectRatio="none" aria-hidden="true">${pas ? '' : `<path class="o" d="${a}"/><path class="o o2" d="${a}"/>`}<path class="c" d="${a}"/><path class="b" d="M0 6${c}"/><path class="g" d="${g}"/></svg>`; };
-    return `<div class="mn-s"><i></i></div><div class="mn-h" style="--c:${cire[0][0]}"></div><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a class="mn-l" href="${h}" style="--i:${n};--c:${cire[n][0]}"${cur(h)}>${bord(cire[n][2])}<i class="mn-y">${bord(cire[4][2], 1)}</i><span class="mn-i" aria-hidden="true">${cire[n][1].map(([f, x, y]) => `<span><img src="${f}" alt=""/>${x ? `<i class="mn-f" style="left:${x}%;top:${y}%"></i>` : ''}</span>`).join('')}</span><span class="mn-t">${t}${cur(h) ? `<small>${tr('Vous êtes ici', 'Sie sind hier', 'You are here')}</small>` : ''}</span></a>`).join('')}</nav>
+    return `<div class="mn-h" style="--c:${cire[0][0]}"></div><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a class="mn-l" href="${h}" style="--i:${n};--c:${cire[n][0]}"${cur(h)}>${bord(cire[n][2])}<i class="mn-y">${bord(cire[4][2], 1)}</i><span class="mn-i" aria-hidden="true">${cire[n][1].map(([f, x, y]) => `<span><img src="${f}" alt=""/>${x ? `<i class="mn-f" style="left:${x}%;top:${y}%"></i>` : ''}</span>`).join('')}</span><span class="mn-t">${t}${cur(h) ? `<small>${tr('Vous êtes ici', 'Sie sind hier', 'You are here')}</small>` : ''}</span></a>`).join('')}</nav>
       <div class="mn-l mn-z" style="--i:4;--c:${cire[4][0]}"><div class="mn-2"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
         <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-m="quiz">${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-m="favs">${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure">${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-m="contact">${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
       <div class="mn-b"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div>${bord(cire[4][2])}</div></div>`; };
   // hauteur à parcourir pour que toute la cire soit remontée hors de l’écran
-  const haut = () => { const d = el.querySelector('.mn-in'), f = d.querySelector('.mn-z'); const b = btn.getBoundingClientRect(); el.querySelector('.mn-s').style.left = b.left + b.width / 2 + 'px'; el.style.setProperty('--dy', Math.max(innerHeight, f.offsetTop + f.offsetHeight - d.scrollTop) + 50 + 'px'); };
+  const haut = () => { const d = el.querySelector('.mn-in'), f = d.querySelector('.mn-z'); el.style.setProperty('--dy', Math.max(innerHeight, f.offsetTop + f.offsetHeight - d.scrollTop) + 50 + 'px'); };
   // pendant que le menu est là, le fond de l’en-tête reste dessous : le rond le découvre comme le reste de la page
   const bar = hd.querySelector('.hd-bar'), fond = document.createElement('div'); fond.className = 'hd-fond'; fond.hidden = true; hd.before(fond);
   const verrou = v => { document.body.style.overflow = v ? 'hidden' : ''; document.body.classList.toggle('locked', v); $('#page').inert = v; $('#lnav').inert = v; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-label', v ? tr('Fermer le menu', 'Menü schliessen', 'Close menu') : 'Menu'); };
@@ -5081,8 +5081,8 @@ const Menu = (() => {
     // fermeture simple : tout le travail (déverrouiller la page, historique) attend la fin du mouvement
     const recule = () => { if (pushed && !o.garde) { pushed = false; history.back(); } };
     if (o.vite || o.tot || o.garde) { verrou(false); recule(); }
-    t1 = setTimeout(() => hd.classList.remove('menu-enc'), o.vite || RM.matches ? 0 : 455);
-    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); hd.classList.remove('menu-on'); fond.hidden = true; if (!(o.vite || o.tot || o.garde)) { verrou(false); recule(); } setTimeout(bagbar, 0); }, o.vite || RM.matches ? 180 : 630);
+    t1 = setTimeout(() => hd.classList.remove('menu-enc'), o.vite || RM.matches ? 0 : 380);
+    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); hd.classList.remove('menu-on'); fond.hidden = true; if (!(o.vite || o.tot || o.garde)) { verrou(false); recule(); } dispatchEvent(new Event('menu-parti')); setTimeout(bagbar, 0); }, o.vite || RM.matches ? 180 : 570);
   }
   // l’adresse du menu ouvert est remplacée par celle de la page choisie : « retour » ne passe jamais par un menu vide
   const prend = () => { const p = pushed; pushed = false; return p; };
@@ -5093,7 +5093,7 @@ const Menu = (() => {
     if (h.startsWith('#/') ? !a.hasAttribute('aria-current') || VIEW === 'acheter' : vue && vue.dataset.view !== VIEW) {
       const l = a.closest('.mn-g .mn-l'), va = () => { close({ garde: true }); goTo(h); }; if (!l || RM.matches) return va();
       // la cire de la couche choisie recouvre l’écran ; la page change dessous, puis la cire remonte
-      el.inert = true; l.style.setProperty('--fy', innerHeight - l.getBoundingClientRect().bottom + 6 + 'px'); l.classList.add('pris'); el.classList.add('coule'); el.classList.remove('def'); t3 = setTimeout(va, 350);
+      el.inert = true; l.style.setProperty('--fy', innerHeight - l.getBoundingClientRect().bottom + 6 + 'px'); l.classList.add('pris'); el.classList.add('coule'); el.classList.remove('def'); t3 = setTimeout(va, 300);
     }
     else { close({ tot: true }); setTimeout(() => goTo(h), 260); }
   }
@@ -5295,7 +5295,7 @@ function collectionScene() {
   let drag = null;
   function loop(now) { raf = 0; const dt = Math.min(.034, (now - last) / 1000 || .016); last = now; T += dt;
     if (!drag || !drag.on) { const w = 8.5; let left = dt; while (left > 0) { const h = Math.min(left, .008); vel += ((goal - pos) * w * w - 2 * w * vel) * h; pos += vel * h; left -= h; } if (Math.abs(goal - pos) < .0006 && Math.abs(vel) < .004) { pos = goal; vel = 0; } }
-    draw(); if (seen && VIEW === 'home' && !Sheet.isOpen) raf = requestAnimationFrame(loop); }
+    draw(); if (seen && VIEW === 'home' && !Sheet.isOpen && !Menu.bouge) raf = requestAnimationFrame(loop); }
   const kick = () => { if (!raf && W) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   const move = n => { goal = Math.round(goal) + n; if (RM.matches) { pos = goal; vel = 0; } kick(); };
   st.querySelector('.cl-ar.a').onclick = () => { haptic(); move(-1); }; st.querySelector('.cl-ar.z').onclick = () => { haptic(); move(1); };
@@ -5312,6 +5312,7 @@ function collectionScene() {
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
   new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !W) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
   addEventListener('resize', () => { if (st.clientWidth && (st.clientWidth !== W || st.clientHeight !== H)) size(); });
+  addEventListener('menu-parti', () => { if (seen && !RM.matches) kick(); });
   document.fonts && document.fonts.ready.then(() => W && size());
 }
 /* Les faits, sous la première image : uniquement ce qui est vrai et vérifiable */
