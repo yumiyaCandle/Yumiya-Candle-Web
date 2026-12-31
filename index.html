@@ -2162,6 +2162,16 @@ body::after{display:none}
 }
 @media (max-width:760px) and (max-height:690px){.cl-p{top:37%;height:36svh}.cl-gh{top:20%}}
 @media (min-width:761px) and (max-width:1100px){.cl-pts{display:none}.cl-p{height:min(56svh,58vw,600px);top:47%}.cl-in{width:40vw}}
+/* Le voyage : on s’approche de la photo d’accueil, puis chaque bougie passe avec sa couleur. Une seule scène fixe, le défilement fait avancer. */
+.vo.on{height:calc(100svh * var(--vk,4.5) + 100vh);height:calc(100svh * var(--vk,4.5) + 100lvh)}
+.vo.on .vo-st{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#EBE1F5}
+.vo.on .hm-wick{position:absolute;inset:0 0 auto;height:100%;z-index:2;will-change:opacity}.vo.on .ho{overflow:visible}.vo.on .ho-ph{transform-origin:0 0;will-change:transform}
+.vo.on .cl{position:absolute;inset:0 0 auto;z-index:1}.vo.on .cl-st{height:100vh;height:100svh;min-height:0;max-height:none;background:none}
+.vo.on .cl-hd{top:calc(var(--hd-h) + 12px)}
+@media (max-width:340px){.cl-ac .btn{padding-inline:8px;font-size:var(--t2)}}
+.vo.on .cl-ar{transition:background .25s,transform .35s var(--ease),opacity .35s}.vo.on .cl-ar.fin{opacity:0!important;pointer-events:none}
+@media (max-width:760px){.vo.on .cl-gh{top:26%}.vo.on .cl-p{top:43%;height:min(40svh,360px)}.vo.on .cl-ar{top:43%}}
+@media (max-width:760px) and (max-height:690px){.vo.on .cl-p{top:41%;height:35svh}.vo.on .cl-gh{top:24%}.vo.on .cl-ar{top:41%}}
 .hg-run{height:240vh}
 /* Créer : la grande porte d’entrée du configurateur */
 .ptiles{padding:0;gap:0;background:var(--paper)}
@@ -2364,7 +2374,10 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 <div id="page">
 <main id="top">
 <!-- ═══════════ HÉROS ═══════════ -->
+<div class="vo" id="vo" data-view="home"><div class="vo-st">
 <section class="hm-wick" id="hm-wick" data-view="home" aria-labelledby="hw-h1"></section>
+<section class="cl" id="cl" data-view="home" aria-labelledby="cl-t"></section>
+</div></div>
 <section class="hero" id="hero" data-view="none" aria-labelledby="hero-t">
   <div class="hero-in">
     <div class="hero-txt">
@@ -2390,7 +2403,6 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 
 <!-- ═══════════ TUILES (page d’accueil façon apple.com) ═══════════ -->
 <section class="fx" id="fx" data-view="home"></section>
-<section class="cl" id="cl" data-view="home" aria-labelledby="cl-t"></section>
 <section class="la" id="nouvelles" data-view="home" aria-labelledby="la-t"></section>
 <section class="hm-wick hm-range" id="hm-range" data-view="home" aria-labelledby="hr-t"></section>
 <section class="ptiles" data-view="home">
@@ -3679,10 +3691,10 @@ function goutte(host, items, attr) {
 function header() {
   const hd = $('#hd'); let lastY = scrollY; const darks = $$('.birth, .xdr');
   const tick = () => {
-    const y = scrollY, dy = y - lastY, heroH = VIEW === 'home' || !VIEW ? $('#hm-wick').offsetHeight : 0;
-    hd.classList.toggle('solid', y > heroH - 90);
+    const y = scrollY, dy = y - lastY, fin = VIEW === 'home' || !VIEW ? VO.fin() : -90;
+    hd.classList.toggle('solid', y > fin);
     hd.classList.toggle('ondark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= 42 && r.bottom >= 42 && !(d.id === 'atelier' && -r.top / Math.max(1, r.height - innerHeight) > .845); }));
-    if (y < 200 || document.body.classList.contains('locked')) hd.classList.remove('hide');
+    if (y < 200 || (VO.y && y < fin) || document.body.classList.contains('locked')) hd.classList.remove('hide');
     else if (dy > 6) hd.classList.add('hide'); else if (dy < -6) hd.classList.remove('hide');
     if (Math.abs(dy) > 6 || y < 200) lastY = y;
   };
@@ -3910,7 +3922,7 @@ function bbPlace() {
   const bb = $('#bagbar'); if (!bb.classList.contains('on')) return;
   const R = innerWidth - 10, B = innerHeight - 12, T = B - 58, seen = e => e.checkVisibility ? e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : true;
   const over = (q, w) => $$('#page ' + q.split(',').join(',#page ')).some(e => { const r = e.getBoundingClientRect(); return r.width && r.bottom > T && r.top < B && r.right > R - w && r.left < R && seen(e); });
-  const C = 'button,a[href],input,select,label,[data-buy],[role=link]', wide = over(C + ',img,canvas,h1,h2,h3,p', 250), hit = wide && over(C, 58);
+  const C = 'button,a[href],input,select,label,[data-buy],[role=link]', wide = over(C + ',img,canvas,h1,h2,h3,p', 250), hit = wide && over(C, 142);
   bb.classList.toggle('mini-b', wide); bb.classList.toggle('cede', hit);
 }
 addEventListener('scroll', () => { clearTimeout(bbT); bbT = setTimeout(() => { bbPlace(); bbT = setTimeout(bbPlace, 600); }, 140); }, { passive: true });
@@ -5192,7 +5204,7 @@ function route(anim, restore) {
   const back = restore ? POS[location.hash || '#/'] : null;
   if (v === VIEW && !newBuy) { if (back != null) scrollTo(0, back); else scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); return; }
   VIEW = v; document.body.dataset.view = v; renderCart();
-  $$('section[data-view]').forEach(s => { s.hidden = s.dataset.view !== v; });
+  $$('section[data-view],#vo').forEach(s => { s.hidden = s.dataset.view !== v; });
   scrollTo(0, 0);
   dispatchEvent(new Event('resize')); requestAnimationFrame(() => dispatchEvent(new Event('scroll')));
   if (anim && !RM.matches) $('#page').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
@@ -5231,8 +5243,9 @@ addEventListener('scroll', () => lnSpy && requestAnimationFrame(lnSpy), { passiv
 addEventListener('scroll', () => requestAnimationFrame(() => { const b = $('#lnav .ln-pg'); if (b) b.style.transform = `scaleX(${clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(4)})`; }), { passive: true });
 
 /* ═══════════════ LA COLLECTION EN SCÈNE : une bougie à la fois, que l’on fait glisser du doigt ═══════════════ */
+const VO = { y: null, fin: () => $('#hm-wick').offsetHeight - 90 };
 function collectionScene() {
-  const sec = $('#cl');
+  const sec = $('#cl'), run = $('#vo'), cadre = run.firstElementChild, hero = $('#hm-wick'), copie = hero.querySelector('.ho-copy'), bas = hero.querySelector('.ho-go'), pho = hero.querySelector('.ho-ph'), phi = pho.querySelector('img');
   // clé, fond, couleur du grand nom, senteurs : [case de img/senteurs.webp, x %, y %, taille, rotation, profondeur, devant]
   const S = [
     ['lav', '#EBE1F5', '#CDB9E4', [[0, 27, 30, 21, -24, .8], [0, 74, 62, 26, 20, 1.35, 1], [1, 70, 22, 13, 10, .7], [1, 26, 68, 17, -8, 1.2, 1]]],
@@ -5257,10 +5270,37 @@ function collectionScene() {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), BG = S.map(s => rgb(s[1]));
   let W = 0, H = 0, ph = false, pos = 0, vel = 0, goal = 0, raf = 0, last = 0, cur = -1, bg0 = '', seen = false, T = 0;
   const mod = n => ((n % N) + N) % N;
-  const size = () => { if (!st.clientWidth) return; W = st.clientWidth; H = st.clientHeight; ph = W <= 760;
+  // ── le voyage : u = 0 l’accueil, 1 la première bougie, 2 la deuxième… Le défilement donne le but, un ressort le suit.
+  const A = .95, B = .8, FIN = .3; let lin = false, u = 0, uv = 0, dec = 0, yv = -1, repos = 0, doigt = false, haut = 0, G = null;
+  const lisse = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const brut = y => { const t = y / H; if (t < A) return lisse(t / (A * .92)); const q = (t - A) / B, n = Math.min(N - 1, Math.floor(q)); return n >= N - 1 ? N : 1 + n + lisse((q - n - .14) / .72); };
+  const yDe = n => haut + (A + n * B) * H;
+  function mode() {
+    const v = !RM.matches && innerHeight >= 560 && !(innerHeight < 620 && innerWidth > innerHeight); if (v !== lin || !run.style.getPropertyValue('--vk')) { lin = v; run.classList.toggle('on', v); run.style.setProperty('--vk', (A + (N - 1) * B + FIN).toFixed(2));
+      if (!v) { [hero, copie, bas, pho, st, info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), ...st.querySelectorAll('.cl-ar'), ...gh].forEach(e => { e.style.opacity = e.style.visibility = e.style.transform = e.style.pointerEvents = ''; }); goal = Math.round(pos); } }
+    VO.y = lin ? yDe : null; VO.fin = lin ? () => haut + run.offsetHeight - innerHeight + 4 : () => hero.offsetHeight - 90;
+  }
+  // où est la Lavande dans la photo, et où elle doit arriver dans la scène
+  function repere() {
+    pho.style.transform = ''; haut = run.getBoundingClientRect().top + scrollY; const o = cadre.getBoundingClientRect(), f = phi.getBoundingClientRect(), b = pho.getBoundingClientRect(), L = /-ord/.test(phi.currentSrc) ? [2000, 1207, 510, 266, 410] : [1600, 667, 340, 265, 409], k = f.width / L[0], P = ps[0];
+    if (!f.width || !P.offsetHeight) { G = null; return; } G = { ox: b.left - o.left, oy: b.top - o.top, x0: f.left - o.left + (L[1] + L[3] / 2) * k, y0: f.top - o.top + (L[2] + L[4] / 2) * k, x1: W / 2, y1: P.offsetTop, S: P.offsetHeight / (L[4] * k) };
+  }
+  let zv = -1, C = null;
+  function approche() {
+    const z = clamp(u, 0, 1); if (G) { const s = Math.pow(G.S, z), k = Math.abs(G.S - 1) < .01 ? z : (s - 1) / (G.S - 1), x = G.x0 + (G.x1 - G.x0) * k, y = G.y0 + (G.y1 - G.y0) * k; C = { x: x - G.x1, y: y - G.y1, s: s / G.S }; if (z !== zv) pho.style.transform = z ? `translate3d(${(x - G.ox - s * (G.x0 - G.ox)).toFixed(2)}px,${(y - G.oy - s * (G.y0 - G.oy)).toFixed(2)}px,0) scale(${s.toFixed(4)})` : ''; }
+    if (z === zv) return; zv = z; const t = 1 - lisse(z / .4), ui = lisse((z - .72) / .28);
+    copie.style.opacity = bas.style.opacity = t.toFixed(3); copie.style.transform = z ? `translate3d(0,${(-z * H * .16).toFixed(1)}px,0)` : ''; copie.style.visibility = bas.style.visibility = t < .01 ? 'hidden' : ''; copie.style.pointerEvents = bas.style.pointerEvents = t < .6 ? 'none' : '';
+    hero.style.opacity = (1 - lisse((z - .5) / .42)).toFixed(3); hero.style.visibility = z > .93 ? 'hidden' : ''; hero.style.pointerEvents = z > .4 ? 'none' : '';
+    st.style.visibility = z < .02 ? 'hidden' : ''; [info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), fl0, fl1].forEach((e, n) => { e.style.opacity = ui >= 1 ? '' : ui.toFixed(3); if (n < 2) e.style.transform = ui >= 1 ? '' : `translate3d(0,${((1 - ui) * 26).toFixed(1)}px,0)`; });
+  }
+  const fl0 = st.querySelector('.cl-ar.a'), fl1 = st.querySelector('.cl-ar.z');
+  const but = now => { const y = scrollY - haut; if (yv < 0) yv = y; const dy = Math.abs(y - yv); yv = y; if (dy > .5) { repos = now; dec *= Math.max(0, 1 - dy / (H * .25)); } const b = brut(Math.max(0, y)); if (doigt) repos = now; if (now - repos > 170) dec = Math.round(b) - b; return b + dec; };
+  addEventListener('touchstart', () => { doigt = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { doigt = e.touches.length > 0; repos = performance.now(); if (lin && seen) kick(); }, { passive: true }));
+  addEventListener('scroll', () => { if (lin && seen) kick(); }, { passive: true });
+  const size = () => { mode(); if (!st.clientWidth) return; W = st.clientWidth; H = st.clientHeight; ph = W <= 760;
     gh.forEach(g => { const s = g.firstElementChild; s.style.fontSize = '100px'; s.style.fontSize = Math.min(W * (ph ? .92 : .86) / s.offsetWidth * 100, W * (ph ? .36 : .25), H * .52).toFixed(1) + 'px'; });
     const m = ph ? W * 1.05 : Math.min(W * .62, H * 1.15);
-    ig.forEach(a => a.forEach(({ el, q }) => { const s = m * q[3] / 100 * (ph ? 1 : .95), x = 50 + (q[1] - 50) * (ph ? 1.5 : .92), y = ph ? 40.5 + (q[2] - 46) * .72 : q[2]; el.style.width = s.toFixed(1) + 'px'; el.style.left = `calc(${x}% - ${(s / 2).toFixed(1)}px)`; el.style.top = `calc(${y}% - ${(s / 2).toFixed(1)}px)`; })); draw(); };
+    ig.forEach(a => a.forEach(({ el, q }) => { const s = m * q[3] / 100 * (ph ? 1 : .95), x = 50 + (q[1] - 50) * (ph ? 1.5 : .92), y = ph ? 40.5 + (q[2] - 46) * .72 : q[2]; el.style.width = s.toFixed(1) + 'px'; el.style.left = `calc(${x}% - ${(s / 2).toFixed(1)}px)`; el.style.top = `calc(${y}% - ${(s / 2).toFixed(1)}px)`; })); if (lin) { repere(); zv = -1; yv = -1; repos = 0; u = but(performance.now()); uv = 0; pos = Math.max(0, u - 1); approche(); } draw(); };
   function fill(i) {
     const [k] = S[i], p = PRODUCTS[k], c = p.colors, two = [...new Set(pics(k))];
     info.style.setProperty('--clf', S[i][1]);
@@ -5273,40 +5313,44 @@ function collectionScene() {
   }
   function draw() {
     const i0 = mod(Math.floor(pos)), f = pos - Math.floor(pos), a = BG[i0], b = BG[mod(i0 + 1)], e = f * f * (3 - 2 * f), bg = `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * e)).join()})`;
-    if (bg !== bg0) st.style.background = bg0 = bg;
+    if (bg !== bg0) (lin ? cadre : st).style.background = bg0 = bg;
     for (let i = 0; i < N; i++) {
-      let d = mod(i - pos); if (d > N / 2) d -= N; const r = Math.abs(d), vis = r < 1.5 ? '' : 'hidden';
+      let d = lin ? i - pos : mod(i - pos); if (!lin && d > N / 2) d -= N; const r = Math.abs(d), vis = r < 1.5 ? '' : 'hidden';
       [gh[i], ps[i]].forEach(x => { if (x.style.visibility !== vis) x.style.visibility = vis; });
       const inVis = r < .75 ? '' : 'hidden'; ig[i].forEach(({ el }) => { if (el.style.visibility !== inVis) el.style.visibility = inVis; });
       if (vis) continue;
-      gh[i].style.transform = `translate3d(${(d * W * 1.06).toFixed(1)}px,0,0)`;
+      const z = lin ? clamp(u, 0, 1) : 1, ez = z < 1 ? lisse((z - .55) / .45) : 1; gh[i].style.transform = `translate3d(${(d * W * 1.06).toFixed(1)}px,${((1 - ez) * H * .07).toFixed(1)}px,0)`; gh[i].style.opacity = ez < 1 ? ez.toFixed(3) : '';
       const s = 1 - .56 * Math.min(r, 1), P = ps[i]; P.style.opacity = (r <= 1 ? 1 - .3 * r : Math.max(0, .7 * (1 - (r - 1) * 2.2))).toFixed(3); P.style.zIndex = r < .5 ? 3 : 2;
-      P.style.transform = `translate(-50%,-50%) translate3d(${(d * W * (ph ? .5 : .33)).toFixed(1)}px,${(Math.min(r, 1) * H * (ph ? .03 : .1)).toFixed(1)}px,0) rotate(${(d * -5 * Math.max(0, 1 - Math.abs(r - .5) * 2)).toFixed(2)}deg) scale(${s.toFixed(4)})`;
-      if (!inVis) ig[i].forEach(({ el, q }, n) => { const bob = RM.matches ? 0 : Math.sin(T * .8 + n * 1.7 + i) * (ph ? 4 : 7); el.style.opacity = clamp(1 - r * 1.7, 0, 1).toFixed(3);
-        el.style.transform = `translate3d(${(d * W * q[5] * .55).toFixed(1)}px,${(bob + r * 30).toFixed(1)}px,0) rotate(${(q[4] + d * 26 + bob * .5).toFixed(2)}deg) scale(${(1 - .35 * r).toFixed(3)})`; });
+      P.style.transform = `translate(-50%,-50%) translate3d(${(d * W * (ph ? .5 : .33)).toFixed(1)}px,${(Math.min(r, 1) * H * (ph ? .03 : .1)).toFixed(1)}px,0) rotate(${(d * -5 * Math.max(0, 1 - Math.abs(r - .5) * 2)).toFixed(2)}deg) scale(${s.toFixed(4)})`; if (z < 1) { if (i) P.style.opacity = (P.style.opacity * ez).toFixed(3); else if (C) { P.style.transformOrigin = '50% 50%'; P.style.transform = `translate(-50%,-50%) translate3d(${C.x.toFixed(2)}px,${C.y.toFixed(2)}px,0) scale(${C.s.toFixed(4)})`; } } else if (P.style.transformOrigin) P.style.transformOrigin = '';
+      if (!inVis) ig[i].forEach(({ el, q }, n) => { const bob = RM.matches ? 0 : Math.sin(T * .8 + n * 1.7 + i) * (ph ? 4 : 7); el.style.opacity = (clamp(1 - r * 1.7, 0, 1) * ez).toFixed(3); const lo = (1 - ez) * 1.1;
+        el.style.transform = `translate3d(${(d * W * q[5] * .55 + (q[1] - 50) / 50 * W * .5 * lo).toFixed(1)}px,${(bob + r * 30 + (q[2] - 46) / 50 * H * .3 * lo).toFixed(1)}px,0) rotate(${(q[4] + d * 26 + bob * .5 + lo * 40).toFixed(2)}deg) scale(${(1 - .35 * r).toFixed(3)})`; });
     }
-    const c = mod(Math.round(pos)); if (c !== cur) { cur = c; fill(c); roll(nb, String(c + 1)); pts.forEach((b, n) => b.toggleAttribute('aria-current', n === c)); }
+    const c = mod(Math.round(pos)); if (c !== cur) { cur = c; fill(c); roll(nb, String(c + 1)); pts.forEach((b, n) => b.toggleAttribute('aria-current', n === c)); fl0.classList.toggle('fin', lin && !c); fl1.classList.toggle('fin', lin && c === N - 1); }
   }
   let drag = null;
   function loop(now) { raf = 0; const dt = Math.min(.034, (now - last) / 1000 || .016); last = now; T += dt;
+    if (lin) { let calme = false; if (!drag || !drag.on) { const g = but(now), w = 13; let left = dt; while (left > 0) { const h = Math.min(left, .008); uv += ((g - u) * w * w - 2 * w * uv) * h; u += uv * h; left -= h; } if (Math.abs(g - u) < .0006 && Math.abs(uv) < .004) { u = g; uv = 0; calme = now - repos > 200; } }
+      pos = clamp(u - 1, 0, N - .8); approche(); draw(); if (seen && VIEW === 'home' && !Sheet.isOpen && !Menu.bouge && !(calme && u <= 0)) raf = requestAnimationFrame(loop); return; }
     if (!drag || !drag.on) { const w = 8.5; let left = dt; while (left > 0) { const h = Math.min(left, .008); vel += ((goal - pos) * w * w - 2 * w * vel) * h; pos += vel * h; left -= h; } if (Math.abs(goal - pos) < .0006 && Math.abs(vel) < .004) { pos = goal; vel = 0; } }
     draw(); if (seen && VIEW === 'home' && !Sheet.isOpen && !Menu.bouge) raf = requestAnimationFrame(loop); }
   const kick = () => { if (!raf && W) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  const move = n => { goal = Math.round(goal) + n; if (RM.matches) { pos = goal; vel = 0; } kick(); };
+  const vers = n => { n = clamp(n, 0, N - 1); dec = 0; scrollTo({ top: yDe(n), behavior: 'instant' }); yv = scrollY - haut; repos = performance.now(); kick(); };
+  const move = n => { if (lin) { vers(Math.round(pos) + n); return; } goal = Math.round(goal) + n; if (RM.matches) { pos = goal; vel = 0; } kick(); };
   st.querySelector('.cl-ar.a').onclick = () => { haptic(); move(-1); }; st.querySelector('.cl-ar.z').onclick = () => { haptic(); move(1); };
-  pts.forEach((b, n) => b.onclick = () => { let d = mod(n - Math.round(goal)); if (d > N / 2) d -= N; move(d); });
+  pts.forEach((b, n) => b.onclick = () => { if (lin) { vers(n); return; } let d = mod(n - Math.round(goal)); if (d > N / 2) d -= N; move(d); });
   sec.addEventListener('keydown', e => { if (e.target.closest('.cl-sw')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
-  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button')) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, on: false, h: [[performance.now(), e.clientX]] }; });
+  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button') || (lin && u < .95)) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, on: false, h: [[performance.now(), e.clientX]] }; });
   st.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
     if (!drag.on) { if (Math.abs(dx) < 7) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } drag.on = true; drag.x = e.clientX; drag.p = pos; vel = 0; st.classList.add('tient'); try { st.setPointerCapture(drag.id); } catch (_) {} return; }
-    pos = drag.p - dx / (W * (ph ? .62 : .4)); drag.h.push([performance.now(), e.clientX]); if (drag.h.length > 6) drag.h.shift(); kick(); });
+    pos = drag.p - dx / (W * (ph ? .62 : .4)); if (lin) { pos = Math.max(0, pos > N - 1 ? N - 1 + (pos - N + 1) * .3 : pos); pos = Math.min(pos, N - .8); u = pos + 1; uv = 0; } drag.h.push([performance.now(), e.clientX]); if (drag.h.length > 6) drag.h.shift(); kick(); });
   const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag; drag = null; st.classList.remove('tient');
     if (!g.on) { if (e.type === 'pointerup') { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / W; if (x < .2) move(-1); else if (x > .8) move(1); } return; }
     const a = g.h[0], b = g.h[g.h.length - 1], v = b[0] > a[0] && performance.now() - b[0] < 90 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / (W * (ph ? .62 : .4)) : 0; vel = clamp(v, -7, 7);
-    goal = clamp(Math.round(pos + v * .16), Math.ceil(g.p - 1.01), Math.floor(g.p + 1.01)); if (RM.matches) { pos = goal; vel = 0; } kick(); };
+    goal = clamp(Math.round(pos + v * .16), Math.ceil(g.p - 1.01), Math.floor(g.p + 1.01)); if (lin) { uv = vel; vers(goal); return; } if (RM.matches) { pos = goal; vel = 0; } kick(); };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !W) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && (!W || (lin && !seen))) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
   addEventListener('resize', () => { if (st.clientWidth && (st.clientWidth !== W || st.clientHeight !== H)) size(); });
+  phi.addEventListener('load', () => { if (W && lin) size(); });
   addEventListener('menu-parti', () => { if (seen && !RM.matches) kick(); });
   document.fonts && document.fonts.ready.then(() => W && size());
 }
@@ -5569,7 +5613,7 @@ function homeWick() {
       <p class="ho-pr">${tr('Dès', 'Ab', 'From')} ${chf(Math.min(...['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => PRODUCTS[k].price)))} · ${tr('Livraison partout en Suisse', 'Lieferung in die ganze Schweiz', 'Delivery across Switzerland')}</p></div>
     <div class="ho-ph"><picture><source media="(min-width:560px) and (min-aspect-ratio:4/5)" srcset="img/accueil-ord.webp"/><img src="img/accueil-tel.webp" alt="${tr('Bougies Yumiya Candle posées sur une table', 'Yumiya Candle Kerzen auf einem Tisch', 'Yumiya Candle candles on a table')}"/></picture></div>
     <button type="button" class="ho-go">${SCROLL()}</button></div>`;
-  sec.querySelector('.ho-go').onclick = () => $('#fx').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+  sec.querySelector('.ho-go').onclick = () => { if (VO.y) scrollTo({ top: VO.y(0), behavior: 'smooth' }); else $('#cl').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); };
 }
 const SCROLL = () => `<span>${tr('Faites défiler', 'Nach unten scrollen', 'Scroll down')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
 // 1 ter. De la cire à la bougie : la bougie fond, les senteurs plongent dans la cire liquide et la colorent,
