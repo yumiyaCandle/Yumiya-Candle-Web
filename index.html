@@ -5271,7 +5271,7 @@ function collectionScene() {
   let W = 0, H = 0, ph = false, pos = 0, vel = 0, goal = 0, raf = 0, last = 0, cur = -1, bg0 = '', seen = false, T = 0;
   const mod = n => ((n % N) + N) % N;
   // ── le voyage : u = 0 l’accueil, 1 la première bougie, 2 la deuxième… Le défilement donne le but, un ressort le suit.
-  const A = .95, B = .8, FIN = .3; let lin = false, u = 0, uv = 0, dec = 0, yv = -1, repos = 0, doigt = false, haut = 0, G = null;
+  const A = .9, B = .62, FIN = .25; let lin = false, u = 0, uv = 0, dec = 0, yv = -1, repos = 0, doigt = false, haut = 0, G = null;
   const lisse = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
   const brut = y => { const t = y / H; if (t < A) return lisse(t / (A * .92)); const q = (t - A) / B, n = Math.min(N - 1, Math.floor(q)); return n >= N - 1 ? N : 1 + n + lisse((q - n - .14) / .72); };
   const yDe = n => haut + (A + n * B) * H;
@@ -5280,17 +5280,18 @@ function collectionScene() {
       if (!v) { [hero, copie, bas, pho, st, info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), ...st.querySelectorAll('.cl-ar'), ...gh].forEach(e => { e.style.opacity = e.style.visibility = e.style.transform = e.style.pointerEvents = ''; }); goal = Math.round(pos); } }
     VO.y = lin ? yDe : null; VO.fin = lin ? () => haut + run.offsetHeight - innerHeight + 4 : () => hero.offsetHeight - 90;
   }
-  // où est la Lavande dans la photo, et où elle doit arriver dans la scène
+  // où est chaque bougie dans la photo (gauche, haut, largeur, hauteur en pixels de l’image) : les bougies détourées s’y posent exactement
+  const PH = { tel: { L: 1600, lav: [667, 340, 265, 409], aut: [392, 332, 251, 401], tulip: [956, 396, 244, 336], ginger: [490, 621, 233, 329], bear: [881, 612, 225, 339] }, ord: { L: 2000, lav: [1207, 510, 266, 410], aut: [930, 484, 247, 394], tulip: [1467, 556, 233, 320], ginger: [709, 624, 215, 303], bear: [1717, 591, 223, 336] } };
   function repere() {
-    pho.style.transform = ''; haut = run.getBoundingClientRect().top + scrollY; const o = cadre.getBoundingClientRect(), f = phi.getBoundingClientRect(), b = pho.getBoundingClientRect(), L = /-ord/.test(phi.currentSrc) ? [2000, 1207, 510, 266, 410] : [1600, 667, 340, 265, 409], k = f.width / L[0], P = ps[0];
-    if (!f.width || !P.offsetHeight) { G = null; return; } G = { ox: b.left - o.left, oy: b.top - o.top, x0: f.left - o.left + (L[1] + L[3] / 2) * k, y0: f.top - o.top + (L[2] + L[4] / 2) * k, x1: W / 2, y1: P.offsetTop, S: P.offsetHeight / (L[4] * k) };
+    pho.style.transform = ''; haut = run.getBoundingClientRect().top + scrollY; const o = cadre.getBoundingClientRect(), f = phi.getBoundingClientRect(), b = pho.getBoundingClientRect(), J = PH[/-ord/.test(phi.currentSrc) ? 'ord' : 'tel'], k = f.width / J.L, P = ps[0], ou = q => ({ x: f.left - o.left + (q[0] + q[2] / 2) * k, y: f.top - o.top + (q[1] + q[3] / 2) * k, h: q[3] * k }), a = ou(J.lav);
+    if (!f.width || !P.offsetHeight) { G = null; return; } G = { ox: b.left - o.left, oy: b.top - o.top, x0: a.x, y0: a.y, x1: W / 2, y1: P.offsetTop, S: P.offsetHeight / a.h, c: S.map(q => ou(J[q[0]])), h: P.offsetHeight };
   }
   let zv = -1, C = null;
   function approche() {
-    const z = clamp(u, 0, 1); if (G) { const s = Math.pow(G.S, z), k = Math.abs(G.S - 1) < .01 ? z : (s - 1) / (G.S - 1), x = G.x0 + (G.x1 - G.x0) * k, y = G.y0 + (G.y1 - G.y0) * k; C = { x: x - G.x1, y: y - G.y1, s: s / G.S }; if (z !== zv) pho.style.transform = z ? `translate3d(${(x - G.ox - s * (G.x0 - G.ox)).toFixed(2)}px,${(y - G.oy - s * (G.y0 - G.oy)).toFixed(2)}px,0) scale(${s.toFixed(4)})` : ''; }
-    if (z === zv) return; zv = z; const t = 1 - lisse(z / .4), ui = lisse((z - .72) / .28);
+    const z = clamp(u, 0, 1); if (G) { const s = Math.pow(G.S, z), k = Math.abs(G.S - 1) < .01 ? z : (s - 1) / (G.S - 1), x = G.x0 + (G.x1 - G.x0) * k, y = G.y0 + (G.y1 - G.y0) * k; C = { x, y, s }; if (z !== zv) pho.style.transform = z ? `translate3d(${(x - G.ox - s * (G.x0 - G.ox)).toFixed(2)}px,${(y - G.oy - s * (G.y0 - G.oy)).toFixed(2)}px,0) scale(${s.toFixed(4)})` : ''; }
+    if (z === zv) return; zv = z; const t = 1 - lisse(z / .3), ui = lisse((z - .72) / .28);
     copie.style.opacity = bas.style.opacity = t.toFixed(3); copie.style.transform = z ? `translate3d(0,${(-z * H * .16).toFixed(1)}px,0)` : ''; copie.style.visibility = bas.style.visibility = t < .01 ? 'hidden' : ''; copie.style.pointerEvents = bas.style.pointerEvents = t < .6 ? 'none' : '';
-    hero.style.opacity = (1 - lisse((z - .5) / .42)).toFixed(3); hero.style.visibility = z > .93 ? 'hidden' : ''; hero.style.pointerEvents = z > .4 ? 'none' : '';
+    hero.style.opacity = (1 - lisse((z - .1) / .36)).toFixed(3); hero.style.visibility = z > .47 ? 'hidden' : ''; hero.style.pointerEvents = z > .4 ? 'none' : '';
     st.style.visibility = z < .02 ? 'hidden' : ''; [info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), fl0, fl1].forEach((e, n) => { e.style.opacity = ui >= 1 ? '' : ui.toFixed(3); if (n < 2) e.style.transform = ui >= 1 ? '' : `translate3d(0,${((1 - ui) * 26).toFixed(1)}px,0)`; });
   }
   const fl0 = st.querySelector('.cl-ar.a'), fl1 = st.querySelector('.cl-ar.z');
@@ -5311,17 +5312,25 @@ function collectionScene() {
       const u = two.indexOf(pics(k)[n]); ps[i].querySelectorAll('.av').forEach((im, m) => im.classList.toggle('on', m === u)); if (k === 'bear') ig[i].forEach(o => cell(6 + n, o.el)); });
     if (!RM.matches && seen) [...info.children, ...act.children].forEach((el, n) => el.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: Math.min(n, 3) * 45, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'backwards' }));
   }
+  // pendant l’approche : chaque bougie est d’abord exactement sur la photo, puis elle s’écarte. La suivante passe derrière la Lavande et prend sa place.
+  function detache(i, z) {
+    const P = ps[i], q = G.c[i], x0 = C.x + (q.x - G.x0) * C.s, y0 = C.y + (q.y - G.y0) * C.s, k0 = q.h * C.s / G.h, m = i ? lisse((z - .42) / .58) : 0; let x = x0, y = y0, k = k0, o = 1;
+    if (i === 1) { x += (W / 2 + W * (ph ? .5 : .33) - x0) * m; y += (G.y1 + H * (ph ? .03 : .1) - y0) * m; k = k0 * Math.pow(.44 / k0, m); o = 1 - .3 * m; }
+    else if (i) { const c = q.x < G.x0 ? -1 : 1, bord = c < 0 ? -G.h * .5 : W + G.h * .5; x += (bord - x0) * m; y += H * (i > 2 ? .1 : .02) * m; if (m > .96) o = 0; }
+    P.style.transformOrigin = '50% 50%'; P.style.opacity = o.toFixed(3); P.style.zIndex = i > 2 ? 4 : i ? 2 : 3;
+    P.style.transform = `translate(-50%,-50%) translate3d(${(x - W / 2).toFixed(2)}px,${(y - G.y1).toFixed(2)}px,0) scale(${k.toFixed(4)})`;
+  }
   function draw() {
     const i0 = mod(Math.floor(pos)), f = pos - Math.floor(pos), a = BG[i0], b = BG[mod(i0 + 1)], e = f * f * (3 - 2 * f), bg = `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * e)).join()})`;
     if (bg !== bg0) (lin ? cadre : st).style.background = bg0 = bg;
     for (let i = 0; i < N; i++) {
-      let d = lin ? i - pos : mod(i - pos); if (!lin && d > N / 2) d -= N; const r = Math.abs(d), vis = r < 1.5 ? '' : 'hidden';
-      [gh[i], ps[i]].forEach(x => { if (x.style.visibility !== vis) x.style.visibility = vis; });
+      let d = lin ? i - pos : mod(i - pos); if (!lin && d > N / 2) d -= N; const r = Math.abs(d), vis = r < 1.5 ? '' : 'hidden', app = lin && u < 1 && G && C, pv = app ? '' : vis;
+      if (gh[i].style.visibility !== vis) gh[i].style.visibility = vis; if (ps[i].style.visibility !== pv) ps[i].style.visibility = pv; if (app) detache(i, clamp(u, 0, 1)); else if (ps[i].style.transformOrigin) ps[i].style.transformOrigin = '';
       const inVis = r < .75 ? '' : 'hidden'; ig[i].forEach(({ el }) => { if (el.style.visibility !== inVis) el.style.visibility = inVis; });
       if (vis) continue;
       const z = lin ? clamp(u, 0, 1) : 1, ez = z < 1 ? lisse((z - .55) / .45) : 1; gh[i].style.transform = `translate3d(${(d * W * 1.06).toFixed(1)}px,${((1 - ez) * H * .07).toFixed(1)}px,0)`; gh[i].style.opacity = ez < 1 ? ez.toFixed(3) : '';
-      const s = 1 - .56 * Math.min(r, 1), P = ps[i]; P.style.opacity = (r <= 1 ? 1 - .3 * r : Math.max(0, .7 * (1 - (r - 1) * 2.2))).toFixed(3); P.style.zIndex = r < .5 ? 3 : 2;
-      P.style.transform = `translate(-50%,-50%) translate3d(${(d * W * (ph ? .5 : .33)).toFixed(1)}px,${(Math.min(r, 1) * H * (ph ? .03 : .1)).toFixed(1)}px,0) rotate(${(d * -5 * Math.max(0, 1 - Math.abs(r - .5) * 2)).toFixed(2)}deg) scale(${s.toFixed(4)})`; if (z < 1) { if (i) P.style.opacity = (P.style.opacity * ez).toFixed(3); else if (C) { P.style.transformOrigin = '50% 50%'; P.style.transform = `translate(-50%,-50%) translate3d(${C.x.toFixed(2)}px,${C.y.toFixed(2)}px,0) scale(${C.s.toFixed(4)})`; } } else if (P.style.transformOrigin) P.style.transformOrigin = '';
+      const s = 1 - .56 * Math.min(r, 1), P = ps[i]; if (!app) { P.style.opacity = (r <= 1 ? 1 - .3 * r : Math.max(0, .7 * (1 - (r - 1) * 2.2))).toFixed(3); P.style.zIndex = r < .5 ? 3 : 2;
+      P.style.transform = `translate(-50%,-50%) translate3d(${(d * W * (ph ? .5 : .33)).toFixed(1)}px,${(Math.min(r, 1) * H * (ph ? .03 : .1)).toFixed(1)}px,0) rotate(${(d * -5 * Math.max(0, 1 - Math.abs(r - .5) * 2)).toFixed(2)}deg) scale(${s.toFixed(4)})`; }
       if (!inVis) ig[i].forEach(({ el, q }, n) => { const bob = RM.matches ? 0 : Math.sin(T * .8 + n * 1.7 + i) * (ph ? 4 : 7); el.style.opacity = (clamp(1 - r * 1.7, 0, 1) * ez).toFixed(3); const lo = (1 - ez) * 1.1;
         el.style.transform = `translate3d(${(d * W * q[5] * .55 + (q[1] - 50) / 50 * W * .5 * lo).toFixed(1)}px,${(bob + r * 30 + (q[2] - 46) / 50 * H * .3 * lo).toFixed(1)}px,0) rotate(${(q[4] + d * 26 + bob * .5 + lo * 40).toFixed(2)}deg) scale(${(1 - .35 * r).toFixed(3)})`; });
     }
