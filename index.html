@@ -2162,9 +2162,11 @@ body::after{display:none}
 }
 @media (max-width:760px) and (max-height:690px){.cl-p{top:37%;height:36svh}.cl-gh{top:20%}}
 @media (min-width:761px) and (max-width:1100px){.cl-pts{display:none}.cl-p{height:min(56svh,58vw,600px);top:47%}.cl-in{width:40vw}}
-/* Le voyage : on s’approche de la photo d’accueil, puis chaque bougie passe avec sa couleur. Une seule scène fixe, le défilement fait avancer. */
-.vo.on{height:calc(100svh * var(--vk,4.5) + 100vh);height:calc(100svh * var(--vk,4.5) + 100lvh)}
-.vo.on .vo-st{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:#EBE1F5}
+/* Le voyage : si le client glisse ou touche une bougie, on s’approche de la photo, puis chaque bougie passe avec sa couleur. La page, elle, défile normalement. */
+.vo.on .vo-st{position:relative;height:100vh;height:100svh;overflow:hidden;background:#EBE1F5;touch-action:pan-y;-webkit-user-select:none;user-select:none}.vo.on .ho-ph{cursor:pointer}.vo.on .ho-ph img{-webkit-user-drag:none;-webkit-touch-callout:none}.cl-st:focus{outline:none}
+.ho-bas{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(16px,2.4svh);display:flex;gap:8px}.ho-bas .ho-go{position:static;transform:none}
+.ho-5{display:none;align-items:center;gap:7px;height:44px;padding:0 14px 0 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:var(--t3);font-weight:600;white-space:nowrap;box-shadow:var(--sh);transition:transform .25s var(--ease)}.ho-5:active{transform:scale(.96)}.ho-5 svg{width:18px;height:18px}.vo.on .ho-5{display:flex}
+@media (max-width:559px) and (max-height:600px){.ho-bas{bottom:10px}.ho-5{height:38px}}@media (max-width:374px){.ho-5,.ho-bas .ho-go{font-size:var(--t2);padding-inline:12px}}@media (max-width:340px){.ho-bas{gap:6px}.ho-5,.ho-bas .ho-go{padding-inline:10px;gap:4px}.ho-5 svg{display:none}}
 .vo.on .hm-wick{position:absolute;inset:0 0 auto;height:100%;z-index:2;will-change:opacity}.vo.on .ho{overflow:visible}.vo.on .ho-ph{transform-origin:0 0;will-change:transform}
 .vo.on .cl{position:absolute;inset:0 0 auto;z-index:1}.vo.on .cl-st{height:100vh;height:100svh;min-height:0;max-height:none;background:none}
 .vo.on .cl-hd{top:calc(var(--hd-h) + 12px)}
@@ -3691,10 +3693,10 @@ function goutte(host, items, attr) {
 function header() {
   const hd = $('#hd'); let lastY = scrollY; const darks = $$('.birth, .xdr');
   const tick = () => {
-    const y = scrollY, dy = y - lastY, fin = VIEW === 'home' || !VIEW ? VO.fin() : -90;
+    const y = scrollY, dy = y - lastY, fin = VIEW === 'home' || !VIEW ? $('#hm-wick').offsetHeight - 90 : -90;
     hd.classList.toggle('solid', y > fin);
     hd.classList.toggle('ondark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= 42 && r.bottom >= 42 && !(d.id === 'atelier' && -r.top / Math.max(1, r.height - innerHeight) > .845); }));
-    if (y < 200 || (VO.y && y < fin) || document.body.classList.contains('locked')) hd.classList.remove('hide');
+    if (y < 200 || document.body.classList.contains('locked')) hd.classList.remove('hide');
     else if (dy > 6) hd.classList.add('hide'); else if (dy < -6) hd.classList.remove('hide');
     if (Math.abs(dy) > 6 || y < 200) lastY = y;
   };
@@ -5243,9 +5245,8 @@ addEventListener('scroll', () => lnSpy && requestAnimationFrame(lnSpy), { passiv
 addEventListener('scroll', () => requestAnimationFrame(() => { const b = $('#lnav .ln-pg'); if (b) b.style.transform = `scaleX(${clamp(scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight), 0, 1).toFixed(4)})`; }), { passive: true });
 
 /* ═══════════════ LA COLLECTION EN SCÈNE : une bougie à la fois, que l’on fait glisser du doigt ═══════════════ */
-const VO = { y: null, fin: () => $('#hm-wick').offsetHeight - 90 };
 function collectionScene() {
-  const sec = $('#cl'), run = $('#vo'), cadre = run.firstElementChild, hero = $('#hm-wick'), copie = hero.querySelector('.ho-copy'), bas = hero.querySelector('.ho-go'), pho = hero.querySelector('.ho-ph'), phi = pho.querySelector('img');
+  const sec = $('#cl'), run = $('#vo'), cadre = run.firstElementChild, hero = $('#hm-wick'), copie = hero.querySelector('.ho-copy'), bas = hero.querySelector('.ho-bas'), pho = hero.querySelector('.ho-ph'), phi = pho.querySelector('img');
   // clé, fond, couleur du grand nom, senteurs : [case de img/senteurs.webp, x %, y %, taille, rotation, profondeur, devant]
   const S = [
     ['lav', '#EBE1F5', '#CDB9E4', [[0, 27, 30, 21, -24, .8], [0, 74, 62, 26, 20, 1.35, 1], [1, 70, 22, 13, 10, .7], [1, 26, 68, 17, -8, 1.2, 1]]],
@@ -5270,20 +5271,17 @@ function collectionScene() {
   const rgb = h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)), BG = S.map(s => rgb(s[1]));
   let W = 0, H = 0, ph = false, pos = 0, vel = 0, goal = 0, raf = 0, last = 0, cur = -1, bg0 = '', seen = false, T = 0;
   const mod = n => ((n % N) + N) % N;
-  // ── le voyage : u = 0 l’accueil, 1 la première bougie, 2 la deuxième… Le défilement donne le but, un ressort le suit.
-  const A = .9, B = .62, FIN = .25; let lin = false, u = 0, uv = 0, dec = 0, yv = -1, repos = 0, doigt = false, haut = 0, G = null;
+  // ── le voyage : u = 0 l’accueil, 1 la première bougie, 2 la deuxième… « va » est le but choisi par le client, un ressort y mène.
+  let lin = false, u = 0, uv = 0, va = 0, G = null;
   const lisse = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-  const brut = y => { const t = y / H; if (t < A) return lisse(t / (A * .92)); const q = (t - A) / B, n = Math.min(N - 1, Math.floor(q)); return n >= N - 1 ? N : 1 + n + lisse((q - n - .14) / .72); };
-  const yDe = n => haut + (A + n * B) * H;
   function mode() {
-    const v = !RM.matches && innerHeight >= 560 && !(innerHeight < 620 && innerWidth > innerHeight); if (v !== lin || !run.style.getPropertyValue('--vk')) { lin = v; run.classList.toggle('on', v); run.style.setProperty('--vk', (A + (N - 1) * B + FIN).toFixed(2));
+    const v = !RM.matches && innerHeight >= 560 && !(innerHeight < 620 && innerWidth > innerHeight); if (v !== lin) { lin = v; run.classList.toggle('on', v); fl0.classList.remove('fin'); fl1.classList.remove('fin');
       if (!v) { [hero, copie, bas, pho, st, info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), ...st.querySelectorAll('.cl-ar'), ...gh].forEach(e => { e.style.opacity = e.style.visibility = e.style.transform = e.style.pointerEvents = ''; }); goal = Math.round(pos); } }
-    VO.y = lin ? yDe : null; VO.fin = lin ? () => haut + run.offsetHeight - innerHeight + 4 : () => hero.offsetHeight - 90;
   }
   // où est chaque bougie dans la photo (gauche, haut, largeur, hauteur en pixels de l’image) : les bougies détourées s’y posent exactement
   const PH = { tel: { L: 1600, lav: [667, 340, 265, 409], aut: [392, 332, 251, 401], tulip: [956, 396, 244, 336], ginger: [490, 621, 233, 329], bear: [881, 612, 225, 339] }, ord: { L: 2000, lav: [1207, 510, 266, 410], aut: [930, 484, 247, 394], tulip: [1467, 556, 233, 320], ginger: [709, 624, 215, 303], bear: [1717, 591, 223, 336] } };
   function repere() {
-    pho.style.transform = ''; haut = run.getBoundingClientRect().top + scrollY; const o = cadre.getBoundingClientRect(), f = phi.getBoundingClientRect(), b = pho.getBoundingClientRect(), J = PH[/-ord/.test(phi.currentSrc) ? 'ord' : 'tel'], k = f.width / J.L, P = ps[0], ou = q => ({ x: f.left - o.left + (q[0] + q[2] / 2) * k, y: f.top - o.top + (q[1] + q[3] / 2) * k, h: q[3] * k }), a = ou(J.lav);
+    pho.style.transform = ''; const o = cadre.getBoundingClientRect(), f = phi.getBoundingClientRect(), b = pho.getBoundingClientRect(), J = PH[/-ord/.test(phi.currentSrc) ? 'ord' : 'tel'], k = f.width / J.L, P = ps[0], ou = q => ({ x: f.left - o.left + (q[0] + q[2] / 2) * k, y: f.top - o.top + (q[1] + q[3] / 2) * k, h: q[3] * k }), a = ou(J.lav);
     if (!f.width || !P.offsetHeight) { G = null; return; } G = { ox: b.left - o.left, oy: b.top - o.top, x0: a.x, y0: a.y, x1: W / 2, y1: P.offsetTop, S: P.offsetHeight / a.h, c: S.map(q => ou(J[q[0]])), h: P.offsetHeight };
   }
   let zv = -1, C = null;
@@ -5295,13 +5293,10 @@ function collectionScene() {
     st.style.visibility = z < .02 ? 'hidden' : ''; [info, act, st.querySelector('.cl-hd'), st.querySelector('.cl-pts'), fl0, fl1].forEach((e, n) => { e.style.opacity = ui >= 1 ? '' : ui.toFixed(3); if (n < 2) e.style.transform = ui >= 1 ? '' : `translate3d(0,${((1 - ui) * 26).toFixed(1)}px,0)`; });
   }
   const fl0 = st.querySelector('.cl-ar.a'), fl1 = st.querySelector('.cl-ar.z');
-  const but = now => { const y = scrollY - haut; if (yv < 0) yv = y; const dy = Math.abs(y - yv); yv = y; if (dy > .5) { repos = now; dec *= Math.max(0, 1 - dy / (H * .25)); } const b = brut(Math.max(0, y)); if (doigt) repos = now; if (now - repos > 170) dec = Math.round(b) - b; return b + dec; };
-  addEventListener('touchstart', () => { doigt = true; }, { passive: true }); ['touchend', 'touchcancel'].forEach(t => addEventListener(t, e => { doigt = e.touches.length > 0; repos = performance.now(); if (lin && seen) kick(); }, { passive: true }));
-  addEventListener('scroll', () => { if (lin && seen) kick(); }, { passive: true });
   const size = () => { mode(); if (!st.clientWidth) return; W = st.clientWidth; H = st.clientHeight; ph = W <= 760;
     gh.forEach(g => { const s = g.firstElementChild; s.style.fontSize = '100px'; s.style.fontSize = Math.min(W * (ph ? .92 : .86) / s.offsetWidth * 100, W * (ph ? .36 : .25), H * .52).toFixed(1) + 'px'; });
     const m = ph ? W * 1.05 : Math.min(W * .62, H * 1.15);
-    ig.forEach(a => a.forEach(({ el, q }) => { const s = m * q[3] / 100 * (ph ? 1 : .95), x = 50 + (q[1] - 50) * (ph ? 1.5 : .92), y = ph ? 40.5 + (q[2] - 46) * .72 : q[2]; el.style.width = s.toFixed(1) + 'px'; el.style.left = `calc(${x}% - ${(s / 2).toFixed(1)}px)`; el.style.top = `calc(${y}% - ${(s / 2).toFixed(1)}px)`; })); if (lin) { repere(); zv = -1; yv = -1; repos = 0; u = but(performance.now()); uv = 0; pos = Math.max(0, u - 1); approche(); } draw(); };
+    ig.forEach(a => a.forEach(({ el, q }) => { const s = m * q[3] / 100 * (ph ? 1 : .95), x = 50 + (q[1] - 50) * (ph ? 1.5 : .92), y = ph ? 40.5 + (q[2] - 46) * .72 : q[2]; el.style.width = s.toFixed(1) + 'px'; el.style.left = `calc(${x}% - ${(s / 2).toFixed(1)}px)`; el.style.top = `calc(${y}% - ${(s / 2).toFixed(1)}px)`; })); if (lin) { repere(); zv = -1; u = va; uv = 0; pos = Math.max(0, u - 1); approche(); } draw(); };
   function fill(i) {
     const [k] = S[i], p = PRODUCTS[k], c = p.colors, two = [...new Set(pics(k))];
     info.style.setProperty('--clf', S[i][1]);
@@ -5334,30 +5329,30 @@ function collectionScene() {
       if (!inVis) ig[i].forEach(({ el, q }, n) => { const bob = RM.matches ? 0 : Math.sin(T * .8 + n * 1.7 + i) * (ph ? 4 : 7); el.style.opacity = (clamp(1 - r * 1.7, 0, 1) * ez).toFixed(3); const lo = (1 - ez) * 1.1;
         el.style.transform = `translate3d(${(d * W * q[5] * .55 + (q[1] - 50) / 50 * W * .5 * lo).toFixed(1)}px,${(bob + r * 30 + (q[2] - 46) / 50 * H * .3 * lo).toFixed(1)}px,0) rotate(${(q[4] + d * 26 + bob * .5 + lo * 40).toFixed(2)}deg) scale(${(1 - .35 * r).toFixed(3)})`; });
     }
-    const c = mod(Math.round(pos)); if (c !== cur) { cur = c; fill(c); roll(nb, String(c + 1)); pts.forEach((b, n) => b.toggleAttribute('aria-current', n === c)); fl0.classList.toggle('fin', lin && !c); fl1.classList.toggle('fin', lin && c === N - 1); }
+    const c = mod(Math.round(pos)); if (c !== cur) { cur = c; fill(c); roll(nb, String(c + 1)); pts.forEach((b, n) => b.toggleAttribute('aria-current', n === c)); fl1.classList.toggle('fin', lin && c === N - 1); }
   }
   let drag = null;
   function loop(now) { raf = 0; const dt = Math.min(.034, (now - last) / 1000 || .016); last = now; T += dt;
-    if (lin) { let calme = false; if (!drag || !drag.on) { const g = but(now), w = 13; let left = dt; while (left > 0) { const h = Math.min(left, .008); uv += ((g - u) * w * w - 2 * w * uv) * h; u += uv * h; left -= h; } if (Math.abs(g - u) < .0006 && Math.abs(uv) < .004) { u = g; uv = 0; calme = now - repos > 200; } }
+    if (lin) { let calme = false; if (!drag || !drag.on) { const g = va, w = 7.6; let left = dt; while (left > 0) { const h = Math.min(left, .008); uv += ((g - u) * w * w - 2 * w * uv) * h; u += uv * h; left -= h; } if (Math.abs(g - u) < .0006 && Math.abs(uv) < .004) { u = g; uv = 0; calme = true; } }
       pos = clamp(u - 1, 0, N - .8); approche(); draw(); if (seen && VIEW === 'home' && !Sheet.isOpen && !Menu.bouge && !(calme && u <= 0)) raf = requestAnimationFrame(loop); return; }
     if (!drag || !drag.on) { const w = 8.5; let left = dt; while (left > 0) { const h = Math.min(left, .008); vel += ((goal - pos) * w * w - 2 * w * vel) * h; pos += vel * h; left -= h; } if (Math.abs(goal - pos) < .0006 && Math.abs(vel) < .004) { pos = goal; vel = 0; } }
     draw(); if (seen && VIEW === 'home' && !Sheet.isOpen && !Menu.bouge) raf = requestAnimationFrame(loop); }
   const kick = () => { if (!raf && W) { last = performance.now(); raf = requestAnimationFrame(loop); } };
-  const vers = n => { n = clamp(n, 0, N - 1); dec = 0; scrollTo({ top: yDe(n), behavior: 'instant' }); yv = scrollY - haut; repos = performance.now(); kick(); };
-  const move = n => { if (lin) { vers(Math.round(pos) + n); return; } goal = Math.round(goal) + n; if (RM.matches) { pos = goal; vel = 0; } kick(); };
+  const vers = n => { va = clamp(n + 1, 0, N); if (va) st.focus({ preventScroll: true }); kick(); };
+  const move = n => { if (lin) { vers(va - 1 + n); return; } goal = Math.round(goal) + n; if (RM.matches) { pos = goal; vel = 0; } kick(); };
   st.querySelector('.cl-ar.a').onclick = () => { haptic(); move(-1); }; st.querySelector('.cl-ar.z').onclick = () => { haptic(); move(1); };
   pts.forEach((b, n) => b.onclick = () => { if (lin) { vers(n); return; } let d = mod(n - Math.round(goal)); if (d > N / 2) d -= N; move(d); });
-  sec.addEventListener('keydown', e => { if (e.target.closest('.cl-sw')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
-  st.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button') || (lin && u < .95)) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, on: false, h: [[performance.now(), e.clientX]] }; });
-  st.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
-    if (!drag.on) { if (Math.abs(dx) < 7) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } drag.on = true; drag.x = e.clientX; drag.p = pos; vel = 0; st.classList.add('tient'); try { st.setPointerCapture(drag.id); } catch (_) {} return; }
-    pos = drag.p - dx / (W * (ph ? .62 : .4)); if (lin) { pos = Math.max(0, pos > N - 1 ? N - 1 + (pos - N + 1) * .3 : pos); pos = Math.min(pos, N - .8); u = pos + 1; uv = 0; } drag.h.push([performance.now(), e.clientX]); if (drag.h.length > 6) drag.h.shift(); kick(); });
+  run.addEventListener('keydown', e => { if (e.target.closest('.cl-sw')) return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+  cadre.addEventListener('pointerdown', e => { if (e.button || e.target.closest('button,a') || (!lin && !st.contains(e.target))) return; drag = { id: e.pointerId, x: e.clientX, y: e.clientY, p: pos, u, on: false, h: [[performance.now(), e.clientX]] }; });
+  cadre.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const dx = e.clientX - drag.x;
+    if (!drag.on) { if (Math.abs(dx) < 7) return; if (Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; } drag.on = true; drag.x = e.clientX; drag.p = pos; drag.u = u; vel = 0; st.classList.add('tient'); try { cadre.setPointerCapture(drag.id); } catch (_) {} return; }
+    pos = drag.p - dx / (W * (ph ? .62 : .4)); if (lin) { u = drag.u - dx / (W * (ph ? .62 : .4)); u = u < 0 ? 0 : u > N ? N + (u - N) * .3 : u; uv = 0; pos = Math.max(0, u - 1); } drag.h.push([performance.now(), e.clientX]); if (drag.h.length > 6) drag.h.shift(); kick(); });
   const end = e => { if (!drag || e.pointerId !== drag.id) return; const g = drag; drag = null; st.classList.remove('tient');
-    if (!g.on) { if (e.type === 'pointerup') { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / W; if (x < .2) move(-1); else if (x > .8) move(1); } return; }
+    if (!g.on) { if (lin && u < .5) { if (e.type === 'pointerup' && G) { const o = cadre.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top; let m = -1, dm = 1e9; G.c.forEach((q, n) => { const dx = Math.abs(x - q.x), dy = Math.abs(y - q.y); if (dx < q.h * .4 && dy < q.h * .6 && dx + dy * .5 < dm) { dm = dx + dy * .5; m = n; } }); if (m >= 0) { haptic(); vers(m); } } return; } if (e.type === 'pointerup') { const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / W; if (x < .2) move(-1); else if (x > .8) move(1); } return; }
     const a = g.h[0], b = g.h[g.h.length - 1], v = b[0] > a[0] && performance.now() - b[0] < 90 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / (W * (ph ? .62 : .4)) : 0; vel = clamp(v, -7, 7);
-    goal = clamp(Math.round(pos + v * .16), Math.ceil(g.p - 1.01), Math.floor(g.p + 1.01)); if (lin) { uv = vel; vers(goal); return; } if (RM.matches) { pos = goal; vel = 0; } kick(); };
-  st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && (!W || (lin && !seen))) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
+    if (lin) { uv = clamp(v, -7, 7); vers(clamp(Math.round(u + v * .16), Math.ceil(g.u - 1.01), Math.floor(g.u + 1.01)) - 1); return; } goal = clamp(Math.round(pos + v * .16), Math.ceil(g.p - 1.01), Math.floor(g.p + 1.01)); if (RM.matches) { pos = goal; vel = 0; } kick(); };
+  cadre.addEventListener('pointerup', end); cadre.addEventListener('pointercancel', end); hero.querySelector('.ho-5').onclick = () => { haptic(); vers(0); };
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !W) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
   addEventListener('resize', () => { if (st.clientWidth && (st.clientWidth !== W || st.clientHeight !== H)) size(); });
   phi.addEventListener('load', () => { if (W && lin) size(); });
   addEventListener('menu-parti', () => { if (seen && !RM.matches) kick(); });
@@ -5621,8 +5616,8 @@ function homeWick() {
       <div class="hw-cta"><a class="btn light" href="#/boutique">${tr('Découvrir la collection', 'Kollektion entdecken', 'Discover the collection')}</a><a class="btn ghost" href="#creer">${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</a></div>
       <p class="ho-pr">${tr('Dès', 'Ab', 'From')} ${chf(Math.min(...['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => PRODUCTS[k].price)))} · ${tr('Livraison partout en Suisse', 'Lieferung in die ganze Schweiz', 'Delivery across Switzerland')}</p></div>
     <div class="ho-ph"><picture><source media="(min-width:560px) and (min-aspect-ratio:4/5)" srcset="img/accueil-ord.webp"/><img src="img/accueil-tel.webp" alt="${tr('Bougies Yumiya Candle posées sur une table', 'Yumiya Candle Kerzen auf einem Tisch', 'Yumiya Candle candles on a table')}"/></picture></div>
-    <button type="button" class="ho-go">${SCROLL()}</button></div>`;
-  sec.querySelector('.ho-go').onclick = () => { if (VO.y) scrollTo({ top: VO.y(0), behavior: 'smooth' }); else $('#cl').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' }); };
+    <div class="ho-bas"><button type="button" class="ho-5"><span>${tr('Voir de près', 'Näher ansehen', 'Look closer')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="ho-go">${SCROLL()}</button></div></div>`;
+  sec.querySelector('.ho-go').onclick = () => ($('#vo').classList.contains('on') ? $('#fx') : $('#cl')).scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
 }
 const SCROLL = () => `<span>${tr('Faites défiler', 'Nach unten scrollen', 'Scroll down')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
 // 1 ter. De la cire à la bougie : la bougie fond, les senteurs plongent dans la cire liquide et la colorent,
