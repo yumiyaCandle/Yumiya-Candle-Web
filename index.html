@@ -2271,6 +2271,28 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 #menu-btn path{transform-origin:12px 12px;transition:transform .46s cubic-bezier(.4,0,.12,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.menu :is(.mn-l,.mn-w,.mn-i>span,.mn-t,.mn-i,.mn-2,.mn-b){transition:none;transform:none;opacity:1}.menu.menu .mn-z .mn-w{opacity:0}#menu-btn path{transition:none}.mn-f.mn-f::after{animation:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Le soir tombe : on allume les bougies du doigt, la photo s’assombrit et chaque flamme la rééclaire */
+#hm-wick{isolation:isolate}
+.so-n{position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;mix-blend-mode:multiply;pointer-events:none;display:none}.so-n.on{display:block}
+.so-sc{position:absolute;z-index:2;pointer-events:none}
+.so-f{position:absolute;width:0;height:0;transform:scale(var(--sc,.6))}.so-f .smoke{z-index:1}
+.so-h{position:absolute;pointer-events:auto;border:0;background:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;border-radius:28px}.so-h:focus-visible{outline:2px solid var(--lav);outline-offset:-4px}
+.so-sp{position:absolute;width:26px;height:26px;margin:-15px 0 0 -13px;border-radius:50%;background:radial-gradient(circle,#FFE9B8 0 12%,rgba(255,178,66,.75) 26%,rgba(255,160,60,.22) 52%,transparent 70%);animation:so-sp 2.2s ease-in-out infinite;transition:opacity .4s}.soir .so-sp{opacity:0;animation-play-state:paused}
+@keyframes so-sp{0%,100%{transform:scale(.55);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+.ho-bas{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:max(16px,2.4svh);display:flex;gap:8px}.ho-bas .ho-go{position:static;transform:none}
+.ho-al{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 13px;border-radius:999px;background:#2B1A16;color:#FFF3E2;font-size:var(--t3);font-weight:600;white-space:nowrap;box-shadow:var(--sh);transition:background .6s,color .6s,transform .25s var(--ease)}.ho-al:active{transform:scale(.96)}.ho-al i{width:11px;height:19px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 80%,#FFF8E0 0 24%,#FFCB5E 52%,#F08A2C 92%);box-shadow:0 0 12px 2px rgba(255,170,60,.5)}
+.ho .display,.ho .lead,.ho-pr,.ho h1 em{transition:color .9s ease}.ho .lead{display:grid;justify-items:center}.ho .lead>span{grid-area:1/1;transition:opacity .7s ease}.ho .lead>.n{opacity:0}
+.ho.soir .display{color:#FFF3E2}.ho.soir.soir.soir h1 em{color:#FFB9A6;-webkit-text-fill-color:#FFB9A6}.hd.soir:not(.solid) .lang [aria-pressed=true]{color:#2B1A16}.ho.soir .lead,.ho.soir .ho-pr{color:#E9D3C2}.ho.soir .lead>.j{opacity:0}.ho.soir .lead>.n{opacity:1}
+.ho.soir .ho-al{background:rgba(255,236,214,.16);color:#FFF3E2}.ho.soir .ho-go{background:rgba(255,246,236,.92)}
+.ho.soir .btn.ghost{background:rgba(255,246,236,.92)}
+.hd-bar{transition:color .6s}.hd.soir:not(.solid):not(.menu-enc):not(.cherche) .hd-bar.hd-bar{color:#FFF3E2}
+@media (min-width:560px) and (min-aspect-ratio:4/5){.ho .lead{justify-items:start}}
+@media (max-width:559px) and (max-height:600px){.ho-bas{bottom:10px}.ho-al{height:38px}}
+@media (max-width:359px){.ho-bas .ho-go,.ho-al{font-size:var(--t2);padding-inline:12px}}
+/* page d’achat : on allume sa bougie avant de la choisir */
+.bv-track figure.cut{background:var(--tint)}.bv-track figure.cut img{padding:15% 10% 6%}.bv-track figure:not(.on) :is(.so-h,.so-b){pointer-events:none}
+.so-b{position:absolute;z-index:3;left:12px;bottom:12px;pointer-events:auto}.soir>.so-b{background:rgba(255,236,214,.16);color:#FFF3E2}
+@media (prefers-reduced-motion:reduce){.so-sp{animation:none}}
 /* Boutique : toute la gamme d’un coup d’œil, des fiches strictement alignées */
 .store-hd{padding-bottom:14px}.st-h{font-size:var(--h-xl);max-width:20ch}.st-top{align-items:flex-end}
 #collection{padding-top:clamp(14px,2.6vw,32px)!important}.store-hd{background:var(--paper)}
@@ -3680,7 +3702,7 @@ function header() {
   const hd = $('#hd'); let lastY = scrollY; const darks = $$('.birth, .xdr');
   const tick = () => {
     const y = scrollY, dy = y - lastY, heroH = VIEW === 'home' || !VIEW ? $('#hm-wick').offsetHeight : 0;
-    hd.classList.toggle('solid', y > heroH - 90);
+    hd.classList.toggle('solid', y > heroH - 90); if (!heroH) hd.classList.remove('soir'); else hd.classList.toggle('soir', Object.values(SOIR).some(Boolean));
     hd.classList.toggle('ondark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= 42 && r.bottom >= 42 && !(d.id === 'atelier' && -r.top / Math.max(1, r.height - innerHeight) > .845); }));
     if (y < 200 || document.body.classList.contains('locked')) hd.classList.remove('hide');
     else if (dy > 6) hd.classList.add('hide'); else if (dy < -6) hd.classList.remove('hide');
@@ -5426,6 +5448,15 @@ const isCut = s => /cut-|tulip-hq|ginger-|bear-/.test(s);
 function bvTot() { const s = PRODUCTS[BUY.k].price * BUY.qty; return cartN() ? [tr('Livraison déjà comptée', 'Versand schon gezählt', 'Delivery already counted'), s] : [tr('Avec livraison', 'Mit Versand', 'With delivery'), s + SITE.shipping]; }
 const bvLg = () => `${BUY.qty} × ${chf(PRODUCTS[BUY.k].price)}` + (cartN() ? '' : ` + ${tr('livraison', 'Versand', 'delivery')} ${chf(SITE.shipping)}`);
 function bvMaj() { const l = $('#bv-tl'); if (!l || VIEW !== 'acheter') return; const [t, v] = bvTot(); l.textContent = t; $('#bv-tot').textContent = chf(v); $('#bv-sum .bv-sl span').textContent = bvLg(); }
+let BSOIR = {};
+function bvSoir(k, fg) {
+  if (!fg) return; const im = fg.querySelector('img'), p = PRODUCTS[k], W = k === 'tulip' ? [/rose|rouge/.test(im.src) ? 51 : 49.5, 4.4] : p.wick; if (!(k in BSOIR)) BSOIR = {};
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'ho-al so-b'; b.innerHTML = '<i></i><span></span>'; fg.append(b);
+  const s = Soir(fg, { state: BSOIR, order: [k], name: () => pick(p.name), reach: p.fig ? 2.1 : 1.45,
+    place: () => { const w = fg.clientWidth, h = fg.clientHeight, a = im.naturalWidth, c = im.naturalHeight; if (!a) return null; const z = Math.min(w * .8 / a, (h - w * .21) / c), iw = a * z, ih = c * z; return { amb: 40, coeur: ih * .42, x: (w - iw) / 2, y: w * .15 + (h - w * .21 - ih) / 2, w: iw, h: ih, W: 100, H: 100, pts: { [k]: [W[0], W[1], 0, -8, 100, 108] }, size: iw * (p.fig ? .66 : .96), fl: p.fig ? 1 : .8 }; },
+    change: n => { b.lastChild.textContent = n ? tr('Souffler', 'Auspusten', 'Blow out') : tr('Allumer', 'Anzünden', 'Light it'); } });
+  im.addEventListener('load', s.size); b.onclick = () => { haptic(); s.all(!s.n); };
+}
 function renderBuy(keep) {
   vu(BUY.k, BUY.color);
   const k = BUY.k, p = PRODUCTS[k], el = $('#acheter'), y = scrollY, wasOn = keep && $('#bv-sum') && $('#bv-sum').classList.contains('on');
@@ -5461,7 +5492,7 @@ function renderBuy(keep) {
     </div></div>`;
   if (keep) scrollTo(0, y);
   // galerie : glisser, flèches, points
-  const tk = $('#bv-track'), dots = $$('#bv-dots button'), n = imgs.length;
+  const tk = $('#bv-track'), dots = $$('#bv-dots button'), n = imgs.length; bvSoir(k, tk.querySelector('figure.cut'));
   // galerie fixe : les photos se remplacent en fondu, rien ne glisse ni ne se décale
   const figs = [...tk.children]; let cur = 0;
   const at = () => cur;
@@ -5564,12 +5595,63 @@ function homeWick() {
   const sec = $('#hm-wick'); if (!sec) return;
   sec.innerHTML = `<div class="ho">
     <div class="ho-copy"><h1 class="display" id="hw-h1">${tr('Bougies artisanales, <em>faites main en Suisse.</em>', 'Handwerkskerzen, <em>in der Schweiz gegossen.</em>', 'Artisan candles, <em>made in Switzerland.</em>')}</h1>
-      <p class="lead">${tr('Cire de soja végétale et mèche en coton, coulées à La Neuveville.', 'Pflanzliches Sojawachs und Baumwolldocht, gegossen in La Neuveville.', 'Plant-based soy wax and cotton wick, poured by hand in La Neuveville.')}</p>
+      <p class="lead"><span class="j">${tr('Cire de soja végétale et mèche en coton, coulées à La Neuveville.', 'Pflanzliches Sojawachs und Baumwolldocht, gegossen in La Neuveville.', 'Plant-based soy wax and cotton wick, poured by hand in La Neuveville.')}</span><span class="n" aria-hidden="true">${tr('Voilà l’ambiance qu’elles créent chez vous, le soir venu.', 'So stimmungsvoll wird es abends bei Ihnen zu Hause.', 'This is the mood they bring to your home in the evening.')}</span></p>
       <div class="hw-cta"><a class="btn light" href="#/boutique">${tr('Découvrir la collection', 'Kollektion entdecken', 'Discover the collection')}</a><a class="btn ghost" href="#creer">${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</a></div>
       <p class="ho-pr">${tr('Dès', 'Ab', 'From')} ${chf(Math.min(...['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => PRODUCTS[k].price)))} · ${tr('Livraison partout en Suisse', 'Lieferung in die ganze Schweiz', 'Delivery across Switzerland')}</p></div>
     <div class="ho-ph"><picture><source media="(min-width:560px) and (min-aspect-ratio:4/5)" srcset="img/accueil-ord.webp"/><img src="img/accueil-tel.webp" alt="${tr('Bougies Yumiya Candle posées sur une table', 'Yumiya Candle Kerzen auf einem Tisch', 'Yumiya Candle candles on a table')}"/></picture></div>
-    <button type="button" class="ho-go">${SCROLL()}</button></div>`;
+    <div class="ho-bas"><button type="button" class="ho-al"><i></i><span></span></button><button type="button" class="ho-go">${SCROLL()}</button></div></div>`;
   sec.querySelector('.ho-go').onclick = () => $('#fx').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
+  // mèche x, y puis zone à toucher (gauche, haut, largeur, hauteur), en pixels de chaque photo
+  const P = { tel: [1600, 1200, { aut: [516, 336, 392, 262, 250, 400], lav: [799, 346, 668, 262, 264, 470], tulip: [1077, 413, 957, 330, 243, 330], ginger: [611, 630, 490, 590, 232, 362], bear: [996, 616, 880, 580, 226, 372] }],
+    ord: [2000, 1125, { aut: [1051, 490, 930, 410, 246, 470], lav: [1340, 516, 1208, 430, 262, 486], tulip: [1582, 572, 1472, 490, 228, 384], ginger: [821, 630, 710, 540, 216, 392], bear: [1830, 597, 1718, 510, 224, 422] }] };
+  const ho = sec.querySelector('.ho'), img = ho.querySelector('.ho-ph img'), al = ho.querySelector('.ho-al');
+  const s = Soir(ho, { state: SOIR, order: ['lav', 'aut', 'tulip', 'ginger', 'bear'], name: k => pick(PRODUCTS[k].name), spark: 'lav',
+    place: () => { const b = P[/-ord/.test(img.currentSrc) ? 'ord' : 'tel'], r = img.getBoundingClientRect(), o = ho.getBoundingClientRect(), c = ho.querySelector('.ho-pr').getBoundingClientRect(), t = ho.querySelector('.ho-copy').getBoundingClientRect(), haut = t.width > o.width * .6, bas = (c.height ? c.bottom : t.bottom) - o.top; return { calm: haut ? [0, 0, 0, bas + 46] : [0, 0, t.right - o.left + 60, 0], x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.width * b[1] / b[0], W: b[0], H: b[1], pts: b[2], size: r.width * 246 / b[0] }; },
+    change: n => { $('#hd').classList.toggle('soir', n > 0); al.lastChild.textContent = n === 0 ? tr('Allumez-les', 'Anzünden', 'Light them') : n < 5 ? tr('Allumer tout', 'Alle anzünden', 'Light all') : tr('Souffler', 'Auspusten', 'Blow out'); } });
+  img.addEventListener('load', s.size); al.onclick = () => { haptic(); s.n < 5 && s.n > 0 ? s.all(true) : s.n ? s.all(false) : s.all(true); };
+}
+const SOIR = {};
+/* Moteur du soir : une petite image de lumière, multipliée sur la photo. Sombre partout, chaude autour de chaque flamme. */
+function Soir(host, { state, order, name, place, change, spark, reach = 2.5 }) {
+  const cv = document.createElement('canvas'), g = cv.getContext('2d'), sc = document.createElement('div'); cv.className = 'so-n'; cv.setAttribute('aria-hidden', 'true'); sc.className = 'so-sc'; host.append(cv, sc);
+  const F = order.map(k => { const f = document.createElement('div'); f.className = 'so-f'; f.setAttribute('aria-hidden', 'true'); const h = document.createElement('button'); h.type = 'button'; h.className = 'so-h'; h.dataset.b = k; sc.append(h, f); return { k, f, h, fl: makeFlame(f, { reach: 90 }), v: 0, on: false, x: 0, y: 0, t: 0 }; });
+  let sp = null, night = 0, raf = 0, last = 0, seen = false, S = null, q = 1; if (spark) { sp = document.createElement('i'); sp.className = 'so-sp'; sc.prepend(sp); }
+  const count = () => F.reduce((n, f) => n + f.on, 0);
+  function size() {
+    S = place(); if (!S || !S.w || !host.clientWidth) return; q = Math.min(1, 150 / host.clientWidth); cv.width = Math.round(host.clientWidth * q); cv.height = Math.round(host.clientHeight * q);
+    sc.style.cssText = `left:${S.x}px;top:${S.y}px;width:${S.w}px;height:${S.h}px;--sc:${(S.size / 200 * (S.fl || 1)).toFixed(3)}`;
+    F.forEach(f => { const a = S.pts[f.k]; if (!a) return; const X = v => v / S.W * 100 + '%', Y = v => v / S.H * 100 + '%'; f.x = S.x + a[0] / S.W * S.w; f.y = S.y + a[1] / S.H * S.h; f.f.style.left = X(a[0]); f.f.style.top = Y(a[1]); f.h.style.cssText = `left:${X(a[2])};top:${Y(a[3])};width:${X(a[4])};height:${Y(a[5])}`; if (f.k === spark) { sp.style.left = X(a[0]); sp.style.top = Y(a[1]); } });
+    draw(performance.now()); kick();
+  }
+  function draw(now) {
+    if (!S || !cv.width) return; const on = night > .004; cv.classList.toggle('on', on); if (!on) return;
+    // lumière de la pièce : du blanc (jour, la photo reste telle quelle) au brun du soir, en passant par l’orangé du couchant
+    const m = (a, b, e = 1) => Math.round(a + (b - a) * Math.pow(night, e)), n = F.reduce((t, f) => t + f.v, 0), A = Math.min(1, n / 5) * 12 + (S.amb || 0) * F[0].v;
+    g.globalCompositeOperation = 'source-over'; g.fillStyle = `rgb(${m(255, 46 + A, 1.9)},${m(255, 29 + A * .7, 1.05)},${m(255, 36 + A * .4, .72)})`; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'lighter'; const T = now / 1000;
+    F.forEach((f, i) => { if (f.v < .004) return; const fk = RM.matches ? 1 : 1 + .045 * Math.sin(T * 6.7 + i * 2.1) + .035 * Math.sin(T * 11.3 + i * 4.7) + .025 * Math.sin(T * 19.1 + i), R = S.size * reach * q * (.86 + .14 * f.v) * (1 + (fk - 1) * .5), x = (f.x + Math.sin(T * 3.1 + i * 1.7) * S.size * .012) * q, y = (f.y - S.size * .12) * q, a = f.v * night * fk / (1 + .17 * Math.max(0, n - 1));
+      const gr = g.createRadialGradient(x, y, 0, x, y, R), c = k => `rgba(255,${Math.round(214 - (1 - k) * 44)},${Math.round(158 - (1 - k) * 78)},${Math.min(1, k * a).toFixed(3)})`; [[0, .95], [.16, .74], [.34, .44], [.55, .2], [.78, .055], [1, 0]].forEach(([p, k]) => gr.addColorStop(p, c(k))); g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+      // de près, la cire s’éclaire aussi de l’intérieur
+      if (S.coeur) { const cy = (f.y + S.coeur) * q, r2 = S.coeur * 1.55 * q, g2 = g.createRadialGradient(x, cy, 0, x, cy, r2); g2.addColorStop(0, `rgba(255,176,104,${(.62 * a).toFixed(3)})`); g2.addColorStop(.5, `rgba(255,160,90,${(.36 * a).toFixed(3)})`); g2.addColorStop(1, 'rgba(255,150,80,0)'); g.fillStyle = g2; g.fillRect(0, 0, cv.width, cv.height); } });
+    // plusieurs flammes ensemble restent dorées, et le texte garde une zone calme
+    g.globalCompositeOperation = 'darken'; g.fillStyle = `rgb(255,${m(255, 222)},${m(255, 178)})`; g.fillRect(0, 0, cv.width, cv.height);
+    if (S.calm) { const [x0, y0, x1, y1] = S.calm.map(v => v * q), gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, `rgba(40,25,30,${(.86 * night).toFixed(3)})`); gr.addColorStop(.62, `rgba(40,25,30,${(.7 * night).toFixed(3)})`); gr.addColorStop(1, 'rgba(40,25,30,0)'); g.globalCompositeOperation = 'source-over'; g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height); }
+  }
+  function loop(now) {
+    raf = 0; if (now - last < 24) { raf = requestAnimationFrame(loop); return; } const dt = Math.min(.05, (now - last) / 1000); last = now; const G = count() ? 1 : 0; let busy = false;
+    const va = (v, to, k) => { const w = v + (to - v) * (1 - Math.exp(-dt * k)); if (Math.abs(to - w) < .003) return to; busy = true; return w; };
+    night = va(night, G, G ? 3.2 : 2.6); F.forEach(f => { f.v = va(f.v, f.on ? 1 : 0, f.on ? 5 : 9); }); draw(now);
+    if (seen && host.isConnected && !document.hidden && !Menu.bouge && (busy || (G && !RM.matches))) raf = requestAnimationFrame(loop);
+  }
+  function kick() { if (raf || !seen) return; if (RM.matches) { night = count() ? 1 : 0; F.forEach(f => { f.v = +f.on; }); draw(0); return; } last = performance.now() - 30; raf = requestAnimationFrame(loop); }
+  const txt = f => { f.h.setAttribute('aria-pressed', String(f.on)); f.h.setAttribute('aria-label', (f.on ? tr('Éteindre', 'Löschen', 'Blow out') : tr('Allumer', 'Anzünden', 'Light')) + ' : ' + name(f.k)); };
+  function set(f, on, d = 0) { if (f.on === on) return; f.on = state[f.k] = on; f.t = performance.now(); on ? f.fl.light(d) : f.fl.out(); txt(f); const n = count(); host.classList.toggle('soir', n > 0); change(n); kick(); }
+  function all(on) { F.forEach((f, i) => setTimeout(() => set(f, on), i * (on ? 170 : 80))); }
+  F.forEach(f => { txt(f); f.h.onpointerdown = e => { f.d = [e.clientX, e.clientY]; }; f.h.onclick = e => { if (performance.now() - f.t < 450 || (e.detail && f.d && Math.hypot(e.clientX - f.d[0], e.clientY - f.d[1]) > 9)) return; haptic(); set(f, !f.on); }; if (state[f.k]) { state[f.k] = false; set(f, true); } }); if (!count()) change(0);
+  // en glissant le doigt (ou la souris, une fois le soir tombé), la flamme passe d’une mèche à l’autre
+  host.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' ? !(e.buttons || count()) : false) return; const o = host.getBoundingClientRect(), x = e.clientX - o.left, y = e.clientY - o.top, R = S ? S.size * .17 : 0; F.forEach(f => { if (!f.on && performance.now() - f.t > 900 && Math.hypot(x - f.x, y - f.y + R * .4) < R) set(f, true); }); }, { passive: true });
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) { size(); } }, {}).observe(host); new ResizeObserver(size).observe(host);
+  addEventListener('menu-parti', kick); document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  return { size, all, get n() { return count(); } };
 }
 const SCROLL = () => `<span>${tr('Faites défiler', 'Nach unten scrollen', 'Scroll down')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
 // 1 ter. De la cire à la bougie : la bougie fond, les senteurs plongent dans la cire liquide et la colorent,
