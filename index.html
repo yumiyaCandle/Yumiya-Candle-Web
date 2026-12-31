@@ -2259,12 +2259,8 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .menu.menu.on .mn-g .mn-l:first-child :is(.mn-t,.mn-i){transition-delay:.38s}.menu.menu.on .mn-g .mn-l:nth-child(2) :is(.mn-t,.mn-i){transition-delay:.31s}
 /* la page où l’on est : une petite flamme */
 .mn-f{position:absolute;width:9px;height:17px;margin:-15px 0 0 -4.5px;opacity:0;transform:scale(.2);transform-origin:50% 100%;transition:opacity .3s,transform .5s var(--coule)}.mn-f::before{content:"";position:absolute;inset:-13px -17px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,178,66,.55),transparent)}.mn-f::after{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 80%,#FFF8E0 0 24%,#FFCB5E 52%,#F08A2C 92%);transform-origin:50% 100%;animation:mn-f 1.9s ease-in-out infinite alternate paused}
-.menu.on [aria-current] .mn-f{opacity:1;transform:none;transition-delay:.42s}.menu .mn-l:active .mn-f,.menu .mn-l.pris .mn-f{opacity:1;transform:none;transition-delay:0s}.menu.on :is([aria-current],:active,.pris) .mn-f::after{animation-play-state:running}
+.menu.on [aria-current] .mn-f{opacity:1;transform:none;transition-delay:.42s}.menu .mn-l:active .mn-f{opacity:1;transform:none;transition-delay:0s}.menu.on :is([aria-current],:active) .mn-f::after{animation-play-state:running}
 .mn-t small{display:block;font:500 .78rem/1.3 var(--sans);letter-spacing:0;color:#5B4338;margin-top:1px}
-/* la couche choisie coule sur tout l’écran, puis découvre sa page en remontant */
-.mn-y{position:absolute;left:0;right:0;bottom:0;height:130vh;background:var(--c);visibility:hidden;will-change:transform}.mn-g .mn-l.pris{z-index:7;background-image:none}.pris .mn-y{visibility:visible;transform:translate3d(0,var(--fy),0);transition:transform .42s cubic-bezier(.4,.3,.15,1)}.pris>.mn-w:not(.mn-y *){opacity:0}
-.menu.coule :is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:0;transition:opacity .2s}.menu.coule .pris :is(.mn-t,.mn-i){transition:opacity .2s .12s}.menu.coule .mn-y .mn-w{transform:scaleY(1.5);transition:transform .3s}
-@keyframes mn-f{0%{transform:scale(1,1) rotate(-2deg)}35%{transform:scale(.93,1.08) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.96,1.05) rotate(2.5deg)}}
 .mn-l.mn-z{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:34px 22px calc(10px + env(safe-area-inset-bottom))}.menu.on .mn-z .mn-w{transform:scaleY(0);transition:transform .3s .4s}
 .menu .mn-2 :is(a,button){min-height:clamp(36px,5.7svh,46px);line-height:1.2}.menu .mn-2 h3{color:#5F4F6B}.menu .mn-2 a[aria-current]{color:var(--lav)}@media (max-width:374px){.menu .mn-2{gap:0 14px}.menu .mn-2 :is(a,button){font-size:.95rem}}
 /* pendant le mouvement, seule la cire bouge : les textes s’effacent avant de croiser le logo */
@@ -5048,17 +5044,17 @@ function bentoFlame() {
 /* ═══════════════ MENU & TEXTES LÉGAUX ═══════════════ */
 // le menu se verse en couches de cire, les deux traits deviennent une croix
 const Menu = (() => {
-  const hd = $('#hd'), btn = $('#menu-btn'); let el = null, on = false, pushed = false, t1 = 0, t2 = 0, t3 = 0;
+  const hd = $('#hd'), btn = $('#menu-btn'); let el = null, on = false, pushed = false, t1 = 0, t2 = 0;
   const html = () => { const at = { acheter: 'boutique' }[VIEW] || VIEW, cur = h => h === '#/' + (at === 'home' ? '' : at) ? ' aria-current="page"' : '';
     const big = [['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/creer', tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')]];
     const sm = [['#/atelier', tr('L’atelier', 'Das Atelier', 'The workshop')], ['#/maison', tr('Notre histoire', 'Unsere Geschichte', 'Our story')], ['#/journal', 'Journal'], ['#questions', tr('Questions', 'Fragen')]];
     // une couche par page : sa cire, ses bougies [image, mèche x %, y %], ses gouttes [place 0–1, longueur, largeur]
     const cire = [['#FBF1E0', [['img/cut-marsh.webp', 58.3, 6]], [[.07,9,13],[.2,17,15],[.245,8,10],[.56,25,16],[.61,11,11],[.93,6,12]]], ['#CDB6E8', [['img/cut-lav.webp', 49.8, .3], ['img/tulip-hq-violet.webp']], [[.13,11,13],[.36,15,14],[.6,27,17],[.655,12,11],[.95,5,12]]], ['#F7BE88', [['img/cut-aut.webp', 49.1, .3]], [[.05,14,15],[.1,7,10],[.3,10,12],[.51,21,16],[.55,9,10],[.97,6,12]]], ['#F5C3D0', [['img/ginger-brown.webp', 53.2, .3], ['img/bear-pink.webp', 51.2, .3]], [[.16,10,13],[.4,26,17],[.45,13,12],[.72,15,14],[.92,20,15]]], ['#FFFBF4', [], [[.08,18,16],[.2,30,19],[.26,14,13],[.45,22,17],[.62,12,13],[.78,31,19],[.84,15,13],[.95,20,16]]]];
-    const W = innerWidth, bord = (G, pas) => { let d = 'M0 0V6', g = '', px = 0, py = 6; const n = v => v.toFixed(1), va = (x, y) => { const m = (px + x) / 2; d += `C${n(m)} ${n(py)} ${n(m)} ${n(y)} ${n(x)} ${n(y)}`; px = x; py = y; };
+    const W = innerWidth, bord = G => { let d = 'M0 0V6', g = '', px = 0, py = 6; const n = v => v.toFixed(1), va = (x, y) => { const m = (px + x) / 2; d += `C${n(m)} ${n(py)} ${n(m)} ${n(y)} ${n(x)} ${n(y)}`; px = x; py = y; };
       // chaque goutte : un col étroit, puis un bout rond et plus lourd
       G.forEach(([f, l, w], k) => { const x = f * W, b = k % 2 ? 5 : 7, h = w / 2, y = b + l; va(x - w * 1.1, b); d += `C${n(x - w * .6)} ${b} ${n(x - h * .8)} ${n(b + l * .1)} ${n(x - h * .78)} ${n(b + l * .5)}S${n(x - h)} ${n(y - h * .7)} ${n(x - h)} ${n(y - h * .1)}C${n(x - h)} ${n(y + h * .85)} ${n(x + h)} ${n(y + h * .85)} ${n(x + h)} ${n(y - h * .1)}S${n(x + h * .78)} ${n(b + l * .75)} ${n(x + h * .78)} ${n(b + l * .5)}C${n(x + h * .8)} ${n(b + l * .1)} ${n(x + w * .6)} ${b} ${n(x + w * 1.1)} ${b}`; px = x + w * 1.1; py = b; if (l > 9) g += `M${n(x - h * .42)} ${n(b + l * .45)}V${n(y - h * .1)}`; }); va(Math.max(W, px + 8), 6);
-      const c = d.slice(6), a = d + 'V0Z'; return `<svg class="mn-w" viewBox="0 0 ${W} 44" preserveAspectRatio="none" aria-hidden="true">${pas ? '' : `<path class="o" d="${a}"/><path class="o o2" d="${a}"/>`}<path class="c" d="${a}"/><path class="b" d="M0 6${c}"/><path class="g" d="${g}"/></svg>`; };
-    return `<div class="mn-h" style="--c:${cire[0][0]}"></div><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a class="mn-l" href="${h}" style="--i:${n};--c:${cire[n][0]}"${cur(h)}>${bord(cire[n][2])}<i class="mn-y">${bord(cire[4][2], 1)}</i><span class="mn-i" aria-hidden="true">${cire[n][1].map(([f, x, y]) => `<span><img src="${f}" alt=""/>${x ? `<i class="mn-f" style="left:${x}%;top:${y}%"></i>` : ''}</span>`).join('')}</span><span class="mn-t">${t}${cur(h) ? `<small>${tr('Vous êtes ici', 'Sie sind hier', 'You are here')}</small>` : ''}</span></a>`).join('')}</nav>
+      const c = d.slice(6), a = d + 'V0Z'; return `<svg class="mn-w" viewBox="0 0 ${W} 44" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="${a}"/><path class="o o2" d="${a}"/><path class="c" d="${a}"/><path class="b" d="M0 6${c}"/><path class="g" d="${g}"/></svg>`; };
+    return `<div class="mn-h" style="--c:${cire[0][0]}"></div><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a class="mn-l" href="${h}" style="--i:${n};--c:${cire[n][0]}"${cur(h)}>${bord(cire[n][2])}<span class="mn-i" aria-hidden="true">${cire[n][1].map(([f, x, y]) => `<span><img src="${f}" alt=""/>${x ? `<i class="mn-f" style="left:${x}%;top:${y}%"></i>` : ''}</span>`).join('')}</span><span class="mn-t">${t}${cur(h) ? `<small>${tr('Vous êtes ici', 'Sie sind hier', 'You are here')}</small>` : ''}</span></a>`).join('')}</nav>
       <div class="mn-l mn-z" style="--i:4;--c:${cire[4][0]}"><div class="mn-2"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
         <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-m="quiz">${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-m="favs">${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure">${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-m="contact">${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
       <div class="mn-b"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div>${bord(cire[4][2])}</div></div>`; };
@@ -5070,14 +5066,14 @@ const Menu = (() => {
   function open() {
     if (on) return; on = true; clearTimeout(t1); clearTimeout(t2); closeMini(); $('#toast').classList.remove('on');
     if (!el) { el = document.createElement('div'); el.className = 'menu'; el.id = 'menu'; hd.after(el); btn.setAttribute('aria-controls', 'menu'); el.addEventListener('click', clic); }
-    if (el.hidden || !el.innerHTML || el.classList.contains('coule')) { el.classList.remove('coule'); el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); const d = el.querySelector('.mn-in'); d.addEventListener('scroll', () => el.classList.toggle('def', d.scrollTop > 1), { passive: true }); el.classList.remove('def'); el.classList.add('neuf'); }
+    if (el.hidden || !el.innerHTML) { el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); const d = el.querySelector('.mn-in'); d.addEventListener('scroll', () => el.classList.toggle('def', d.scrollTop > 1), { passive: true }); el.classList.remove('def'); el.classList.add('neuf'); }
     el.hidden = false; el.inert = false; el.classList.remove('vite'); hd.classList.remove('hide'); haut(); el.offsetWidth;
     if (!hd.classList.contains('menu-on')) { const c = getComputedStyle(bar); fond.style.cssText = `background:${c.backgroundColor};box-shadow:${c.boxShadow};height:${bar.offsetHeight}px`; fond.hidden = false; }
     hd.classList.add('menu-on', 'menu-enc'); el.classList.add('on'); el.classList.remove('neuf'); verrou(true); setTimeout(bagbar, 0);
     if (!pushed) try { history.pushState({ menu: 1 }, ''); pushed = true; } catch (e) {}
   }
   function close(o = {}) {
-    if (!on) return; on = false; clearTimeout(t3); el.inert = true; btn.setAttribute('aria-expanded', 'false'); haut(); el.classList.toggle('vite', !!o.vite); el.classList.remove('on');
+    if (!on) return; on = false; el.inert = true; btn.setAttribute('aria-expanded', 'false'); haut(); el.classList.toggle('vite', !!o.vite); el.classList.remove('on');
     // fermeture simple : tout le travail (déverrouiller la page, historique) attend la fin du mouvement
     const recule = () => { if (pushed && !o.garde) { pushed = false; history.back(); } };
     if (o.vite || o.tot || o.garde) { verrou(false); recule(); }
@@ -5087,13 +5083,12 @@ const Menu = (() => {
   // l’adresse du menu ouvert est remplacée par celle de la page choisie : « retour » ne passe jamais par un menu vide
   const prend = () => { const p = pushed; pushed = false; return p; };
   function clic(e) {
-    const m = e.target.closest('[data-m]'), a = e.target.closest('a[href]'); if (!m && !a) return; e.preventDefault(); e.stopPropagation(); if (!on || el.classList.contains('coule')) return;
+    const m = e.target.closest('[data-m]'), a = e.target.closest('a[href]'); if (!m && !a) return; e.preventDefault(); e.stopPropagation(); if (!on) return;
     if (m) { close({ tot: true }); setTimeout(() => m.dataset.m === 'quiz' ? openQuiz(true) : m.dataset.m === 'favs' ? openFavs() : openContact({ custom: false }), 300); return; }
     const h = a.getAttribute('href'), cible = h.startsWith('#/') ? null : $(h), vue = cible && cible.closest('[data-view]');
     if (h.startsWith('#/') ? !a.hasAttribute('aria-current') || VIEW === 'acheter' : vue && vue.dataset.view !== VIEW) {
-      const l = a.closest('.mn-g .mn-l'), va = () => { close({ garde: true }); goTo(h); }; if (!l || RM.matches) return va();
-      // la cire de la couche choisie recouvre l’écran ; la page change dessous, puis la cire remonte
-      el.inert = true; l.style.setProperty('--fy', innerHeight - l.getBoundingClientRect().bottom + 6 + 'px'); l.classList.add('pris'); el.classList.add('coule'); el.classList.remove('def'); t3 = setTimeout(va, 300);
+      // la cire remonte tout de suite ; la page change dessous dès que le mouvement est lancé
+      close({ garde: true }); requestAnimationFrame(() => requestAnimationFrame(() => goTo(h)));
     }
     else { close({ tot: true }); setTimeout(() => goTo(h), 260); }
   }
