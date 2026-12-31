@@ -2238,19 +2238,31 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .mnav{padding-bottom:18px}.mnav a,.mnav button{padding:.78rem 0;font-size:var(--t7);line-height:1.1}
 .mn-2{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.mn-2 h3{font:600 var(--t1)/1.3 var(--sans);color:var(--ink-3);margin:0 0 4px}
 .mn-2 a,.mn-2 button{display:flex;align-items:center;min-height:42px;width:100%;text-align:left;font-size:var(--t4);color:var(--ink)}.mn-2 a[aria-current]{color:var(--lav)}.mn-2 a:hover,.mn-2 button:hover{color:var(--lav)}
-/* ouverture en rond depuis les deux traits */
+/* couches de cire : chaque page est une couche qui se verse d’en haut, le bord coule sur la suivante */
 .menu{position:fixed;inset:0;z-index:59;overflow:hidden;color:var(--ink)}.menu[hidden],.hd-fond[hidden]{display:none}.hd-fond{position:fixed;top:0;left:0;right:0;z-index:40}
-.mn-c{position:absolute;border-radius:50%;background:#EDE3F6;transform:scale(0);will-change:transform;transition:transform .52s cubic-bezier(.42,0,.28,1) .05s}.menu.on .mn-c{transform:scale(2);transition:transform .64s cubic-bezier(.4,.02,.12,1)}
 .menu.vite{opacity:0;transition:opacity .16s}
-.mn-in{position:absolute;inset:calc(var(--hd-h) + 4px) 0 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:10px 22px calc(18px + env(safe-area-inset-bottom))}
-.mn-g{display:grid}.mn-g a{display:block;padding:4px 0;font:400 clamp(2.1rem,min(11vw,6.4svh),3.4rem)/1.14 var(--serif);letter-spacing:-.02em;color:var(--ink)}.menu a[aria-current]{color:var(--lav)}.mn-g a:active{color:var(--lav)}
-.mn-g a,.mn-v{opacity:0;transform:translate3d(0,-14px,0);transition:opacity .11s linear calc((7 - var(--i))*.008s),transform .2s ease-in}
-.menu.on :is(.mn-g a,.mn-v){opacity:1;transform:none;transition:opacity .42s calc(.15s + var(--i)*.045s),transform .62s cubic-bezier(.2,.8,.2,1) calc(.15s + var(--i)*.045s)}
-.menu .mn-2 :is(a,button){min-height:40px}.menu .mn-2 h3{color:#5F4F6B}
-.mn-p{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:520px;flex:none}.mn-p a{position:relative;aspect-ratio:1;border-radius:14px}.mn-p a:active{transform:scale(.95)}.mn-p img{position:absolute;inset:11%;width:78%;height:78%;object-fit:contain}
-.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}.hd.menu-on .brand{transition:color .2s}.hd.menu-on .hd-act{transition:color .15s .2s}.hd.menu-enc .hd-bar.hd-bar.hd-bar{color:var(--ink)}
+.mn-in{position:absolute;inset:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column}.mn-g{flex:none}
+.mn-l{position:relative;display:block;z-index:calc(6 - var(--i));background:var(--c);color:var(--ink);transform:translate3d(0,calc(var(--dy,120vh)*-1),0);will-change:transform;transition:transform .5s cubic-bezier(.5,0,.72,.5) calc((4 - var(--i))*.03s)}
+.mn-l::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:130vh;background:var(--c)}
+.menu.on .mn-l{transform:none;transition:transform .72s cubic-bezier(.2,.85,.25,1) calc((4 - var(--i))*.055s)}
+.mn-w{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:30px;fill:var(--c);pointer-events:none;overflow:visible}.mn-w .o{fill:#3B2233;opacity:.1;transform:translateY(3px)}.mn-w .b{fill:none;stroke:#fff;stroke-width:1.6;opacity:.55;vector-effect:non-scaling-stroke;transform:translateY(-2.5px)}
+.mn-g .mn-l{height:clamp(86px,13.8svh,148px);display:flex;align-items:center;padding:16px 22px 0}.mn-g .mn-l:first-child{height:calc(var(--hd-h) + clamp(78px,12.4svh,136px));padding-top:var(--hd-h)}
+.mn-t{position:relative;font:400 clamp(1.9rem,min(9.4vw,5.6svh),3.2rem)/1.1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.mn-g .mn-l::after{content:"";position:absolute;inset:0;background:#3B2233;opacity:0;transition:opacity .25s;pointer-events:none}.mn-g .mn-l:active::after{opacity:.07;transition:none}.mn-g .mn-l:focus-visible{outline:none}.mn-g .mn-l:focus-visible .mn-t{outline:2px solid var(--ink);outline-offset:6px;border-radius:6px}
+.mn-i{position:absolute;right:20px;bottom:0;height:calc(100% - 17px);display:flex;gap:10px;align-items:flex-end}.mn-l:first-child .mn-i{height:calc(100% - var(--hd-h) - 2px)}.mn-i img{height:100%;width:auto;display:block}
+.menu.neuf .mn-i img{transform:translate3d(0,-26px,0);opacity:0}.menu.on .mn-i img{transition:transform .7s cubic-bezier(.3,1.5,.5,1) calc(.3s + (4 - var(--i))*.055s),opacity .3s calc(.3s + (4 - var(--i))*.055s)}
+/* la page où l’on est : une petite flamme */
+.mn-f{position:absolute;left:calc(100% + 12px);bottom:.3em;width:11px;height:20px;border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 78%,#FFF6D8 0 22%,#FFC95A 48%,#F08A2C 88%);box-shadow:0 0 14px 3px rgba(255,176,64,.5);transform-origin:50% 100%;animation:mn-f 1.9s ease-in-out infinite alternate}
+@keyframes mn-f{0%{transform:scale(1,1) rotate(-2deg)}35%{transform:scale(.93,1.08) rotate(2deg)}70%{transform:scale(1.04,.95) rotate(-1deg)}100%{transform:scale(.96,1.05) rotate(2.5deg)}}
+.mn-l.mn-z{flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:34px 22px calc(10px + env(safe-area-inset-bottom))}.mn-z .mn-w{transform-origin:0 0;transition:transform .1s}.menu.on .mn-z .mn-w{transform:scaleY(0);transition:transform .3s .4s}
+.menu .mn-2 :is(a,button){min-height:clamp(36px,5.7svh,46px);line-height:1.2}.menu .mn-2 h3{color:#5F4F6B}.menu .mn-2 a[aria-current]{color:var(--lav)}@media (max-width:374px){.menu .mn-2{gap:0 14px}.menu .mn-2 :is(a,button){font-size:.95rem}}
+/* pendant le mouvement, seule la cire bouge : les textes s’effacent avant de croiser le logo */
+:is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:0;transition:opacity .16s}.menu.on :is(.mn-t,.mn-i,.mn-2,.mn-b){opacity:1;transition:opacity .34s calc(.26s + (4 - var(--i))*.05s)}
+/* petit écran : quand on fait défiler le menu, le haut garde sa couche */
+.mn-h{position:absolute;top:0;left:0;right:0;height:var(--hd-h);background:var(--c);z-index:8;visibility:hidden}.menu.on.def .mn-h{visibility:visible}
+.hd.menu-on{z-index:60}.hd.menu-on .hd-bar.hd-bar.hd-bar{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}.hd.menu-on :is(.brand,.hd-act){transition:color .12s}.hd.menu-enc .hd-bar.hd-bar.hd-bar{color:var(--ink)}
 #menu-btn path{transform-origin:12px 12px;transition:transform .46s cubic-bezier(.4,0,.12,1)}#menu-btn[aria-expanded=true] path:first-child{transform:rotate(45deg) translateY(3px)}#menu-btn[aria-expanded=true] path:last-child{transform:rotate(-45deg) translateY(-3px)}
-@media (prefers-reduced-motion:reduce){.mn-c.mn-c.mn-c{transform:scale(2);transition:none}.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.on :is(.mn-g a,.mn-v),.mn-g a,.mn-v,#menu-btn path{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.menu{transition:opacity .16s}.menu:not(.on){opacity:0}.menu.menu :is(.mn-l,.mn-i img,.mn-t,.mn-i,.mn-2,.mn-b){transition:none;transform:none;opacity:1}#menu-btn path{transition:none}.mn-f{animation:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Boutique : toute la gamme d’un coup d’œil, des fiches strictement alignées */
 .store-hd{padding-bottom:14px}.st-h{font-size:var(--h-xl);max-width:20ch}.st-top{align-items:flex-end}
@@ -5017,38 +5029,41 @@ function bentoFlame() {
 }
 
 /* ═══════════════ MENU & TEXTES LÉGAUX ═══════════════ */
-// le menu s’ouvre en rond depuis les deux traits, qui deviennent une croix
+// le menu se verse en couches de cire, les deux traits deviennent une croix
 const Menu = (() => {
   const hd = $('#hd'), btn = $('#menu-btn'); let el = null, on = false, pushed = false, t1 = 0, t2 = 0;
   const html = () => { const at = { acheter: 'boutique' }[VIEW] || VIEW, cur = h => h === '#/' + (at === 'home' ? '' : at) ? ' aria-current="page"' : '';
     const big = [['#/', tr('Accueil', 'Startseite', 'Home')], ['#/boutique', tr('Boutique', 'Shop')], ['#/creer', tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')], ['#/nouveautes', tr('Nouveautés', 'Neuheiten', 'New releases')]];
     const sm = [['#/atelier', tr('L’atelier', 'Das Atelier', 'The workshop')], ['#/maison', tr('Notre histoire', 'Unsere Geschichte', 'Our story')], ['#/journal', 'Journal'], ['#questions', tr('Questions', 'Fragen')]];
-    return `<i class="mn-c"></i><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a href="${h}" style="--i:${n}"${cur(h)}>${t}</a>`).join('')}</nav>
-      <div class="mn-2 mn-v" style="--i:4"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
+    // une couche par page : sa cire, ses bougies, et la façon dont son bord coule (x sur 400, longueur de la coulure)
+    const cut = k => PRODUCTS[k].cut;
+    const cire = [['#FBF1E0', ['img/cut-marsh.webp'], [[0,9],[34,13],[66,6],[92,27],[118,7],[176,12],[232,5],[262,17],[292,5],[350,9],[400,5]]], ['#CDB6E8', [cut('lav'), 'img/tulip-hq-violet.webp'], [[0,5],[48,11],[96,5],[138,14],[168,6],[190,24],[214,6],[280,9],[340,4],[400,8]]], ['#F7BE88', [cut('aut')], [[0,12],[22,22],[48,6],[110,11],[160,5],[226,13],[250,5],[320,9],[400,4]]], ['#F5C3D0', [cut('ginger'), cut('bear')], [[0,6],[60,12],[104,5],[128,26],[154,6],[210,11],[262,5],[288,15],[316,5],[400,10]]], ['#FFFBF4', [], [[0,10],[52,20],[96,8],[150,30],[196,9],[250,16],[296,7],[330,26],[362,8],[400,13]]]];
+    const bord = P => { let c = ''; for (let n = 1; n < P.length; n++) { const [a, b] = P[n - 1], [x, y] = P[n], m = (a + x) / 2; c += `C${m} ${b} ${m} ${y} ${x} ${y}`; } const d = `M0 0V${P[0][1]}${c}V0Z`; return `<svg class="mn-w" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path class="o" d="${d}"/><path d="${d}"/><path class="b" d="M0 ${P[0][1]}${c}"/></svg>`; };
+    return `<div class="mn-h" style="--c:${cire[0][0]}"></div><div class="mn-in"><nav class="mn-g" aria-label="Menu">${big.map(([h, t], n) => `<a class="mn-l" href="${h}" style="--i:${n};--c:${cire[n][0]}"${cur(h)}><span class="mn-t">${t}${cur(h) ? '<i class="mn-f"></i>' : ''}</span><span class="mn-i" aria-hidden="true">${cire[n][1].map(f => `<img src="${f}" alt=""/>`).join('')}</span>${bord(cire[n][2])}</a>`).join('')}</nav>
+      <div class="mn-l mn-z" style="--i:4;--c:${cire[4][0]}"><div class="mn-2"><div><h3>${tr('La maison', 'Das Haus', 'Our house')}</h3>${sm.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}</div>
         <div><h3>${tr('Vous guider', 'Hilfe', 'Help')}</h3><button type="button" data-m="quiz">${tr('Trouver ma bougie', 'Meine Kerze finden', 'Find my candle')}</button><button type="button" data-m="favs">${tr('Mes favoris', 'Meine Favoriten', 'My favourites')}${favs.length ? ` (${favs.length})` : ''}</button><a href="#sur-mesure">${tr('Sur mesure', 'Nach Mass', 'Made to order')}</a><button type="button" data-m="contact">${tr('Nous écrire', 'Schreiben Sie uns', 'Write to us')}</button></div></div>
-      <div class="mn-p mn-v" style="--i:6">${SHOP_ORDER().map(k => `<a href="#/acheter/${k}" aria-label="${esc(pick(PRODUCTS[k].full))}" style="background:${PRODUCTS[k].tint}"><img src="${k === 'tulip' ? 'img/tulip-hq-violet.webp' : PRODUCTS[k].cut}" alt=""/></a>`).join('')}</div>
-      <div class="mn-b mn-v" style="--i:7"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div></div>`; };
-  // le rond est un vrai disque qu’on agrandit : l’écran ne fait que le mettre à l’échelle, rien n’est redessiné
-  const rond = () => { const c = el.querySelector('.mn-c'), b = btn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, R = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 8; c.style.cssText = `width:${R}px;height:${R}px;left:${x - R / 2}px;top:${y - R / 2}px`; };
+      <div class="mn-b"><div class="lang" style="display:inline-flex" role="group" aria-label="Langue / Sprache / Language">${[['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English']].map(([l, n]) => `<button type="button" data-lang="${l}" aria-pressed="${LANG === l}"><span>${n}</span></button>`).join('')}</div></div>${bord(cire[4][2])}</div></div>`; };
+  // hauteur à parcourir pour que toute la cire soit remontée hors de l’écran
+  const haut = () => { const d = el.querySelector('.mn-in'), f = d.querySelector('.mn-z'); el.style.setProperty('--dy', Math.max(innerHeight, f.offsetTop + f.offsetHeight - d.scrollTop) + 50 + 'px'); };
   // pendant que le menu est là, le fond de l’en-tête reste dessous : le rond le découvre comme le reste de la page
   const bar = hd.querySelector('.hd-bar'), fond = document.createElement('div'); fond.className = 'hd-fond'; fond.hidden = true; hd.before(fond);
   const verrou = v => { document.body.style.overflow = v ? 'hidden' : ''; document.body.classList.toggle('locked', v); $('#page').inert = v; $('#lnav').inert = v; btn.setAttribute('aria-expanded', String(on)); btn.setAttribute('aria-label', v ? tr('Fermer le menu', 'Menü schliessen', 'Close menu') : 'Menu'); };
   function open() {
     if (on) return; on = true; clearTimeout(t1); clearTimeout(t2); closeMini(); $('#toast').classList.remove('on');
     if (!el) { el = document.createElement('div'); el.className = 'menu'; el.id = 'menu'; hd.after(el); btn.setAttribute('aria-controls', 'menu'); el.addEventListener('click', clic); }
-    if (el.hidden || !el.innerHTML) { el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); }
-    el.hidden = false; el.inert = false; el.classList.remove('vite'); hd.classList.remove('hide'); rond(); el.offsetWidth;
+    if (el.hidden || !el.innerHTML) { el.innerHTML = html(); $$('#menu [data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang)); const d = el.querySelector('.mn-in'); d.addEventListener('scroll', () => el.classList.toggle('def', d.scrollTop > 1), { passive: true }); el.classList.remove('def'); el.classList.add('neuf'); }
+    el.hidden = false; el.inert = false; el.classList.remove('vite'); hd.classList.remove('hide'); haut(); el.offsetWidth;
     if (!hd.classList.contains('menu-on')) { const c = getComputedStyle(bar); fond.style.cssText = `background:${c.backgroundColor};box-shadow:${c.boxShadow};height:${bar.offsetHeight}px`; fond.hidden = false; }
-    hd.classList.add('menu-on', 'menu-enc'); el.classList.add('on'); verrou(true); setTimeout(bagbar, 0);
+    hd.classList.add('menu-on', 'menu-enc'); el.classList.add('on'); el.classList.remove('neuf'); verrou(true); setTimeout(bagbar, 0);
     if (!pushed) try { history.pushState({ menu: 1 }, ''); pushed = true; } catch (e) {}
   }
   function close(o = {}) {
-    if (!on) return; on = false; el.inert = true; btn.setAttribute('aria-expanded', 'false'); el.classList.toggle('vite', !!o.vite); el.classList.remove('on');
+    if (!on) return; on = false; el.inert = true; btn.setAttribute('aria-expanded', 'false'); haut(); el.classList.toggle('vite', !!o.vite); el.classList.remove('on');
     // fermeture simple : tout le travail (déverrouiller la page, historique) attend la fin du mouvement
     const recule = () => { if (pushed && !o.garde) { pushed = false; history.back(); } };
     if (o.vite || o.tot || o.garde) { verrou(false); recule(); }
-    t1 = setTimeout(() => hd.classList.remove('menu-enc'), o.vite || RM.matches ? 0 : 240);
-    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); hd.classList.remove('menu-on'); fond.hidden = true; if (!(o.vite || o.tot || o.garde)) { verrou(false); recule(); } setTimeout(bagbar, 0); }, o.vite || RM.matches ? 180 : 590);
+    t1 = setTimeout(() => hd.classList.remove('menu-enc'), o.vite || RM.matches ? 0 : 455);
+    t2 = setTimeout(() => { el.hidden = true; el.classList.remove('vite'); hd.classList.remove('menu-on'); fond.hidden = true; if (!(o.vite || o.tot || o.garde)) { verrou(false); recule(); } setTimeout(bagbar, 0); }, o.vite || RM.matches ? 180 : 630);
   }
   // l’adresse du menu ouvert est remplacée par celle de la page choisie : « retour » ne passe jamais par un menu vide
   const prend = () => { const p = pushed; pushed = false; return p; };
@@ -5065,7 +5080,7 @@ const Menu = (() => {
   ['#bag-btn', '.brand'].forEach(q => { const b = hd.querySelector(q); b.addEventListener('click', e => { if (!on) return; e.preventDefault(); e.stopImmediatePropagation(); close({ vite: true }); setTimeout(() => b.click(), 180); }, true); });
   addEventListener('popstate', () => { if (on) { pushed = false; close({ garde: true }); } });
   addEventListener('keydown', e => { if (on && e.key === 'Escape') { close(); btn.focus({ preventScroll: true }); } });
-  addEventListener('resize', () => { if (on) innerWidth > 900 ? close({ vite: true }) : rond(); });
+  addEventListener('resize', () => { if (on) innerWidth > 900 ? close({ vite: true }) : haut(); });
   return { open, close, prend, get isOpen() { return on; }, get bouge() { return !!el && !el.hidden; } };
 })();
 const openMenu = () => Menu.open();
