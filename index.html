@@ -24,6 +24,7 @@
 <script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <link rel="preload" href="lib/polices/instrument-serif.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="lib/polices/instrument-serif-italique.woff2" as="font" type="font/woff2" crossorigin/>
+<script>if(!location.hash||location.hash==='#/'){var a=innerWidth>=560&&innerWidth/innerHeight>=.8,l=document.createElement('link');l.rel='preload';l.as='image';l.href='img/accueil-'+(a?'ord':'tel')+'.webp';l.fetchPriority='high';document.head.appendChild(l)}</script>
 
 <style>
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(lib/polices/instrument-serif.woff2) format('woff2')}
@@ -2326,6 +2327,8 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .bv-safe{font-size:var(--t2);line-height:1.5;color:var(--ink-2);margin:18px 0}.bv-safe b{color:var(--ink)}.sum-liv{font-size:var(--t2);line-height:1.45;color:var(--ink-2);margin:10px 0 0}
 body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 .ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
+/* bas de page plus court sur téléphone */
+@media (max-width:700px){.la-cd{--dl:0s!important}.ft-word{display:none}.ft-top{padding:44px 0 22px;row-gap:26px}.ft h4{margin-bottom:.5rem}.ft-bot{border-top:0!important;padding-top:1rem;align-items:center;flex-wrap:nowrap}body:is([data-view=acheter],[data-view=panier]) .ft-top>div:first-child{display:none}}
 .pay span{box-shadow:inset 0 0 0 1px var(--line-2)}.sw-row{min-height:14px}
 .co-steps i{transition:background .5s}.bv-track figure.av{transition:none}
 .pay-q{margin-top:18px;padding:20px 18px 18px;border-radius:var(--r);background:var(--sand);text-align:center}.pay-q[hidden]{display:none}.pay-q>b{display:block;font-family:var(--serif);font-weight:400;font-size:var(--h-m);line-height:1.15}.pay-q>span{display:block;margin:6px 0 16px;color:var(--ink-2);font-size:var(--t3);line-height:1.45;text-wrap:balance}.pay-q .btn+.btn{margin-top:10px}.pay-q strong{white-space:nowrap}
@@ -2380,7 +2383,7 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
     </div>
     <div class="hero-stage" id="stage">
       <div class="pool"></div><div class="floor"></div>
-      <img class="candle" src="img/cut-lav.webp" alt="Bougie gourmande Lavande Yumiya Candle" width="470" height="720" fetchpriority="high"/>
+      <img class="candle" loading="lazy" src="img/cut-lav.webp" alt="Bougie gourmande Lavande Yumiya Candle" width="470" height="720"/>
       <div class="lightmask" style="--wx:49.8%;--wy:.3%;-webkit-mask-image:url(img/cut-lav.webp);mask-image:url(img/cut-lav.webp)"></div>
       <div class="flame-at" id="hero-flame"></div>
       <button type="button" class="wick-hit" id="wick" aria-label="Souffler la bougie" data-t-aria="hero.blow"></button>
@@ -2473,7 +2476,7 @@ body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 <section class="st-words" id="st-words" data-view="boutique" aria-label="Fait main"></section>
 <section class="finder sec" data-view="boutique" style="padding:clamp(56px,7vw,88px) 0" aria-labelledby="finder-t">
   <div class="wrap finder-in">
-    <div class="finder-cands" aria-hidden="true"><img src="img/ginger-brown.webp" alt=""/><img src="img/cut-lav.webp" alt=""/><img src="img/tulip-hq-violet.webp" alt=""/><img src="img/bear-pink.webp" alt=""/></div>
+    <div class="finder-cands" aria-hidden="true"><img loading="lazy" src="img/ginger-brown.webp" alt=""/><img loading="lazy" src="img/cut-lav.webp" alt=""/><img loading="lazy" src="img/tulip-hq-violet.webp" alt=""/><img loading="lazy" src="img/bear-pink.webp" alt=""/></div>
     <div><div class="eyebrow" data-t="finder.eye">Trouver ma bougie</div><h2 class="h3" id="finder-t" style="margin-top:.6rem;font-size:clamp(1.9rem,3.4vw,2.8rem)" data-t="finder.t">Trois questions, <em>une évidence.</em></h2></div>
     <button type="button" class="btn" data-quiz data-t="finder.cta">Commencer</button>
   </div>
@@ -4930,7 +4933,7 @@ function homeLaunch() {
       <h2 id="la-t">${words(tr('Elles sont', 'Endlich', 'They are'))} <em>${words(tr('enfin là.', 'sind sie da.', 'finally here.'))}</em></h2>
       <p>${tr('Pain d’épices et Ourson rejoignent la boutique.', 'Lebkuchen und Rosenbär sind neu im Shop.', 'Gingerbread and Rose Bear join the shop.')}</p></div>
     <div class="la-gr">${KS.map((k, j) => { const p = PRODUCTS[k], cn = c => esc(pick(p.colors[c].n)); return `<div class="la-cd" data-k="${k}" style="--dl:${j * .15}s">
-      <div class="la-row">${FIG_IMG[k].map((src, c) => `<div class="la-f${c === sel[k] ? ' sel' : ''}" data-c="${c}" style="--i:${c}"><img src="${src}" alt="${esc(pick(p.full))}, ${cn(c)}" draggable="false"/></div>`).join('')}</div>
+      <div class="la-row">${FIG_IMG[k].map((src, c) => `<div class="la-f${c === sel[k] ? ' sel' : ''}" data-c="${c}" style="--i:${c}"><img src="${src}" alt="${esc(pick(p.full))}, ${cn(c)}" loading="lazy" draggable="false"/></div>`).join('')}</div>
       <div class="la-ct"><h3>${pick(p.name)}</h3><b>${chf(p.price)}</b></div>
       <div class="la-cb"><div class="la-dots" role="radiogroup" aria-label="${tr('Coloris', 'Farbe', 'Colour')}">${p.colors.map((c, i) => `<button type="button" role="radio" aria-checked="${i === sel[k]}" aria-label="${cn(i)}" data-c="${i}"><i style="background:${c.c[0]}"></i></button>`).join('')}<span>${cn(sel[k])}</span></div>
         <button type="button" class="btn la-go">${tr('Acheter', 'Kaufen', 'Buy')}</button></div></div>`; }).join('')}</div></div>`;
@@ -4940,7 +4943,10 @@ function homeLaunch() {
       all.forEach(x => { const on = +x.dataset.c === sel[k]; x.matches('button') ? x.setAttribute('aria-checked', String(on)) : x.classList.toggle('sel', on); }); }));
     cd.querySelector('.la-go').addEventListener('click', () => goBuy(k, sel[k])); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { (e.target.matches('.la-hd') ? sec : e.target).classList.add('on'); io.unobserve(e.target); } }), { threshold: .25 });
-  sec.querySelectorAll('.la-hd,.la-cd').forEach(x => io.observe(x));
+  io.observe(sec.querySelector('.la-hd'));
+  // les cartes commencent à apparaître juste avant d’arriver à l’écran : pas de vide quand on descend vite
+  const ic = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); ic.unobserve(e.target); } }), { rootMargin: '0px 0px 12% 0px' });
+  sec.querySelectorAll('.la-cd').forEach(x => ic.observe(x));
 }
 /* Email de bienvenue (EmailJS) quand quelqu’un s’inscrit aux alertes nouveautés */
 function sendWelcome(email, prenom, list) {
@@ -5250,7 +5256,7 @@ function collectionScene() {
   const AR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
   sec.innerHTML = `<div class="cl-st" tabindex="-1"><div class="cl-hd"><h2 id="cl-t">${tr('La collection', 'Die Kollektion', 'The collection')}</h2><div class="cl-nb" aria-hidden="true"><span>1</span><i>/ ${N}</i></div></div>
     ${S.map(([k, , gc, ing], i) => `<div class="cl-gh" style="color:${gc}" aria-hidden="true"><span>${pick(PRODUCTS[k].name)}</span></div>
-      <div class="cl-p" data-i="${i}">${[...new Set(pics(k))].map(u => `<img${u === pics(k)[sel[i]] ? ' class="av on"' : ' class="av"'} src="${u}" alt="" loading="lazy"/>`).join('')}<img src="${pics(k)[sel[i]]}" alt="${esc(pick(PRODUCTS[k].full))}" loading="lazy" style="visibility:hidden"/></div>
+      <div class="cl-p" data-i="${i}">${[...new Set(pics(k))].map(u => u === pics(k)[sel[i]] ? `<img class="av on" src="${u}" alt="" loading="lazy"/>` : `<img class="av" data-src="${u}" alt=""/>`).join('')}<img src="${pics(k)[sel[i]]}" alt="${esc(pick(PRODUCTS[k].full))}" loading="lazy" style="visibility:hidden"/></div>
       ${ing.map(([, x, y, s, , , f]) => `<i class="cl-i ${f ? 'dv' : 'dr'}" data-x="${x}" data-y="${y}" data-s="${s}"></i>`).join('')}`).join('')}
     <button type="button" class="cl-ar a" aria-label="${tr('Bougie précédente', 'Vorherige Kerze', 'Previous candle')}">${AR}</button><button type="button" class="cl-ar z" aria-label="${tr('Bougie suivante', 'Nächste Kerze', 'Next candle')}">${AR}</button>
     <div class="cl-in" aria-live="polite"></div><div class="cl-ac"></div>
@@ -5265,6 +5271,8 @@ function collectionScene() {
     const m = ph ? W * 1.05 : Math.min(W * .62, H * 1.15);
     ig.forEach(a => a.forEach(({ el, q }) => { const s = m * q[3] / 100 * (ph ? 1 : .95), x = 50 + (q[1] - 50) * (ph ? 1.5 : .92), y = ph ? 43 + (q[2] - 46) * .72 : q[2]; el.style.width = s.toFixed(1) + 'px'; el.style.left = `calc(${x}% - ${(s / 2).toFixed(1)}px)`; el.style.top = `calc(${y}% - ${(s / 2).toFixed(1)}px)`; })); draw(); };
   function fill(i) {
+    // les autres coloris ne se chargent que lorsque la bougie est devant
+    if (seen) ps[i].querySelectorAll('[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); });
     const [k] = S[i], p = PRODUCTS[k], c = p.colors, two = [...new Set(pics(k))];
     info.style.setProperty('--clf', S[i][1]);
     info.innerHTML = `<h3>${pick(p.name)}</h3><p>${c && p.fig ? pick(p.mood) : tr('Senteur', 'Duft', 'Scent') + ' ' + (LANG === 'de' ? pick(p.facts[0][1]) : pick(p.facts[0][1]).toLowerCase())}</p>${c ? `<div class="cl-sw" role="radiogroup" aria-label="${tr('Coloris', 'Farbe', 'Colour')}">${c.map((x, n) => `<button type="button" role="radio" aria-checked="${n === sel[i]}" aria-label="${esc(pick(x.n))}"><i style="background:${x.c[1] ? `linear-gradient(90deg,${x.c[0]} 50%,${x.c[1]} 50%)` : x.c[0]}"></i></button>`).join('')}<span>${tintName(k, sel[i])}</span></div>` : `<div class="cl-sw" style="margin-left:0">${pick(p.facts[1][1])}</div>`}`;
@@ -5309,7 +5317,7 @@ function collectionScene() {
     const a = g.h[0], b = g.h[g.h.length - 1], v = b[0] > a[0] && performance.now() - b[0] < 90 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 / (W * (ph ? .62 : .4)) : 0; vel = clamp(v, -7, 7);
     goal = clamp(Math.round(pos + v * .16), Math.ceil(g.p - 1.01), Math.floor(g.p + 1.01)); if (RM.matches) { pos = goal; vel = 0; } kick(); };
   st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !W) size(); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
+  new IntersectionObserver(es => { const v = es[es.length - 1].isIntersecting; if (v && !W) size(); if (v && !seen && cur >= 0) ps[cur].querySelectorAll('[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); seen = v; if (v) RM.matches ? draw() : kick(); }, { threshold: .02 }).observe(st);
   addEventListener('resize', () => { if (st.clientWidth && (st.clientWidth !== W || st.clientHeight !== H)) size(); });
   addEventListener('menu-parti', () => { if (seen && !RM.matches) kick(); });
   document.fonts && document.fonts.ready.then(() => W && size());
@@ -5571,7 +5579,7 @@ function homeWick() {
       <p class="lead">${tr('Cire de soja végétale et mèche en coton, coulées à La Neuveville.', 'Pflanzliches Sojawachs und Baumwolldocht, gegossen in La Neuveville.', 'Plant-based soy wax and cotton wick, poured by hand in La Neuveville.')}</p>
       <div class="hw-cta"><a class="btn light" href="#/boutique">${tr('Découvrir la collection', 'Kollektion entdecken', 'Discover the collection')}</a><a class="btn ghost" href="#creer">${tr('Créer la vôtre', 'Selbst gestalten', 'Create your own')}</a></div>
       <p class="ho-pr">${tr('Dès', 'Ab', 'From')} ${chf(Math.min(...['lav', 'aut', 'tulip', 'ginger', 'bear'].map(k => PRODUCTS[k].price)))} · ${tr('Livraison partout en Suisse', 'Lieferung in die ganze Schweiz', 'Delivery across Switzerland')}</p></div>
-    <div class="ho-ph"><picture><source media="(min-width:560px) and (min-aspect-ratio:4/5)" srcset="img/accueil-ord.webp"/><img src="img/accueil-tel.webp" alt="${tr('Bougies Yumiya Candle posées sur une table', 'Yumiya Candle Kerzen auf einem Tisch', 'Yumiya Candle candles on a table')}"/></picture></div>
+    <div class="ho-ph"><picture><source media="(min-width:560px) and (min-aspect-ratio:4/5)" srcset="img/accueil-ord.webp"/><img fetchpriority="high" src="img/accueil-tel.webp" alt="${tr('Bougies Yumiya Candle posées sur une table', 'Yumiya Candle Kerzen auf einem Tisch', 'Yumiya Candle candles on a table')}"/></picture></div>
     <button type="button" class="ho-go">${SCROLL()}</button></div>`;
   const voir = () => $('#cl').scrollIntoView({ behavior: RM.matches ? 'auto' : 'smooth' });
   sec.querySelector('.ho-go').onclick = voir;
