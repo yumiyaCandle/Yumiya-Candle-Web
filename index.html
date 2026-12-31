@@ -2299,7 +2299,9 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .bv-step h2{font-family:var(--serif);font-weight:400;font-size:var(--t7);line-height:1.1;letter-spacing:0;margin-bottom:14px}.bv-step h2 b{font-weight:400}.bv-inc summary{font-family:var(--serif);font-weight:400;font-size:var(--t7)}
 .bv-from{font-family:var(--serif);font-size:var(--t7);line-height:1;color:var(--ink);font-variant-numeric:lining-nums}
 .bv-ms{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bv-ms button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 2px 9px;border-radius:var(--r-s);font-size:var(--t1);line-height:1.15;color:var(--ink-2);text-align:center;transition:background .25s,box-shadow .25s}
-.bv-ms button:hover{background:rgba(30,21,18,.04)}.bv-ms [aria-checked=true]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px var(--lav)}.bv-ms img{height:58px;width:auto;transition:transform .5s var(--ease)}.bv-ms [aria-checked=true] img{transform:scale(1.06)}
+@media (hover:hover){.bv-ms button:not([aria-checked=true]):hover{background:rgba(30,21,18,.04)}}@media (max-width:350px){.bv-ms{gap:2px}.bv-ms button{font-size:.66rem!important}}.bv-ms [aria-checked=true]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px var(--lav)}.bv-ms img{height:58px;width:auto;transition:transform .5s var(--ease)}.bv-ms [aria-checked=true] img{transform:scale(1.06)}
+/* téléphone : les cinq bougies juste au-dessus de la photo, le changement se voit tout de suite */
+@media (max-width:900px){.bv-steps{display:contents}.bv-grid{row-gap:0}.bv-mod{order:-1;padding-bottom:12px}.bv-mod h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.bv-gal{margin-bottom:28px;min-width:0}.bv-top{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:14px;padding-bottom:16px;margin-bottom:12px}.bv-h{grid-column:1/-1}.bv-new{grid-area:2/2;margin:0}.bv-from{grid-area:2/1}}
 .bv-cap{font-size:var(--t2);color:var(--ink-2);text-align:center;margin:10px 0 0;line-height:1.4}
 /* Panier */
 .ci{grid-template-columns:92px 1fr;gap:16px;padding:18px 0}.ci-img{width:92px;height:108px;border-radius:var(--r)}.ci-name a{color:inherit;text-decoration:none}.ci-name a:hover{color:var(--lav)}.ci-name{font-size:var(--t6)}.ci-var{font-size:var(--t2);color:var(--ink-2)}
@@ -5453,7 +5455,7 @@ function renderBuy(keep) {
   const imgs = buyImgs(k, BUY.color);
   const fig = (s, i) => `<figure class="${isCut(s) ? 'cut' : 'ph'}${i ? '' : ' on'}"><img src="${s}" alt="${esc(pick(p.full))}"/></figure>`;
   const opt = x => { const q = PRODUCTS[x]; return `<button type="button" role="radio" aria-checked="${x === k}" data-bm="${x}" aria-label="${esc(pick(q.name))}, ${chf(q.price)}"><img src="${x === k ? imgs[0] : x === 'tulip' ? TULIP_IMG.Violet : q.cut}" alt=""/>${pick(q.name)}</button>`; };
-  const step = (n, b, t, body, note = '') => `<div class="bv-step"><h2><b>${b}</b> ${t}</h2>${note}${body}</div>`;
+  const step = (n, b, t, body, note = '') => `<div class="bv-step${n === 1 ? ' bv-mod' : ''}"><h2><b>${b}</b> ${t}</h2>${note}${body}</div>`;
   el.innerHTML = `<div class="wrap bv">
     <button type="button" class="bv-back" id="bv-back">${ICON.back}<span>${tr('Retour', 'Zurück', 'Back')}</span></button>
     <div class="bv-top">${p.badge ? `<div class="bv-new">${pick(p.badge)}</div>` : ''}<h1 class="bv-h">${tr('Acheter', 'Kaufen:', 'Buy')} ${pick(p.name)}</h1><div class="bv-from">${chf(p.price)}</div></div>
@@ -5496,8 +5498,8 @@ function renderBuy(keep) {
   if (!RM.matches && keep) tk.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
   $('#bv-back').onclick = () => { if (navDepth > 0) history.back(); else go('#/boutique'); };
   // choix
-  $$('#acheter [data-bm]').forEach(b => b.onclick = () => { const x = b.dataset.bm; if (x === BUY.k) return; haptic(); BUY = { k: x, color: 0, qty: BUY.qty }; try { history.replaceState(null, '', location.pathname + '#/acheter/' + x); } catch (e) {} ROUTE = location.hash; renderBuy(true); });
-  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true); if (av) couler(av); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
+  $$('#acheter [data-bm]').forEach(b => b.onclick = () => { const x = b.dataset.bm; if (x === BUY.k) return; haptic(); BUY = { k: x, color: x === 'tulip' ? Math.max(0, PRODUCTS.tulip.colors.findIndex(c => c.n[0] === 'Violet')) : 0, qty: BUY.qty }; try { history.replaceState(null, '', location.pathname + '#/acheter/' + x); } catch (e) {} ROUTE = location.hash; renderBuy(true); voirPhoto(); const f = $(`#acheter [data-bm="${x}"]`); if (f) f.focus({ preventScroll: true }); });
+  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true); if (av) couler(av); voirPhoto(); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
   $$('#acheter [data-bq]').forEach(b => b.onclick = () => { BUY.qty = +b.dataset.bq; haptic(); $$('#acheter [data-bq]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     $('#bv-sum .bv-sl span').textContent = bvLg(); countTo($('#bv-tot'), bvTot()[1]); });
   $('#bv-add').onclick = e => { addToCart(k, BUY.qty, p.colors ? BUY.color : null); addedBtn(e.currentTarget); };
@@ -5506,6 +5508,12 @@ function renderBuy(keep) {
   // devant le pied de page, pour ne rien y cacher
   let pied = false; const show = () => sum.classList.toggle('on', !pied && VIEW === 'acheter');
   const oF = new IntersectionObserver(([en]) => { if (!sum.isConnected) return oF.disconnect(); pied = en.isIntersecting; show(); }, { rootMargin: '0px 0px -90px 0px' }); oF.observe($('footer'));
+}
+// la photo doit toujours se voir quand on change de bougie ou de couleur
+function voirPhoto() {
+  const st = $('#acheter .bv-stage'), md = $('#acheter .bv-mod'); if (!st || innerWidth > 900) return;
+  const a = st.getBoundingClientRect(), h = $('#hd') ? $('#hd').offsetHeight : 60, vu = Math.min(a.bottom, innerHeight - 80) - Math.max(a.top, h);
+  if (vu < a.height * .7) scrollTo({ top: scrollY + md.getBoundingClientRect().top - h - 12, behavior: RM.matches ? 'auto' : 'smooth' });
 }
 // nouveau coloris : il monte du bas vers le haut, comme de la cire qu’on verse, par-dessus l’ancien
 function couler(av) {
