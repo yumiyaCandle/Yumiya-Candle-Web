@@ -2327,6 +2327,8 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .bv-safe{font-size:var(--t2);line-height:1.5;color:var(--ink-2);margin:18px 0}.bv-safe b{color:var(--ink)}.sum-liv{font-size:var(--t2);line-height:1.45;color:var(--ink-2);margin:10px 0 0}
 body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 .ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
+/* Créer : l’image part avant que la 3D arrive */
+.cfg-photo{transition:opacity .2s ease!important}.cfg-stage .c3d-host{transition:opacity .42s var(--ease) .08s}.cfg-stage .c3d-host.chg{opacity:0;transition:opacity .15s ease}
 /* bas de page plus court sur téléphone */
 @media (max-width:700px){.la-cd{--dl:0s!important}.ft-word{display:none}.ft-top{padding:44px 0 22px;row-gap:26px}.ft h4{margin-bottom:.5rem}.ft-bot{border-top:0!important;padding-top:1rem;align-items:center;flex-wrap:nowrap}body:is([data-view=acheter],[data-view=panier]) .ft-top>div:first-child{display:none}}
 .pay span{box-shadow:inset 0 0 0 1px var(--line-2)}.sw-row{min-height:14px}
@@ -3102,7 +3104,7 @@ window.Candle3D = (function () {
       if (story) stage(0);
       api = {
         stage,
-        set: s => { if (!story && spec && s.type !== spec.type) build.done = false; /* autre modèle : on recadre */ build(s); if (story) stage(window.__cineT || 0); },
+        set: s => { if (!story && spec && (s.recadre || s.type !== spec.type)) build.done = false; /* autre modèle : on recadre */ build(s); if (story) stage(window.__cineT || 0); },
         light: on => setLight(on),
         isLit: () => lit,
         reset: () => { build.done = false; build(spec); ctr.autoRotate = true; },
@@ -3938,7 +3940,7 @@ function bagbar() {
 
 /* ═══════════════ CONFIGURATEUR 3D : le client voit sa bougie prendre forme ═══════════════ */
 const PAL = [['#F2ECE3', ['Crème', 'Creme', 'Cream']], ['#F3DFA2', ['Vanille', 'Vanille', 'Vanilla']], ['#B596DC', ['Lavande', 'Lavendel', 'Lavender']], ['#E8A0B4', ['Rose', 'Rosa', 'Pink']], ['#D6303D', ['Framboise', 'Himbeere', 'Raspberry']], ['#EA7F1E', ['Abricot', 'Aprikose', 'Apricot']], ['#A8C686', ['Pistache', 'Pistazie', 'Pistachio']], ['#9CC7E6', ['Ciel', 'Himmelblau', 'Sky blue']], ['#6B3B6E', ['Prune', 'Pflaume', 'Plum']], ['#7A4B32', ['Chocolat', 'Schokolade', 'Chocolate']]];
-const CFG = { type: 'lav', shape: 'droit', size: 'petite', n: 2, layers: ['#F2ECE3', '#B596DC'], topping: 'fouettee', decos: ['coeurs'], deco: '#B596DC', qty: 'normal', wick: 'coton', tulip: 'Rose', scent: 'Lavande' };
+const CFG = { type: 'lav', shape: 'droit', size: 'petite', n: 2, layers: ['#F2ECE3', '#B596DC'], topping: 'fouettee', decos: ['coeurs'], deco: '#B596DC', qty: 'normal', wick: 'coton', tulip: 'Violet', scent: 'Lavande' };
 const OPT = {
   type: [['lav', ['Lavande', 'Lavendel', 'Lavender'], ['Notre gourmande signature', 'Unsere Signatur-Kerze', 'Our signature gourmand']], ['aut', ['Automne', 'Herbst', 'Autumn'], ['Pomme, chantilly, décor', 'Apfel, Sahne, Dekor', 'Apple, cream, decor']], ['gourmande', ['Gourmande sur mesure', 'Gourmet nach Mass', 'Custom gourmand'], ['Vos couleurs, en 3D', 'Ihre Farben, in 3D', 'Your colours, in 3D']], ['tulipe', ['Tulipe', 'Tulpe', 'Tulip'], ['Bouquet de tulipes en cire', 'Wachstulpenstrauss', 'Wax tulip bouquet']]],
   shape: [['droit', ['Droit', 'Gerade', 'Straight']], ['evase', ['Évasé', 'Ausgestellt', 'Flared']]],
@@ -3975,7 +3977,7 @@ function cfgSummary(plain) {
   if (!plain) lines.push([tr('Prix', 'Preis', 'Price'), chf(cfgPrice())]);
   return plain ? lines.map(l => l[0] + ' : ' + l[1]).join(' · ') : lines.map(l => `<span><em>${l[0]}</em> — ${esc(l[1])}</span>`).join('<br/>');
 }
-let C3 = null, C3ok = false, cfgT = 0;
+let C3 = null, C3ok = false, cfgT = 0, cfgNeuf = false, cfgTour = 0;
 const TULIP_IMG = { 'Violet': 'img/tulip-hq-violet.webp', 'Rose': 'img/tulip-hq-rose.webp', 'Orange clair': 'img/tulip-hq-corail.webp', 'Rouge & Bleu clair': 'img/tulip-hq-rouge-bleu.webp' };
 function cfgApply() {
   const au = $('#cfg-aura'); if (au && au.dataset.s !== CFG.scent) { const first = !au.dataset.s; au.dataset.s = CFG.scent; au.style.backgroundColor = SC_COL[CFG.scent]; if (!first && !RM.matches) au.animate([{ transform: 'scale(.7)', opacity: .2 }, { transform: 'scale(1.12)', opacity: 1, offset: .55 }, { transform: 'none', opacity: .75 }], { duration: 900, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
@@ -3990,13 +3992,17 @@ function cfgApply() {
       const amb = { lav: 'img/p-lav.webp', aut: 'img/p-aut.webp', tul: 'img/tulipes.webp', gou: 'img/p-lav.webp' }[key];
       const amEl = $('#cfg-amb'), src = (window.__img || (x => x))(cut), asrc = (window.__img || (x => x))(amb);
       // changement de modèle : la nouvelle bougie arrive en fondu, légèrement de plus haut (même chemin à chaque fois)
-      if (ph.getAttribute('src') !== src) { ph.src = src; if (!RM.matches) ph.animate([{ opacity: 0, transform: 'translate(-50%,-46%) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,-48%) scale(1)' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
+      if (ph.getAttribute('src') !== src) { ph.src = src; /* la photo ne s’anime que si c’est elle qu’on voit, jamais par-dessus la 3D */ if (!RM.matches && !C3ok) ph.animate([{ opacity: 0, transform: 'translate(-50%,-46%) scale(.96)' }, { opacity: 1, transform: 'translate(-50%,-48%) scale(1)' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' }); }
       if (amEl.getAttribute('src') !== asrc) amEl.src = asrc;
       const bgEl = $('#cfg-amb-bg'); if (bgEl.getAttribute('src') !== asrc) bgEl.src = asrc;
     }
   }
   if (C3) C3.autoRotate(true);
-  clearTimeout(cfgT); cfgT = setTimeout(() => { if (C3) C3.set(cfgSpec()); }, 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const tg = $('#cfg-tag'), pr = chf(cfgPrice()); if (!tg.firstChild) tg.innerHTML = '<b></b><span></span>'; tg.firstChild.textContent = lbl('type', CFG.type); roll(tg.lastChild, pr); cfBar(); const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
+  clearTimeout(cfgT);
+  // autre bougie : l’ancienne s’efface, puis la nouvelle apparaît ; jamais les deux ensemble
+  const hs = $('#cfg-3d'), neuf = cfgNeuf; if (neuf && C3ok) hs.classList.add('chg');
+  cfgT = setTimeout(() => { if (!C3) return; const tour = ++cfgTour, sp = cfgSpec(); if (cfgNeuf) sp.recadre = true; cfgNeuf = false;
+    const fin = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (tour === cfgTour && !cfgNeuf) hs.classList.remove('chg'); })); C3.set(sp).then(fin, fin); }, neuf && C3ok ? 170 : 60); const sm = $('#cfg-sum'); if (sm) sm.innerHTML = `<b>${tr('Votre création', 'Ihre Kreation', 'Your creation')}</b>${cfgSummary()}`; const tg = $('#cfg-tag'), pr = chf(cfgPrice()); if (!tg.firstChild) tg.innerHTML = '<b></b><span></span>'; tg.firstChild.textContent = lbl('type', CFG.type); roll(tg.lastChild, pr); cfBar(); const ab = $('#cfg-add'); if (ab) ab.textContent = tr('Ajouter au panier', 'In den Warenkorb', 'Add to bag') + ' · ' + chf(cfgPrice()); }
 function cfgRender() {
   const tiles = (k, multi) => `<div class="tiles" role="${multi ? 'group' : 'radiogroup'}">${OPT[k].map(([v, n, sub]) => { const on = multi ? CFG[k].includes(v) : CFG[k] === v; return `<button type="button" class="tile" data-k="${k}" data-v="${v}" ${multi ? `aria-pressed="${on}"` : `role="radio" aria-checked="${on}"`}>${pick(n)}${sub ? `<small>${pick(sub)}</small>` : ''}</button>`; }).join('')}</div>`;
   const TP = { lav: 'img/cut-lav.webp', aut: 'img/cut-aut.webp', gourmande: 'img/verre-couches.webp', tulipe: 'img/tulip-hq-violet.webp' };
@@ -4033,9 +4039,10 @@ function configurator() {
       if (k === 'decos') { CFG.decos = CFG.decos.includes(v) ? CFG.decos.filter(x => x !== v) : CFG.decos.concat(v); t.setAttribute('aria-pressed', String(CFG.decos.includes(v))); cfgApply(); return; }
       const rebuild = (k === 'type' || k === 'n' || (k === 'topping' && (v === 'none') !== (CFG.topping === 'none')));
       if (k === 'type' && CFG_SCENT[v]) CFG.scent = CFG_SCENT[v];
+      if (k === 'type' && v !== CFG.type) cfgNeuf = true;
       CFG[k] = v; if (k === 'n') while (CFG.layers.length < v) CFG.layers.push(PAL[(CFG.layers.length * 3) % PAL.length][0]);
       if (rebuild) cfgRender(); else { t.parentElement.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-checked', String(x === t))); cfgApply(); }
-      if (k === 'type' && C3) { C3.reset(); setLit(false); }
+      if (k === 'type' && C3) setLit(false);
       return;
     }
     if (p) { haptic(); if (p.dataset.i != null) CFG.layers[+p.dataset.i] = p.dataset.c; else CFG[p.dataset.pal] = p.dataset.c; p.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-checked', String(x === p))); cfgApply(); return; }
