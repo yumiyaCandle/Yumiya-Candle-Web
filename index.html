@@ -2327,6 +2327,10 @@ body[data-view=home] .hd:not(.solid) .hd-bar{background:none!important;box-shado
 .bv-safe{font-size:var(--t2);line-height:1.5;color:var(--ink-2);margin:18px 0}.bv-safe b{color:var(--ink)}.sum-liv{font-size:var(--t2);line-height:1.45;color:var(--ink-2);margin:10px 0 0}
 body:has(#bv-sum.on) .toast{bottom:calc(82px + env(safe-area-inset-bottom))}
 .ft-word{padding-bottom:.2em}.bv-cap{text-wrap:balance}
+/* fiche : la couleur choisie se voit */
+.pp-sw button[aria-checked=true]{box-shadow:0 0 0 3px #FFFDF9,0 0 0 5px var(--lav)}.pp-sw button{transition:box-shadow .3s var(--ease)}
+/* Ambiance sur téléphone : la photo remplit tout le cadre */
+@media (max-width:900px){.cfg-stage.modele .cfg-amb{inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:50% 50%!important;-webkit-mask:none!important;mask:none!important}}
 /* Créer : l’image part avant que la 3D arrive */
 .cfg-photo{transition:opacity .2s ease!important}.cfg-stage .c3d-host{transition:opacity .42s var(--ease) .08s}.cfg-stage .c3d-host.chg{opacity:0;transition:opacity .15s ease}
 /* bas de page plus court sur téléphone */
@@ -5454,7 +5458,7 @@ const isCut = s => /cut-|tulip-hq|ginger-|bear-/.test(s);
 function bvTot() { const s = PRODUCTS[BUY.k].price * BUY.qty; return cartN() ? [tr('Livraison déjà comptée', 'Versand schon gezählt', 'Delivery already counted'), s] : [tr('Avec livraison', 'Mit Versand', 'With delivery'), s + SITE.shipping]; }
 const bvLg = () => `${BUY.qty} × ${chf(PRODUCTS[BUY.k].price)}` + (cartN() ? '' : ` + ${tr('livraison', 'Versand', 'delivery')} ${chf(SITE.shipping)}`);
 function bvMaj() { const l = $('#bv-tl'); if (!l || VIEW !== 'acheter') return; const [t, v] = bvTot(); l.textContent = t; $('#bv-tot').textContent = chf(v); $('#bv-sum .bv-sl span').textContent = bvLg(); }
-function renderBuy(keep) {
+function renderBuy(keep, verse) {
   vu(BUY.k, BUY.color);
   const k = BUY.k, p = PRODUCTS[k], el = $('#acheter'), y = scrollY, wasOn = keep && $('#bv-sum') && $('#bv-sum').classList.contains('on');
   const imgs = buyImgs(k, BUY.color);
@@ -5500,11 +5504,11 @@ function renderBuy(keep) {
   el.querySelector('.bv-pv').disabled = true; el.querySelector('.bv-nx').disabled = n < 2;
   el.querySelector('.bv-pv').onclick = () => goI(at() - 1); el.querySelector('.bv-nx').onclick = () => goI(at() + 1);
   dots.forEach((d, i) => d.onclick = () => goI(i));
-  if (!RM.matches && keep) tk.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  if (!RM.matches && keep && !verse) tk.animate([{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' });
   $('#bv-back').onclick = () => { if (navDepth > 0) history.back(); else go('#/boutique'); };
   // choix
   $$('#acheter [data-bm]').forEach(b => b.onclick = () => { const x = b.dataset.bm; if (x === BUY.k) return; haptic(); BUY = { k: x, color: x === 'tulip' ? Math.max(0, PRODUCTS.tulip.colors.findIndex(c => c.n[0] === 'Violet')) : 0, qty: BUY.qty }; try { history.replaceState(null, '', location.pathname + '#/acheter/' + x); } catch (e) {} ROUTE = location.hash; renderBuy(true); scrollTo({ top: 0, behavior: RM.matches ? 'auto' : 'smooth' }); const f = $(`#acheter [data-bm="${x}"]`); if (f) f.focus({ preventScroll: true }); });
-  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true); if (av) couler(av); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
+  $$('#acheter [data-bc]').forEach(b => b.onclick = () => { const av = +b.dataset.bc !== BUY.color && $('#bv-track figure.on.cut'); BUY.color = +b.dataset.bc; haptic(); renderBuy(true, !!av); if (av) couler(av); $(`#acheter [data-bc="${BUY.color}"]`).focus({ preventScroll: true }); });
   $$('#acheter [data-bq]').forEach(b => b.onclick = () => { BUY.qty = +b.dataset.bq; haptic(); $$('#acheter [data-bq]').forEach(x => x.setAttribute('aria-checked', String(x === b)));
     $('#bv-sum .bv-sl span').textContent = bvLg(); countTo($('#bv-tot'), bvTot()[1]); });
   $('#bv-add').onclick = e => { addToCart(k, BUY.qty, p.colors ? BUY.color : null); addedBtn(e.currentTarget); };
